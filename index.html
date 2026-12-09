@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SLOPE STABILITY COMMAND CENTRE PRO v3.0 · Analisis Stabilitas Lereng, Multi-Lift &amp; Berm</title>
+<title>SLOPE STABILITY COMMAND CENTRE PRO v3.2 · Analisis Stabilitas Lereng, Multi-Lift &amp; Berm</title>
 <meta name="description" content="Pusat analisis stabilitas lereng: Faktor Keamanan (FOS), metode Bishop, Fellenius, Janbu, Swedish Circle (phi=0), infinite slope, multi-lift dengan berm, analisis 3D, chatbot pintar dan laporan Word.">
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
@@ -507,7 +507,7 @@ body.cvFsLock{overflow:hidden}
 }
 
 /* ============================================================
-   v3.1 · IMPOR CAD/GAMBAR + OPTIMALKAN + RAPIKAN DASBOR
+   v3.2 · IMPOR CAD/GAMBAR + ALTERNATIF DESAIN + RAPIKAN DASBOR
    ============================================================ */
 
 /* ---- pila tombol di atas gambar penampang ---- */
@@ -544,7 +544,7 @@ body.cvFsLock{overflow:hidden}
 .impCtl .inp{padding:5px 8px;font-size:calc(10px*var(--ts))}
 .impCtl .hint{font-size:calc(8px*var(--ts))}
 
-/* ---- modal optimalkan ---- */
+/* ---- modal alternatif desain ---- */
 .optHero{border-radius:14px;padding:10px 12px;margin-bottom:9px;
   background:linear-gradient(135deg,rgba(167,139,250,.18),rgba(34,211,238,.12) 60%,rgba(2,6,23,.4));
   border:1px solid rgba(167,139,250,.45)}
@@ -609,11 +609,14 @@ html:not(.dark) .hint{color:#475569}
 /* input & slider lebih nyaman di semua layar */
 .inp{border-radius:10px!important;transition:border-color .15s,box-shadow .15s}
 .inp:focus{outline:none;border-color:rgba(52,211,153,.85);box-shadow:0 0 0 3px rgba(16,185,129,.18)}
-input[type=range]{height:22px;cursor:pointer}
-input[type=range]::-webkit-slider-thumb{width:16px;height:16px;border-radius:50%;
-  background:linear-gradient(135deg,#34d399,#22d3ee);border:2px solid #04120c;box-shadow:0 2px 8px rgba(34,211,238,.6);cursor:pointer}
-input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;
-  background:linear-gradient(135deg,#34d399,#22d3ee);border:2px solid #04120c;cursor:pointer}
+/* slider ramping seperti versi sebelumnya: track tipis + thumb putih kecil */
+input[type=range]{-webkit-appearance:none;appearance:none;height:5px;border-radius:99px;
+  background:linear-gradient(90deg,#0ea5e9,#22d3ee);outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;border-radius:50%;
+  background:#fff;border:2px solid #22d3ee;box-shadow:0 0 6px rgba(34,211,238,.75);cursor:pointer;margin-top:-4px}
+input[type=range]::-moz-range-track{height:5px;border-radius:99px;background:linear-gradient(90deg,#0ea5e9,#22d3ee)}
+input[type=range]::-moz-range-thumb{width:13px;height:13px;border-radius:50%;
+  background:#fff;border:2px solid #22d3ee;box-shadow:0 0 6px rgba(34,211,238,.75);cursor:pointer}
 
 /* tabel lebih terbaca */
 table tbody tr:nth-child(even){background:rgba(15,23,42,.45)}
@@ -1126,7 +1129,7 @@ html:not(.dark) .dirTip b{color:#0369a1}
         </div>
         <h1 class="font-tech text-[calc(12px*var(--ts))] md:text-[calc(17px*var(--ts))] font-black tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-white via-cyan-300 to-amber-400 uppercase leading-tight mt-1">
           SLOPE STABILITY COMMAND CENTRE · ANALISIS FAKTOR KEAMANAN LERENG
-          <span class="text-emerald-400 text-[calc(10px*var(--ts))] align-top">v3.0 PRO</span>
+          <span class="text-emerald-400 text-[calc(10px*var(--ts))] align-top">v3.2 PRO</span>
         </h1>
         <p class="hidden md:block text-[calc(10px*var(--ts))] font-mono text-slate-400 leading-snug">
           Kemiringan lereng, jumlah lift, tinggi lift, lebar dan kemiringan berm dapat diatur · Bidang gelincir lingkaran &amp; planar · Analisis 2D &amp; 3D · Chatbot teknis
@@ -1514,8 +1517,8 @@ html:not(.dark) .dirTip b{color:#0369a1}
             <button type="button" id="impBtn" class="runBtn imp" onclick="impOpen()" title="Impor gambar / CAD (DXF, JPG, PNG, TIFF)">
               <span class="runIco"><i class="fa-solid fa-file-import"></i></span><span class="runTxt">IMPOR</span>
             </button>
-            <button type="button" id="optBtn" class="runBtn opt" onclick="optOpen()" title="Optimalkan geometri: cari desain ideal dengan F ≥ 1,50 dan galian minimum">
-              <span class="runIco"><i class="fa-solid fa-wand-magic-sparkles"></i></span><span class="runTxt">OPTIMALKAN</span>
+            <button type="button" id="optBtn" class="runBtn opt" onclick="optOpen()" title="Alternatif desain untuk lereng lemah: perlandaian, drainase, perkuatan, pengurangan beban, kombinasi">
+              <span class="runIco"><i class="fa-solid fa-diagram-project"></i></span><span class="runTxt">ALTERNATIF</span>
             </button>
           </div>
           <button type="button" id="runBtn" class="runBtn" onclick="simRunFromCanvas()" title="Jalankan analisis berjalan: sapuan muka air tanah 0–100% dengan nilai F hidup">
@@ -1556,7 +1559,7 @@ html:not(.dark) .dirTip b{color:#0369a1}
       <h2 class="font-tech text-[calc(11px*var(--ts))] font-black text-amber-400 uppercase flex items-center gap-2 border-b border-slate-800 pb-2 mb-2"><i class="fa-solid fa-bolt"></i> Aksi Cepat</h2>
       <div class="grid grid-cols-2 gap-1.5">
         <button type="button" onclick="impOpen()" class="btn btn-w"><i class="fa-solid fa-file-import"></i> Impor CAD/Gambar</button>
-        <button type="button" onclick="optOpen()" class="btn btn-i"><i class="fa-solid fa-wand-magic-sparkles"></i> Optimalkan Geometri</button>
+        <button type="button" onclick="optOpen()" class="btn btn-i"><i class="fa-solid fa-diagram-project"></i> Alternatif Desain</button>
         <button type="button" onclick="goTab('a2d')" class="btn btn-s"><i class="fa-solid fa-circle-notch"></i> Analisis 2D</button>
         <button type="button" onclick="goTab('lift')" class="btn btn-s"><i class="fa-solid fa-stairs"></i> Multi-Lift</button>
         <button type="button" onclick="goTab('a3d')" class="btn btn-s"><i class="fa-solid fa-cube"></i> Model 3D</button>
@@ -2222,7 +2225,7 @@ html:not(.dark) .dirTip b{color:#0369a1}
 <!-- ======================= FOOTER ======================= -->
 <footer id="pageFoot" class="w-full border-t border-emerald-500/30 py-3 px-4 mt-auto relative z-20" style="background:rgba(2,6,23,.92)">
   <div class="max-w-[1800px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 font-mono text-[calc(10px*var(--ts))] text-slate-400">
-    <div><i class="fa-solid fa-mountain-sun text-amber-400 mr-1"></i> <b>SLOPE STABILITY COMMAND CENTRE PRO v3.0</b> · Analisis Faktor Keamanan Lereng, Multi-Lift &amp; Berm</div>
+    <div><i class="fa-solid fa-mountain-sun text-amber-400 mr-1"></i> <b>SLOPE STABILITY COMMAND CENTRE PRO v3.2</b> · Analisis Faktor Keamanan Lereng, Multi-Lift &amp; Berm</div>
     <div class="flex items-center gap-2 flex-wrap justify-center">
       <span>Developed by <b class="text-emerald-400">Ir. Mohamad Hartadi</b></span><span>•</span>
       <a href="https://newbieonline7.blogspot.com/" target="_blank" rel="noopener" class="text-amber-300 hover:underline">Blog</a><span>•</span>
@@ -2358,7 +2361,7 @@ html:not(.dark) .dirTip b{color:#0369a1}
 </div>
 <audio id="mpAudio" style="display:none"></audio>
 
-<!-- ======================= v3.1 : MODAL IMPOR CAD / GAMBAR ======================= -->
+<!-- ======================= v3.2 : MODAL IMPOR CAD / GAMBAR ======================= -->
 <div id="impModal" class="modal">
   <div class="card w-full max-w-4xl p-3.5 flex flex-col" style="max-height:92vh;border-color:rgba(251,191,36,.65)">
     <div class="flex items-center justify-between border-b border-slate-800 pb-2.5 mb-2.5 gap-2">
@@ -2402,24 +2405,24 @@ html:not(.dark) .dirTip b{color:#0369a1}
   </div>
 </div>
 
-<!-- ======================= v3.1 : MODAL OPTIMALKAN GEOMETRI ======================= -->
+<!-- ======================= v3.2 : MODAL ALTERNATIF DESAIN ======================= -->
 <div id="optModal" class="modal">
   <div class="card w-full max-w-5xl p-3.5 flex flex-col" style="max-height:93vh;border-color:rgba(167,139,250,.7)">
     <div class="flex items-center justify-between border-b border-slate-800 pb-2.5 mb-2.5 gap-2">
       <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-violet-500 via-fuchsia-500 to-cyan-400 flex items-center justify-center text-slate-950 text-base"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-violet-500 via-fuchsia-500 to-cyan-400 flex items-center justify-center text-slate-950 text-base"><i class="fa-solid fa-diagram-project"></i></div>
         <div>
-          <h3 class="font-tech text-[calc(11.5px*var(--ts))] font-black text-violet-300">OPTIMALKAN GEOMETRI · DESAIN IDEAL</h3>
-          <p class="text-[calc(9px*var(--ts))] text-slate-400 font-mono">Sapuan β, jumlah lift dan lebar berm · sasaran F ≥ 1,50 (SNI 8460:2017) · galian minimum</p>
+          <h3 class="font-tech text-[calc(11.5px*var(--ts))] font-black text-violet-300">ALTERNATIF DESAIN · LERENG LEMAH</h3>
+          <p class="text-[calc(9px*var(--ts))] text-slate-400 font-mono">Lima jalur perbaikan dihitung penuh: perlandaian · drainase · perkuatan · pengurangan beban · kombinasi · sasaran F ≥ 1,50 SNI 8460:2017</p>
         </div>
       </div>
       <button type="button" onclick="optClose()" class="btn btn-s" style="padding:3px 10px"><i class="fa-solid fa-xmark"></i></button>
     </div>
     <div id="optBody" class="overflow-y-auto pr-1" style="min-height:220px"></div>
     <div class="flex flex-wrap items-center gap-1.5 border-t border-slate-800 pt-2 mt-2">
-      <button type="button" id="optApplyBtn" onclick="optApply()" class="btn btn-p"><i class="fa-solid fa-check-double"></i> Terapkan Desain Ideal</button>
+      <button type="button" id="optApplyBtn" onclick="optApply()" class="btn btn-p"><i class="fa-solid fa-check-double"></i> Terapkan Alternatif Terpilih</button>
       <button type="button" onclick="optWord()" class="btn btn-w"><i class="fa-solid fa-file-word"></i> Unduh Word</button>
-      <button type="button" onclick="optRun()" class="btn btn-s"><i class="fa-solid fa-rotate"></i> Jalankan Ulang</button>
+      <button type="button" onclick="optRun()" class="btn btn-s"><i class="fa-solid fa-rotate"></i> Hitung Ulang</button>
       <span class="ml-auto hint" id="optStamp">--</span>
     </div>
   </div>
@@ -2793,8 +2796,11 @@ function wtPtsSorted() {
 // beda level global: modul lain (hujan, simulasi MAT) tetap bisa menaikkan
 // atau menurunkan seluruh kurva lewat S.wt tanpa merusak bentuknya
 function wtDelta(geo) {
-  const ref = (S.wtRef === null || S.wtRef === undefined) ? S.wt : S.wtRef;
-  return (S.wt - ref) * (geo ? geo.crestY : 0);
+  // sama seperti wtYAt: state kandidat (geo.st) dipakai bila ada, supaya
+  // evaluasi alternatif desain dengan MAT berbeda tidak mengubah state aktif
+  const _st = (geo && geo.st && typeof geo.st.wt === 'number') ? geo.st : S;
+  const ref = (_st.wtRef === null || _st.wtRef === undefined) ? _st.wt : _st.wtRef;
+  return (_st.wt - ref) * (geo ? geo.crestY : 0);
 }
 function wtYAt(x, geo) {
   // state boleh datang dari geo.st (dipakai pengoptimal geometri) agar
@@ -8190,7 +8196,7 @@ function buildReportHtml(r) {
     + '<table width="100%" border="0" cellpadding="0" cellspacing="0"><tr>'
     + '<td width="60" bgcolor="' + a + '" style="color:#fff;font-family:Arial;font-weight:bold;font-size:22pt;text-align:center;padding:10px;">' + r.n + '</td>'
     + '<td style="border-bottom:3px solid ' + a + ';padding:6px 10px;">'
-    + '<div style="font-family:Arial;font-size:8pt;color:#64748B;letter-spacing:2px;">SLOPE STABILITY COMMAND CENTRE PRO v3.0 &bull; SNI 8460:2017</div>'
+    + '<div style="font-family:Arial;font-size:8pt;color:#64748B;letter-spacing:2px;">SLOPE STABILITY COMMAND CENTRE PRO v3.2 &bull; SNI 8460:2017</div>'
     + '<div style="font-family:Arial;font-size:15pt;font-weight:bold;color:#0F172A;letter-spacing:.5px;">' + wEsc(r.title) + '</div>'
     + '<div style="font-family:Arial;font-size:8.5pt;color:#475569;">Laporan Teknis Topik ' + r.n + ' &bull; Dicetak: ' + nowStr() + ' &bull; ' + hijriStr() + '</div>'
     + '</td></tr></table>'
@@ -8203,7 +8209,7 @@ function buildReportHtml(r) {
     + wSectionHead('G. KESIMPULAN', '#059669') + wBox(r.kesimpulan, '#059669', '#ECFDF5')
     + '<table width="100%" border="0" cellpadding="0" cellspacing="0" style="margin-top:22px;"><tr><td style="border-top:2px solid ' + a + ';padding:8px 0;font-family:Arial;font-size:8.5pt;color:#475569;">'
     + '<b>Ir. Mohamad Hartadi</b> &bull; Civil, Geotechnical &amp; Dam Safety Engineer &bull; Blog: <a href="https://newbieonline7.blogspot.com">newbieonline7.blogspot.com</a> &bull; WA: 0822-3103-6047<br/>'
-    + 'Dokumen dihasilkan otomatis oleh Slope Stability Command Centre PRO v3.0 &bull; Pusat Ekspor Laporan Word 12 Topik.'
+    + 'Dokumen dihasilkan otomatis oleh Slope Stability Command Centre PRO v3.2 &bull; Pusat Ekspor Laporan Word 12 Topik.'
     + '</td></tr></table></body></html>';
 }
 
@@ -9935,7 +9941,7 @@ setTimeout(() => { try { gsyncStatus(); } catch (e) {} }, 1200);
 
 <script>
 /* =========================================================================
-   v3.1 · IMPOR GAMBAR / CAD PADA VISUAL PENAMPANG
+   v3.2 · IMPOR GAMBAR / CAD PADA VISUAL PENAMPANG
    - DXF ASCII (LINE, LWPOLYLINE, POLYLINE, CIRCLE, ARC, SPLINE, POINT, TEXT)
    - Gambar (JPG, PNG, WEBP, BMP, SVG) sebagai acuan di bawah gambar penampang
    - "Sesuaikan Geometri": membaca H dan β dari berkas, lalu menyetel lereng
@@ -10438,465 +10444,592 @@ document.addEventListener('keydown', function (e) {
 
 <script>
 /* =========================================================================
-   v3.1 · OPTIMALKAN GEOMETRI (DESAIN IDEAL)
-   Sasaran: faktor keamanan memenuhi SNI 8460:2017 (F ≥ 1,50 statik,
-   F ≥ 1,10 gempa) dengan luas galian penampang sekecil mungkin.
-   Peubah: sudut lereng β, jumlah lift, lebar berm, dan (bila perlu) MAT.
+   v3.2 · ALTERNATIF DESAIN UNTUK LERENG LEMAH
+   Menggantikan "optimalkan" satu jawaban dengan lima alternatif desain yang
+   masing-masing dihitung sungguhan oleh mesin kesetimbangan batas:
+     A1 Perlandaian geometri      (sudut lereng diperkecil)
+     A2 Drainase / penurunan MAT  (muka air tanah diturunkan)
+     A3 Perkuatan tanah           (tambahan kohesi setara, mis. geogrid/nail)
+     A4 Pengurangan beban puncak  (q dikurangi / beban dipindah)
+     A5 Kombinasi hemat           (drainase + perkuatan ringan + landai sebagian)
+   Setiap alternatif: F statik, F gempa, delta F, luas/volume, indikasi biaya,
+   syarat lahan, status, plus risalah teknis, saran dan kesimpulan.
    ========================================================================= */
-var OPT = {
-  rows: [], base: null, best: null, running: false, eval: 0, t0: 0,
-  target: 1.5, seisTarget: 1.1, needDrain: null, elapsed: 0, phase: '',
-  applied: false, stamp: ''
-};
+var ALT = { base: null, list: [], sel: null, running: false, eval: 0, t0: 0, elapsed: 0,
+  stamp: '', target: 1.5, seis: 1.1, buffer: 0.02, applied: false };
 
-function optEl(id) { return document.getElementById(id); }
-function optFmt(v, d) { try { return fmt(v, d); } catch (e) { return String(v); } }
-function optTxt(msg) { var e = optEl('optStamp'); if (e) e.textContent = msg; }
+function altEl(id) { return document.getElementById(id); }
+function altF2(v, d) { try { return fmt(v, d); } catch (e) { return String(v); } }
+function altEsc(s) { return String(s == null ? '' : s).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
 
-/* ---------- luas penampang prisma (m²) ---------- */
-function optArea(geo) {
+/* ---------- state tiruan (aman: lapisan disalin) ---------- */
+function altState(over) {
+  var st = {}, k;
+  for (k in S) st[k] = S[k];
+  st.layers = S.layers.map(function (L) { var o = {}; for (var q in L) o[q] = L[q]; return o; });
+  if (over) for (k in over) st[k] = over[k];
+  st.nLift = Math.max(1, Math.round(st.nLift));
+  st.hLift = st.H / st.nLift;
+  return st;
+}
+
+function altArea(geo) {
   var p = geo.pts, A = 0;
   for (var i = 0; i < p.length - 1; i++) A += (p[i + 1].x - p[i].x) * (p[i].y + p[i + 1].y) / 2;
   return Math.abs(A);
 }
 
-/* ---------- satu evaluasi kandidat ---------- */
-function optEval(cand) {
-  var st = {};
-  for (var k in S) st[k] = S[k];
-  for (var j in cand) st[j] = cand[j];
-  st.nLift = Math.max(1, Math.round(st.nLift));
-  st.hLift = st.H / st.nLift;
-  // kandidat yang sama tidak dihitung dua kali
-  var key = (Math.round(st.beta * 10) / 10) + '|' + st.nLift + '|' + (Math.round(st.bermW * 10) / 10) + '|' + (Math.round(st.wt * 100) / 100);
-  if (OPT.seen && OPT.seen[key]) return OPT.seen[key];
+function altEval(st) {
   var a = null;
   try { a = analyzeGeometry(st); } catch (e) { return null; }
   if (!a || !a.crit) return null;
-  OPT.eval++;
-  var row = {
-    beta: Math.round(st.beta * 10) / 10, nLift: st.nLift, bermW: Math.round(st.bermW * 10) / 10,
-    wt: Math.round(st.wt * 100) / 100, hL: a.geo.hL,
-    F: a.Fb, Ff: a.Ff, Fj: a.Fj, Fs: a.FbS, A: optArea(a.geo),
-    R: a.R, depth: a.m ? a.m.maxDepth : 0
-  };
-  if (!OPT.seen) OPT.seen = {};
-  OPT.seen[key] = row;
-  return row;
+  ALT.eval++;
+  return { F: a.Fb, Fs: a.FbS, Ff: a.Ff, Fj: a.Fj, geo: a.geo, A: altArea(a.geo),
+    R: a.R, depth: a.m ? a.m.maxDepth : 0, st: st };
 }
 
-function optFeasible(r) {
+function altOK(r) {
   if (!r) return false;
-  if (r.F < OPT.target) return false;
-  if (S.kh > 0 && r.Fs < OPT.seisTarget) return false;
+  if (r.F < ALT.target + ALT.buffer) return false;
+  if (S.kh > 0 && r.Fs < ALT.seis) return false;
   return true;
 }
 
-/* ---------- jalankan pencarian (bertahap agar UI tetap hidup) ---------- */
-function optRun() {
-  if (OPT.running) return;
-  var body = optEl('optBody');
-  OPT.running = true; OPT.rows = []; OPT.seen = {}; OPT.eval = 0; OPT.t0 = Date.now(); OPT.needDrain = null;
-  OPT.best = null; OPT.applied = false; OPT.stamp = new Date().toLocaleString('id-ID');
-  if (body) body.innerHTML = optProgressHtml(0, 'Menyiapkan sapuan geometri…');
-
-  var baseCand = { beta: S.beta, nLift: Math.round(S.nLift), bermW: S.bermW, wt: S.wt };
-  var baseRow = optEval(baseCand);
-  OPT.base = baseRow;
-  if (baseRow) OPT.rows.push(baseRow);
-
-  var betas = [];
-  for (var b = 12; b <= 44; b += 2) betas.push(b);
-  var queue = betas.map(function (v) { return { beta: v, nLift: baseCand.nLift, bermW: baseCand.bermW, wt: baseCand.wt, phase: 'A' }; });
-
-  var total = 1 + queue.length + 8 + 13;
-  optStep(queue, total, function () { optRefine(total); });
-}
-
-function optProgressHtml(pct, label) {
-  return '<div class="optProg">'
-    + '<div class="flex items-center justify-between gap-2 mb-1"><span class="hint font-bold" style="color:#c4b5fd">' + label + '</span><b style="color:#fbbf24;font-size:calc(11px*var(--ts))">' + pct + '%</b></div>'
-    + '<div class="optBar"><i style="width:' + pct + '%"></i></div>'
-    + '<div class="hint mt-1.5">Menghitung faktor keamanan Bishop untuk setiap kandidat geometri, sekaligus mencari bidang gelincir kritis. Mohon tunggu, proses ini berjalan di perangkat Anda.</div>'
-    + '</div>';
-}
-
-function optStep(queue, total, done) {
-  if (!queue.length) { done(); return; }
-  var chunk = queue.splice(0, 4);
-  for (var i = 0; i < chunk.length; i++) {
-    var r = optEval(chunk[i]);
-    if (r && OPT.rows.indexOf(r) < 0) OPT.rows.push(r);
-  }
-  var pct = Math.min(88, Math.round(OPT.eval / total * 100));
-  var body = optEl('optBody');
-  if (body) body.innerHTML = optProgressHtml(pct, 'Menyapu sudut lereng β = ' + (chunk[chunk.length - 1].beta) + '° … (' + OPT.eval + ' evaluasi)');
-  setTimeout(function () { optStep(queue, total, done); }, 16);
-}
-
-/* ---------- tahap penyempurnaan ---------- */
-function optRefine(total) {
-  var feas = OPT.rows.filter(optFeasible);
-  var base = OPT.base || { beta: S.beta, nLift: Math.round(S.nLift), bermW: S.bermW, wt: S.wt };
-  var q = [];
-  if (feas.length) {
-    var steep = feas.reduce(function (a, b) { return (b.beta > a.beta) ? b : a; });
-    for (var d = -1.5; d <= 1.5001; d += 0.5) {
-      q.push({ beta: Math.max(8, Math.min(70, steep.beta + d)), nLift: base.nLift, bermW: base.bermW, wt: base.wt, phase: 'B' });
-    }
-    // buang duplikat
-    var seen = {};
-    q = q.filter(function (c) { var k = c.beta.toFixed(1); if (seen[k]) return false; seen[k] = true; return true; });
-  }
-  optStep(q, total, function () {
-    var f2 = OPT.rows.filter(optFeasible);
-    if (!f2.length) { optDrain(total); return; }
-    var bestB = f2.reduce(function (a, b) { return (b.beta > a.beta) ? b : a; });
-    // tahap C: tipiskan berm dan lift untuk memangkas galian
-    var combos = [];
-    var nList = [bestB.nLift, Math.max(1, bestB.nLift - 1), Math.max(1, bestB.nLift - 2)];
-    var wList = [bestB.bermW, Math.max(0, bestB.bermW - 2), Math.max(0, bestB.bermW - 4), 0];
-    var seenC = {};
-    nList.forEach(function (n) {
-      wList.forEach(function (w) {
-        var k = n + '|' + Math.round(w);
-        if (seenC[k]) return; seenC[k] = 1;
-        combos.push({ beta: bestB.beta, nLift: n, bermW: Math.round(w * 10) / 10, wt: bestB.wt, phase: 'C' });
-      });
-    });
-    optStep(combos, total, function () { optFinal(total); });
-  });
-}
-
-/* ---------- tahap drainase bila geometri tidak cukup ---------- */
-function optDrain(total) {
-  var base = OPT.base || { beta: S.beta, nLift: Math.round(S.nLift), bermW: S.bermW, wt: S.wt };
-  if (S.pore !== 'phreatic') {
-    OPT.needDrain = { notApplicable: true };
-    optFinal(total);
-    return;
-  }
-  var q = [];
-  for (var w = Math.round(base.wt * 10) / 10; w >= -0.001; w -= 0.1) {
-    q.push({ beta: Math.max(12, Math.min(base.beta, 20)), nLift: base.nLift, bermW: base.bermW, wt: Math.round(w * 100) / 100, phase: 'D' });
-  }
-  optStep(q, total, function () {
-    var f = OPT.rows.filter(function (r) { return r.phase !== 'D' || true; }).filter(optFeasible);
-    if (f.length) {
-      var shallow = f.reduce(function (a, b) { return (b.wt < a.wt) ? b : a; });   // MAT paling tinggi yang masih memenuhi
-      OPT.needDrain = { beta: shallow.beta, wt: shallow.wt, F: shallow.F, found: true };
-      OPT.best = shallow;
-    } else {
-      OPT.needDrain = { found: false };
-    }
-    optFinal(total);
-  });
-}
-
-/* ---------- finalisasi ---------- */
-function optFinal(total) {
-  OPT.running = false;
-  OPT.elapsed = (Date.now() - OPT.t0) / 1000;
-  var feas = OPT.rows.filter(optFeasible);
-  if (feas.length) {
-    // pilih luas terkecil; bila sama, F terbesar
-    OPT.best = feas.reduce(function (a, b) {
-      // bila luas hampir sama (≤0,5%), pilih F yang lebih tinggi
-      if (Math.abs(b.A - a.A) <= Math.max(0.5, a.A * 0.005)) return (b.F > a.F) ? b : a;
-      return (b.A < a.A) ? b : a;
-    });
-  }
-  optRender();
-}
-
-/* ---------- tampilan hasil ---------- */
-function optStatus(F) {
+function altStatus(F) {
   if (F >= 1.5) return { t: 'AMAN', c: '#34d399' };
   if (F >= 1.3) return { t: 'MARGINAL', c: '#fbbf24' };
   if (F >= 1.1) return { t: 'KRITIS', c: '#fb923c' };
   return { t: 'TIDAK AMAN', c: '#fb7185' };
 }
 
-function optRender() {
-  var body = optEl('optBody'); if (!body) return;
-  var b = OPT.base, best = OPT.best, L = S.L || 1;
-  var target = OPT.target;
-  var ok = !!best;
-  var dA = (b && best) ? (best.A - b.A) : 0;
-  var dAp = (b && best && b.A > 0) ? (dA / b.A * 100) : 0;
-  var volB = b ? b.A * L : 0, volO = best ? best.A * L : 0;
-  var st0 = b ? optStatus(b.F) : null, st1 = best ? optStatus(best.F) : null;
-
-  var h = '';
-
-  /* ringkasan */
-  h += '<div class="optHero">';
-  h += '<div class="optHeroT"><i class="fa-solid fa-wand-magic-sparkles"></i> HASIL OPTIMASI GEOMETRI</div>';
-  h += '<div class="optHeroS">Sasaran F ≥ ' + optFmt(target, 2) + ' (SNI 8460:2017)'
-    + (S.kh > 0 ? ' dan F gempa ≥ ' + optFmt(OPT.seisTarget, 2) + ' (kh ' + optFmt(S.kh, 2) + ')' : '')
-    + ' · fungsi tujuan: luas galian penampang minimum · ' + OPT.eval + ' evaluasi dalam ' + optFmt(OPT.elapsed, 1) + ' s</div>';
-  h += '</div>';
-
-  if (ok) {
-    h += '<div class="optSwap">'
-      + '<div class="optCard"><div class="optCardL">DESAIN AWAL</div>'
-      + '<div class="optCardV" style="color:' + st0.c + '">F ' + optFmt(b.F, 2) + '</div>'
-      + '<div class="optCardS">β ' + optFmt(b.beta, 1) + '° · ' + b.nLift + ' lift · berm ' + optFmt(b.bermW, 1) + ' m</div>'
-      + '<div class="optCardS">luas ' + optFmt(b.A, 1) + ' m² · ' + st0.t + '</div></div>'
-      + '<div class="optArrow"><i class="fa-solid fa-arrow-right-long"></i></div>'
-      + '<div class="optCard best"><div class="optCardL">DESAIN IDEAL</div>'
-      + '<div class="optCardV" style="color:' + st1.c + '">F ' + optFmt(best.F, 2) + '</div>'
-      + '<div class="optCardS">β ' + optFmt(best.beta, 1) + '° · ' + best.nLift + ' lift · berm ' + optFmt(best.bermW, 1) + ' m</div>'
-      + '<div class="optCardS">luas ' + optFmt(best.A, 1) + ' m² · ' + st1.t + '</div></div>'
-      + '</div>';
-  } else {
-    h += '<div class="optWarn"><i class="fa-solid fa-triangle-exclamation"></i> <b>Tidak ada kombinasi geometri yang mencapai F ≥ ' + optFmt(target, 2) + '.</b> '
-      + 'Pada tinggi dan material sekarang, memperdangkal sudut lereng saja belum cukup. Perbaikan harus lewat drainase, perkuatan, atau pengurangan beban puncak. Lihat saran teknis di bawah.</div>';
+/* ---------- pencarian dosis intervensi minimum (bisection) ---------- */
+function altBisect(mkState, iters) {
+  var it = iters || 7;
+  var r0 = altEval(mkState(0));
+  if (altOK(r0)) return { t: 0, res: r0, feasible: true, noChange: true };
+  var r1 = altEval(mkState(1));
+  if (!altOK(r1)) return { t: 1, res: r1, feasible: false, noChange: false };
+  var lo = 0, hi = 1, rHi = r1;
+  for (var i = 0; i < it; i++) {
+    var mid = (lo + hi) / 2, rm = altEval(mkState(mid));
+    if (altOK(rm)) { hi = mid; rHi = rm; } else { lo = mid; }
   }
-
-  /* metrik */
-  h += '<div class="optMet">';
-  h += optMetric('F awal', b ? optFmt(b.F, 2) : '--', st0 ? st0.t : '', st0 ? st0.c : '#94a3b8');
-  h += optMetric('F desain', best ? optFmt(best.F, 2) : '--', best ? st1.t : '', best ? st1.c : '#94a3b8');
-  h += optMetric('ΔF', best ? ((best.F - b.F >= 0 ? '+' : '') + optFmt(best.F - b.F, 2)) : '--', 'perubahan', best && best.F >= b.F ? '#34d399' : '#fb7185');
-  h += optMetric('Margin ke 1,50', best ? optFmt(best.F - target, 2) : '--', best && best.F >= target ? 'memenuhi' : 'belum', best && best.F >= target ? '#34d399' : '#fb7185');
-  h += optMetric('Luas penampang', best ? optFmt(best.A, 1) + ' m²' : '--', b ? 'awal ' + optFmt(b.A, 1) + ' m²' : '', '#67e8f9');
-  h += optMetric('Efisiensi galian', best ? ((dAp <= 0 ? '' : '+') + optFmt(dAp, 1) + '%') : '--', best ? optFmt(volO - volB, 0) + ' m³ (L ' + optFmt(L, 0) + ' m)' : '', dAp <= 0 ? '#34d399' : '#fbbf24');
-  h += optMetric('Sudut lereng β', best ? optFmt(best.beta, 1) + '°' : '--', b ? 'awal ' + optFmt(b.beta, 1) + '°' : '', '#a78bfa');
-  h += optMetric('Lift & berm', best ? best.nLift + ' · ' + optFmt(best.bermW, 1) + ' m' : '--', best ? 'tinggi lift ' + optFmt(best.hL, 1) + ' m' : '', '#fbbf24');
-  h += '</div>';
-
-  /* tabel kandidat terbaik */
-  var _seen = {};
-  var rows = OPT.rows.slice().filter(function (r) {
-    if (!isFinite(r.F)) return false;
-    var k = r.beta + '|' + r.nLift + '|' + r.bermW + '|' + r.wt;
-    if (_seen[k]) return false; _seen[k] = 1; return true;
-  });
-  rows.sort(function (a, c) {
-    var fa = optFeasible(a) ? 0 : 1, fc = optFeasible(c) ? 0 : 1;
-    if (fa !== fc) return fa - fc;
-    return a.A - c.A;
-  });
-  var top = rows.slice(0, 10);
-  h += '<div class="optSecT"><i class="fa-solid fa-table-list"></i> Kandidat Geometri Terbaik</div>';
-  h += '<div class="optTblWrap"><table class="optTbl"><thead><tr>'
-    + '<th>#</th><th>β (°)</th><th>Lift</th><th>Berm (m)</th><th>MAT</th><th>F Bishop</th><th>F gempa</th><th>Luas (m²)</th><th>Status</th>'
-    + '</tr></thead><tbody>';
-  top.forEach(function (r, i) {
-    var s = optStatus(r.F), feas = optFeasible(r);
-    h += '<tr' + (best && r === best ? ' class="best"' : '') + '>'
-      + '<td>' + (i + 1) + '</td><td>' + optFmt(r.beta, 1) + '</td><td>' + r.nLift + '</td><td>' + optFmt(r.bermW, 1) + '</td>'
-      + '<td>' + Math.round(r.wt * 100) + '%</td>'
-      + '<td style="color:' + s.c + ';font-weight:800">' + optFmt(r.F, 2) + '</td>'
-      + '<td>' + optFmt(r.Fs, 2) + '</td><td>' + optFmt(r.A, 1) + '</td>'
-      + '<td style="color:' + (feas ? '#34d399' : s.c) + '">' + (feas ? 'memenuhi' : s.t) + '</td></tr>';
-  });
-  h += '</tbody></table></div>';
-  h += '<div class="hint mt-1">Diurutkan dari luas galian terkecil di antara kandidat yang memenuhi kriteria. F gempa memakai kh ' + optFmt(S.kh, 2) + '.</div>';
-
-  /* drainase */
-  if (OPT.needDrain) {
-    h += '<div class="optSecT"><i class="fa-solid fa-droplet"></i> Kebutuhan Drainase</div>';
-    if (OPT.needDrain.notApplicable) {
-      h += '<div class="optNote">Mode tekanan pori saat ini <b>r<sub>u</sub></b>, sehingga muka air tanah tidak memengaruhi F. Ubah mode pori ke <b>MAT (phreatic)</b> di panel ③ bila ingin menghitung pengaruh drainase.</div>';
-    } else if (OPT.needDrain.found) {
-      h += '<div class="optNote">Dengan geometri yang lebih landai, F ≥ ' + optFmt(target, 2) + ' tercapai bila muka air tanah diturunkan sampai <b>' + Math.round(OPT.needDrain.wt * 100) + '% H</b> (sekarang ' + Math.round((OPT.base ? OPT.base.wt : S.wt) * 100) + '% H) pada β ' + optFmt(OPT.needDrain.beta, 1) + '°. Ini menjadi dasar saran drainase.</div>';
-    } else {
-      h += '<div class="optNote">Drainase sampai kering pun belum mencapai F ≥ ' + optFmt(target, 2) + '. Diperlukan perkuatan tambahan (geogrid, turap, atau counterweight di kaki lereng).</div>';
-    }
-  }
-
-  /* risalah teknis */
-  h += '<div class="optSecT"><i class="fa-solid fa-file-signature"></i> Risalah Teknis</div><div class="optRisalah">';
-  optRisalah().forEach(function (p) { h += '<p>' + p + '</p>'; });
-  h += '</div>';
-
-  /* saran teknis */
-  h += '<div class="optSecT"><i class="fa-solid fa-clipboard-check"></i> Saran Teknis</div><div class="optSaran">';
-  optSaran().forEach(function (s) { h += '<div class="optSaranRow"><span class="optSaranP">' + s.p + '</span><div>' + s.t + '</div></div>'; });
-  h += '</div>';
-
-  /* kesimpulan */
-  h += '<div class="optSecT"><i class="fa-solid fa-flag-checkered"></i> Kesimpulan</div>';
-  h += '<div class="optKes">' + optKesimpulan() + '</div>';
-
-  body.innerHTML = h;
-  optTxt('Dihitung ' + OPT.stamp + ' · ' + OPT.eval + ' evaluasi · ' + optFmt(OPT.elapsed, 1) + ' s');
-  var ab = optEl('optApplyBtn');
-  if (ab) { ab.disabled = !best; ab.style.opacity = best ? '1' : '.45'; }
+  return { t: hi, res: rHi, feasible: true, noChange: false };
 }
 
-function optMetric(l, v, s, c) {
+/* ---------- definisi lima alternatif ---------- */
+function altDefs() {
+  var b0 = S.beta, wt0 = S.wt, q0 = S.q, H = S.H, toe = S.toe, L = S.L || 1;
+  var bMin = 12;
+  var defs = [];
+
+  defs.push({
+    id: 'A1', name: 'Perlandaian Geometri', icon: 'fa-angles-down',
+    mech: 'Memperkecil sudut lereng sehingga massa penggerak berkurang dan bidang gelincir terpaksa lebih dalam dan panjang.',
+    range: 'H 5–40 m · lahan kaki masih tersedia',
+    mk: function (t) { return altState({ beta: b0 - t * Math.max(0, b0 - bMin) }); },
+    val: function (st) { return 'β ' + altF2(st.beta, 1) + '°'; },
+    delta: function (st) { return 'Δβ ' + altF2(st.beta - b0, 1) + '°'; },
+    need: function (st, res) { return 'Butuh tambahan ruang datar ' + altF2(altExtraRun(res.geo), 1) + ' m di kaki lereng'; },
+    cost: function (st, res) { return Math.max(0, res.A - ALT.base.A) * 0.045; },
+    weeks: 4, risk: 1.0,
+    apply: function (st) { simSet('beta', Math.round(st.beta * 2) / 2); }
+  });
+
+  var ruMode = (S.pore === 'ru');
+  defs.push({
+    id: 'A2', name: ruMode ? 'Drainase (turunkan r_u)' : 'Drainase & Penurunan MAT', icon: 'fa-droplet',
+    mech: ruMode
+      ? 'Drainase menurunkan tekanan pori yang dinyatakan sebagai rasio r_u, sehingga tegangan efektif naik dan kuat geser tanah terpakai penuh.'
+      : 'Menurunkan muka air tanah agar tekanan pori turun dan tegangan efektif naik, sehingga kuat geser tanah terpakai penuh.',
+    range: 'Semua tinggi · MAT dangkal / musim hujan',
+    mk: function (t) {
+      if (ruMode) return altState({ ru: Math.max(0, S.ru * (1 - t)), pore: 'ru' });
+      return altState({ wt: Math.max(0, wt0 - t * Math.max(0, wt0)), pore: 'phreatic' });
+    },
+    val: function (st) { return ruMode ? ('r_u ' + altF2(st.ru, 2)) : ('MAT ' + Math.round(st.wt * 100) + '% H'); },
+    delta: function (st) { return ruMode ? ('Δr_u −' + altF2(S.ru - st.ru, 2)) : ('Δh ' + altF2((wt0 - st.wt) * H, 1) + ' m'); },
+    need: function (st, res) {
+      return 'Parit berm + subdrain sepanjang ' + altF2(altDrainLen(res.geo), 0) + ' m, perlu perawatan rutin'
+        + (ruMode ? ' (sasaran r_u ≤ ' + altF2(st.ru, 2) + ')' : '');
+    },
+    cost: function (st, res) { return altDrainLen(res.geo) * 0.4; },
+    weeks: 2, risk: 1.25,
+    apply: function (st) {
+      if (ruMode) simSet('ru', Math.round(st.ru * 100) / 100);
+      else simSet('wt', Math.round(st.wt * 100) / 100);
+    }
+  });
+
+  defs.push({
+    id: 'A3', name: 'Perkuatan Tanah (geogrid / nail)', icon: 'fa-layer-group',
+    mech: 'Menambah tahanan tarik dan geser pada bidang gelincir, setara kenaikan kohesi efektif tanah.',
+    range: 'Semua tinggi · lahan sempit',
+    mk: function (t) { var dc = t * 60; return altState({ layers: S.layers.map(function (L) { var o = {}; for (var q in L) o[q] = L[q]; o.c = L.c + dc; return o; }) }); },
+    val: function (st) { return 'Δc′ +' + altF2(st.layers[0].c - S.layers[0].c, 1) + ' kPa'; },
+    delta: function (st) { return 'setara ' + altF2((st.layers[0].c - S.layers[0].c) / 8, 1) + ' lapis geogrid'; },
+    need: function (st, res) { return 'Perkuatan pada muka lereng seluas ' + altF2(altFaceArea(res.geo), 0) + ' m² per meter panjang'; },
+    cost: function (st, res) { return altFaceArea(res.geo) * 0.35; },
+    weeks: 3, risk: 1.0,
+    apply: function (st) {
+      var dc = st.layers[0].c - S.layers[0].c;
+      S.layers.forEach(function (L) { L.c = Math.round((L.c + dc) * 10) / 10; });
+      recalcAll(); if (typeof simSync === 'function') simSync();
+    }
+  });
+
+  defs.push({
+    id: 'A4', name: 'Pengurangan Beban Puncak', icon: 'fa-truck-ramp-box',
+    mech: 'Menghilangkan atau memindahkan beban di tepi puncak sehingga momen penggerak berkurang.',
+    range: 'H berapa pun · beban puncak q > 0',
+    na: q0 <= 0.5,
+    mk: function (t) { return altState({ q: Math.max(0, q0 - t * Math.max(0, q0)) }); },
+    val: function (st) { return 'q ' + altF2(st.q, 0) + ' kPa'; },
+    delta: function (st) { return q0 > 0 ? 'Δq −' + altF2(q0 - st.q, 0) + ' kPa' : 'tidak ada beban'; },
+    need: function (st, res) { return 'Beban harus dipindah ke luar ' + altF2(altSafeOffset(), 1) + ' m dari tepi puncak'; },
+    cost: function (st, res) { return q0 > 0 ? Math.max(0.02, (q0 - st.q) * 0.02) : 0; },
+    weeks: 1, risk: 1.4,
+    apply: function (st) { simSet('q', Math.round(st.q)); }
+  });
+
+  defs.push({
+    id: 'A5', name: 'Kombinasi Hemat', icon: 'fa-shuffle',
+    mech: 'Drainase praktis + perkuatan ringan + perlandaian sebagian, dibagi agar tidak ada satu pekerjaan yang ekstrem.',
+    range: 'Semua kondisi · pelaksanaan bertahap',
+    mk: function (t) {
+      var beta = Math.max(bMin, b0 - Math.min(1, b0 - bMin));
+      var dc = t * 60;
+      var o = { beta: beta,
+        layers: S.layers.map(function (L) { var q2 = {}; for (var q in L) q2[q] = L[q]; q2.c = L.c + dc; return q2; }) };
+      if (ruMode) { o.ru = Math.max(0, S.ru * 0.85); o.pore = 'ru'; }
+      else { o.wt = Math.max(0, wt0 - Math.min(0.15, wt0)); o.pore = 'phreatic'; }
+      return altState(o);
+    },
+    val: function (st) {
+      return (ruMode ? ('r_u ' + altF2(st.ru, 2)) : ('MAT ' + Math.round(st.wt * 100) + '%'))
+        + ' · β ' + altF2(st.beta, 1) + '° · Δc′ +' + altF2(st.layers[0].c - S.layers[0].c, 1) + ' kPa';
+    },
+    delta: function (st) { return 'tiga tindakan sekaligus'; },
+    need: function (st, res) { return 'Drainase ' + altF2(altDrainLen(res.geo), 0) + ' m + geogrid ' + altF2(altFaceArea(res.geo), 0) + ' m²/m'; },
+    cost: function (st, res) {
+      var c2 = altDrainLen(res.geo) * 0.4, c3 = altFaceArea(res.geo) * 0.35;
+      var c1 = Math.max(0, res.A - ALT.base.A) * 0.045;
+      return c2 + c3 + c1;
+    },
+    weeks: 5, risk: 1.05,
+    apply: function (st) {
+      if (ruMode) simSet('ru', Math.round(st.ru * 100) / 100);
+      else simSet('wt', Math.round(st.wt * 100) / 100);
+      simSet('beta', Math.round(st.beta * 2) / 2);
+      var dc = st.layers[0].c - S.layers[0].c;
+      if (dc > 0.2) {
+        S.layers.forEach(function (L) { L.c = Math.round((L.c + dc) * 10) / 10; });
+        recalcAll(); if (typeof simSync === 'function') simSync();
+      }
+    }
+  });
+  return defs;
+}
+
+function altExtraRun(geo) {
+  return Math.max(0, geo.toeX - (ALT.base ? ALT.base.geo.toeX : geo.toeX));
+}
+function altDrainLen(geo) { return (geo.toeX - geo.crestX) + (S.toe || 0); }
+function altFaceArea(geo) { return S.H / Math.max(0.2, Math.sin(Math.max(8, S.beta) * Math.PI / 180)); }
+function altSafeOffset() { return Math.max(2, 0.25 * S.H); }
+
+/* ---------- jalankan semua alternatif ---------- */
+function optRun() {
+  if (ALT.running) return;
+  ALT.running = true; ALT.list = []; ALT.eval = 0; ALT.t0 = Date.now();
+  ALT.stamp = new Date().toLocaleString('id-ID'); ALT.sel = null; ALT.applied = false;
+  var body = altEl('optBody');
+  if (body) body.innerHTML = altProgressHtml(0, 'Menghitung kondisi eksisting…');
+
+  ALT.base = altEval(altState({}));
+  var defs = altDefs();
+  var i = 0;
+  function step() {
+    if (i >= defs.length) { ALT.running = false; ALT.elapsed = (Date.now() - ALT.t0) / 1000; altPick(); optRender(); return; }
+    var d = defs[i];
+    var b = altBisect(d.mk, 7);
+    var res = b.res || null;
+    var st = res ? res.st : d.mk(b.t);
+    var row = {
+      id: d.id, name: d.name, icon: d.icon, mech: d.mech, range: d.range,
+      feasible: b.feasible, noChange: !!b.noChange, res: res, st: st,
+      thin: (!b.feasible && res && res.F >= ALT.target), ok: (b.feasible || (res && res.F >= ALT.target)),
+      val: d.val(st), delta: d.delta(st),
+      need: res ? d.need(st, res) : '—',
+      cost: res ? d.cost(st, res) : 0,
+      weeks: d.weeks, risk: d.risk, apply: d.apply,
+      dA: res ? (res.A - ALT.base.A) : 0
+    };
+    ALT.list.push(row);
+    i++;
+    var pct = Math.round(i / defs.length * 100);
+    if (body) body.innerHTML = altProgressHtml(pct, 'Menghitung ' + d.id + ' · ' + d.name + ' … (' + ALT.eval + ' evaluasi)');
+    setTimeout(step, 16);
+  }
+  setTimeout(step, 16);
+}
+
+function altProgressHtml(pct, label) {
+  return '<div class="optProg">'
+    + '<div class="flex items-center justify-between gap-2 mb-1"><span class="hint font-bold" style="color:#c4b5fd">' + label + '</span><b style="color:#fbbf24;font-size:calc(11px*var(--ts))">' + pct + '%</b></div>'
+    + '<div class="optBar"><i style="width:' + pct + '%"></i></div>'
+    + '<div class="hint mt-1.5">Setiap alternatif dihitung ulang dengan pencarian bidang gelincir kritis sendiri, lalu dosis intervensi minimum dicari dengan pembagian dua (bisection). Mohon tunggu.</div>'
+    + '</div>';
+}
+
+function altScore() {
+  // skor gabungan: 45% biaya, 20% keandalan (kebutuhan perawatan), 15% waktu, 20% cadangan F
+  var list = ALT.list.filter(function (r) { return r.ok; });
+  if (!list.length) return;
+  var maxC = 0, maxW = 1;
+  list.forEach(function (r) { if (r.cost > maxC) maxC = r.cost; if (r.weeks > maxW) maxW = r.weeks; });
+  list.forEach(function (r) {
+    var costN = maxC > 0 ? r.cost / maxC : 0;
+    var riskN = Math.max(0, r.risk - 1) / 1.0;
+    var weekN = r.weeks / maxW;
+    var marg = r.res ? (r.res.F - ALT.target) : 0;
+    var margN = Math.max(0, Math.min(1, (0.20 - Math.min(0.20, marg)) / 0.20));
+    r.score = 0.45 * costN + 0.20 * riskN + 0.15 * weekN + 0.20 * margN + (r.thin ? 0.15 : 0);
+  });
+}
+
+function altPick() {
+  altScore();
+  var feas = ALT.list.filter(function (r) { return r.ok; });
+  if (!feas.length) { ALT.sel = null; return; }
+  ALT.sel = feas.reduce(function (a, b) { return (b.score < a.score) ? b : a; });
+}
+
+/* ---------- tampilan ---------- */
+function optRender() {
+  var body = altEl('optBody'); if (!body) return;
+  var b = ALT.base, L = S.L || 1;
+  if (!b) { body.innerHTML = '<div class="optWarn">Model belum siap dihitung.</div>'; return; }
+  var s0 = altStatus(b.F), weak = b.F < ALT.target;
+  var h = '';
+
+  /* hero + kondisi */
+  h += '<div class="optHero">';
+  h += '<div class="optHeroT"><i class="fa-solid fa-diagram-project"></i> ALTERNATIF DESAIN · ' + (weak ? 'LERENG LEMAH' : 'LERENG MEMENUHI') + '</div>';
+  h += '<div class="optHeroS">Kondisi eksisting: H ' + altF2(S.H, 1) + ' m · β ' + altF2(S.beta, 1) + '° · ' + Math.round(S.nLift) + ' lift · berm ' + altF2(S.bermW, 1) + ' m · MAT ' + Math.round(S.wt * 100) + '% H · q ' + altF2(S.q, 0) + ' kPa · kh ' + altF2(S.kh, 2)
+    + ' &nbsp;→&nbsp; <b style="color:' + s0.c + '">F ' + altF2(b.F, 2) + ' ' + s0.t + '</b> vs batas ' + altF2(ALT.target, 2) + ' (desain ' + altF2(ALT.target + ALT.buffer, 2) + ')' + (S.kh > 0 ? ' / gempa ' + altF2(ALT.seis, 2) : '')
+    + ' · ' + ALT.eval + ' evaluasi dalam ' + altF2(ALT.elapsed, 1) + ' s</div>';
+  h += '</div>';
+
+  h += '<div class="optWarn" style="' + (weak ? '' : 'background:rgba(6,78,59,.45);border-color:rgba(52,211,153,.6);color:#d1fae5') + '">'
+    + '<i class="fa-solid ' + (weak ? 'fa-triangle-exclamation' : 'fa-circle-check') + '"></i> '
+    + (weak
+      ? '<b>F ' + altF2(b.F, 2) + ' &lt; ' + altF2(ALT.target, 2) + '.</b> Lereng belum memenuhi SNI 8460:2017 untuk kondisi statik'
+        + (S.kh > 0 && b.Fs < ALT.seis ? ' dan F gempa ' + altF2(b.Fs, 2) + ' &lt; ' + altF2(ALT.seis, 2) : '')
+        + '. Lima alternatif di bawah dihitung dengan dosis minimum yang diperlukan agar tepat memenuhi batas.'
+      : '<b>F ' + altF2(b.F, 2) + ' sudah memenuhi batas.</b> Alternatif di bawah bersifat opsional, berguna bila ingin menurunkan biaya atau menambah cadangan keamanan.')
+    + '</div>';
+
+  /* grafik batang F */
+  h += '<div class="optSecT"><i class="fa-solid fa-chart-column"></i> Perbandingan Faktor Keamanan Antar Alternatif</div>';
+  h += altChart();
+
+  /* tabel alternatif */
+  h += '<div class="optSecT"><i class="fa-solid fa-table-list"></i> Matriks Alternatif Desain</div>';
+  h += '<div class="optTblWrap"><table class="optTbl"><thead><tr>'
+    + '<th>Kode</th><th>Alternatif</th><th>Perubahan</th><th>F</th><th>F gempa</th><th>ΔF</th><th>Δ luas</th><th>Biaya</th><th>Waktu</th><th>Status</th><th></th>'
+    + '</tr></thead><tbody>';
+  var rows = ALT.list.slice().sort(function (x, y) {
+    if (!!x.ok !== !!y.ok) return x.ok ? -1 : 1;
+    return (x.score == null ? 9 : x.score) - (y.score == null ? 9 : y.score);
+  });
+  rows.forEach(function (r) {
+    var s = altStatus(r.res ? r.res.F : 0);
+    var isSel = ALT.sel && r.id === ALT.sel.id;
+    if (r.na) {
+      h += '<tr style="opacity:.55"><td><b>' + r.id + '</b></td><td>' + altEsc(r.name) + '</td><td>tidak ada beban puncak</td>'
+        + '<td colspan="5" style="color:#94a3b8">tidak relevan pada model ini</td><td>' + r.weeks + ' mg</td><td>—</td><td></td></tr>';
+      return;
+    }
+    h += '<tr' + (isSel ? ' class="best"' : '') + '>'
+      + '<td><b>' + r.id + '</b></td>'
+      + '<td>' + altEsc(r.name) + '</td>'
+      + '<td>' + altEsc(r.val) + '</td>'
+      + '<td style="color:' + s.c + ';font-weight:800">' + (r.res ? altF2(r.res.F, 2) : '--') + '</td>'
+      + '<td>' + (r.res ? altF2(r.res.Fs, 2) : '--') + '</td>'
+      + '<td>' + (r.res ? ((r.res.F - b.F >= 0 ? '+' : '') + altF2(r.res.F - b.F, 2)) : '--') + '</td>'
+      + '<td>' + (r.res ? (r.dA >= 0 ? '+' : '') + altF2(r.dA, 1) + ' m²' : '--') + '</td>'
+      + '<td>' + altF2(r.cost, 2) + ' jt/m</td>'
+      + '<td>' + r.weeks + ' mg</td>'
+      + '<td style="color:' + (r.ok ? (r.thin ? '#fbbf24' : '#34d399') : '#fb7185') + '">' + (r.noChange ? 'sudah aman' : (r.feasible ? 'memenuhi' : (r.thin ? 'cadangan tipis' : 'belum cukup'))) + '</td>'
+      + '<td><button type="button" onclick="altApplyAt(\'' + r.id + '\')" class="btn btn-s" style="padding:2px 7px;font-size:calc(9px*var(--ts))"' + (r.ok ? '' : ' disabled') + '>Terapkan</button></td>'
+      + '</tr>';
+  });
+  h += '</tbody></table></div>';
+  h += '<div class="hint mt-1">Diurutkan dari skor gabungan terbaik (45% biaya, 20% keandalan, 15% waktu, 20% cadangan F). Dosis setiap alternatif diberi cadangan 0,02 di atas batas, jadi F desain ≥ ' + altF2(ALT.target + ALT.buffer, 2) + '. ΔF diukur terhadap kondisi eksisting F ' + altF2(b.F, 2) + '. Biaya = indikasi per meter panjang lereng (galian Rp 45 rb/m³, drainase Rp 400 rb/m, geogrid Rp 350 rb/m², di luar mobilisasi).</div>';
+
+  /* detail alternatif terpilih */
+  if (ALT.sel) {
+    var r = ALT.sel, s = altStatus(r.res ? r.res.F : 0);
+    h += '<div class="optSecT"><i class="fa-solid fa-star"></i> Rekomendasi Utama · ' + r.id + ' ' + altEsc(r.name) + '</div>';
+    h += '<div class="optSwap">'
+      + '<div class="optCard"><div class="optCardL">KONDISI EKSISTING</div>'
+      + '<div class="optCardV" style="color:' + s0.c + '">F ' + altF2(b.F, 2) + '</div>'
+      + '<div class="optCardS">' + s0.t + ' · luas ' + altF2(b.A, 1) + ' m²</div>'
+      + '<div class="optCardS">β ' + altF2(S.beta, 1) + '° · MAT ' + Math.round(S.wt * 100) + '% · q ' + altF2(S.q, 0) + ' kPa</div></div>'
+      + '<div class="optArrow"><i class="fa-solid fa-arrow-right-long"></i></div>'
+      + '<div class="optCard best"><div class="optCardL">SETELAH ' + r.id + '</div>'
+      + '<div class="optCardV" style="color:' + s.c + '">F ' + altF2(r.res.F, 2) + '</div>'
+      + '<div class="optCardS">' + s.t + ' · luas ' + altF2(r.res.A, 1) + ' m² (' + (r.dA >= 0 ? '+' : '') + altF2(r.dA, 1) + ')</div>'
+      + '<div class="optCardS">' + altEsc(r.val) + '</div></div>'
+      + '</div>';
+    h += '<div class="optNote" style="margin-bottom:8px"><b>Mekanisme:</b> ' + altEsc(r.mech) + '<br><b>Kebutuhan lapangan:</b> ' + altEsc(r.need) + '<br><b>Rentang pemakaian:</b> ' + altEsc(r.range) + '</div>';
+  }
+
+  /* metrik ringkas alternatif terpilih */
+  if (ALT.sel && ALT.sel.res) {
+    var r2 = ALT.sel;
+    h += '<div class="optMet">';
+    h += altMetric('F eksisting', altF2(b.F, 2), s0.t, s0.c);
+    h += altMetric('F alternatif', altF2(r2.res.F, 2), altStatus(r2.res.F).t, altStatus(r2.res.F).c);
+    h += altMetric('ΔF', (r2.res.F - b.F >= 0 ? '+' : '') + altF2(r2.res.F - b.F, 2), 'margin ' + altF2(r2.res.F - ALT.target, 2), r2.res.F >= ALT.target ? '#34d399' : '#fb7185');
+    h += altMetric('F gempa', altF2(r2.res.Fs, 2), 'batas ' + altF2(ALT.seis, 2), r2.res.Fs >= ALT.seis ? '#34d399' : '#fbbf24');
+    h += altMetric('Luas penampang', altF2(r2.res.A, 1) + ' m²', 'Δ ' + (r2.dA >= 0 ? '+' : '') + altF2(r2.dA, 1) + ' m²', '#67e8f9');
+    h += altMetric('Volume', altF2(r2.res.A * L, 0) + ' m³', 'Δ ' + (r2.dA * L >= 0 ? '+' : '') + altF2(r2.dA * L, 0) + ' m³', '#a78bfa');
+    h += altMetric('Indikasi biaya', altF2(r2.cost, 2) + ' jt/m', 'total ' + altF2(r2.cost * L, 1) + ' jt', '#fbbf24');
+    h += altMetric('Kedalaman kritis', altF2(r2.res.depth, 1) + ' m', 'R ' + altF2(r2.res.R, 1) + ' m', '#94a3b8');
+    h += '</div>';
+  }
+
+  /* risalah, saran, kesimpulan */
+  h += '<div class="optSecT"><i class="fa-solid fa-file-signature"></i> Risalah Teknis</div><div class="optRisalah">';
+  altRisalah().forEach(function (p) { h += '<p>' + p + '</p>'; });
+  h += '</div>';
+
+  h += '<div class="optSecT"><i class="fa-solid fa-clipboard-check"></i> Saran Teknis</div><div class="optSaran">';
+  altSaran().forEach(function (s) { h += '<div class="optSaranRow"><span class="optSaranP">' + s.p + '</span><div>' + s.t + '</div></div>'; });
+  h += '</div>';
+
+  h += '<div class="optSecT"><i class="fa-solid fa-flag-checkered"></i> Kesimpulan</div>';
+  h += '<div class="optKes">' + altKesimpulan() + '</div>';
+
+  body.innerHTML = h;
+  var stamp = altEl('optStamp');
+  if (stamp) stamp.textContent = 'Dihitung ' + ALT.stamp + ' · ' + ALT.eval + ' evaluasi · ' + altF2(ALT.elapsed, 1) + ' s';
+  var ab = altEl('optApplyBtn');
+  if (ab) { ab.disabled = !ALT.sel; ab.style.opacity = ALT.sel ? '1' : '.45'; }
+}
+
+function altMetric(l, v, s, c) {
   return '<div class="optM"><div class="optML">' + l + '</div><div class="optMV" style="color:' + (c || '#e2e8f0') + '">' + v + '</div><div class="optMS">' + (s || '') + '</div></div>';
 }
 
-function optRisalah() {
-  var b = OPT.base, best = OPT.best, L = S.L || 1;
-  var out = [];
+/* grafik batang F per alternatif */
+function altChart() {
+  var b = ALT.base, rows = [{ id: 'A0', name: 'Eksisting', F: b.F, Fs: b.Fs, sel: false }];
+  ALT.list.forEach(function (r) { if (r.res && !r.na) rows.push({ id: r.id, name: r.name, F: r.res.F, Fs: r.res.Fs, thin: r.thin }); });
+  var W = 660, Hh = 46 + rows.length * 30 + 26, x0 = 92, x1 = W - 16, fMax = 2.0;
+  var X = function (f) { return x0 + Math.max(0, Math.min(fMax, f)) / fMax * (x1 - x0); };
+  var sv = '<svg viewBox="0 0 ' + W + ' ' + Hh + '" width="100%" style="max-width:' + W + 'px;display:block;margin:0 auto" role="img" aria-label="Grafik faktor keamanan tiap alternatif">';
+  sv += '<rect x="0" y="0" width="' + W + '" height="' + Hh + '" fill="rgba(2,6,23,.55)" rx="10"/>';
+  // grid + label sumbu
+  for (var g = 0; g <= fMax + 0.001; g += 0.5) {
+    sv += '<line x1="' + X(g) + '" y1="30" x2="' + X(g) + '" y2="' + (Hh - 22) + '" stroke="rgba(148,163,184,.18)" stroke-width="1"/>';
+    sv += '<text x="' + X(g) + '" y="' + (Hh - 8) + '" fill="#64748b" font-size="8" font-family="JetBrains Mono,monospace" text-anchor="middle">' + g.toFixed(1) + '</text>';
+  }
+  // garis batas
+  sv += '<line x1="' + X(ALT.target) + '" y1="26" x2="' + X(ALT.target) + '" y2="' + (Hh - 20) + '" stroke="#34d399" stroke-width="1.6" stroke-dasharray="5 3"/>';
+  sv += '<text x="' + X(ALT.target) + '" y="20" fill="#6ee7b7" font-size="8" font-weight="700" font-family="JetBrains Mono,monospace" text-anchor="middle">1,50 SNI</text>';
+  if (S.kh > 0) {
+    sv += '<line x1="' + X(ALT.seis) + '" y1="26" x2="' + X(ALT.seis) + '" y2="' + (Hh - 20) + '" stroke="#fbbf24" stroke-width="1.4" stroke-dasharray="3 3"/>';
+    sv += '<text x="' + X(ALT.seis) + '" y="' + (Hh - 22) + '" fill="#fcd34d" font-size="8" font-weight="700" font-family="JetBrains Mono,monospace" text-anchor="middle">1,10</text>';
+  }
+  rows.forEach(function (r, i) {
+    var y = 40 + i * 30, s = altStatus(r.F), col = r.id === 'A0' ? '#64748b' : s.c;
+    sv += '<text x="8" y="' + (y + 11) + '" fill="#cbd5e1" font-size="8.5" font-family="JetBrains Mono,monospace">' + r.id + '</text>';
+    sv += '<text x="30" y="' + (y + 11) + '" fill="#94a3b8" font-size="7.5" font-family="JetBrains Mono,monospace">' + altEsc(r.name.slice(0, 22)) + '</text>';
+    sv += '<rect x="' + x0 + '" y="' + y + '" width="' + (x1 - x0) + '" height="16" fill="rgba(148,163,184,.12)" rx="4"/>';
+    sv += '<rect x="' + x0 + '" y="' + y + '" width="' + Math.max(2, X(r.F) - x0) + '" height="16" fill="' + col + '" rx="4" opacity=".9"/>';
+    sv += '<text x="' + (X(r.F) + 5) + '" y="' + (y + 11.5) + '" fill="' + col + '" font-size="8.5" font-weight="800" font-family="JetBrains Mono,monospace">' + r.F.toFixed(2) + '</text>';
+  });
+  sv += '</svg>';
+  return sv;
+}
+
+/* ---------- narasi ---------- */
+function altRisalah() {
+  var b = ALT.base, L = S.L || 1, out = [];
   if (!b) return ['Model belum siap dihitung.'];
   var m = S.layers[0] || { c: 0, phi: 0, g: 17 };
-  out.push('Optimasi dilakukan pada model penampang yang sedang aktif: tinggi lereng H = ' + optFmt(S.H, 1) + ' m, '
-    + (S.nLift > 1 ? S.nLift + ' lift dengan lebar berm ' + optFmt(S.bermW, 1) + ' m, ' : 'lereng tunggal tanpa berm, ')
-    + 'sudut lereng β = ' + optFmt(S.beta, 1) + '°, muka air tanah ' + Math.round(S.wt * 100) + '% H, beban puncak q = ' + optFmt(S.q, 0) + ' kPa, dan '
-    + 'parameter kuat geser material utama c′ = ' + optFmt(m.c, 0) + ' kPa, φ′ = ' + optFmt(m.phi, 1) + '°, γ = ' + optFmt(m.g, 1) + ' kN/m³. '
-    + 'Analisis memakai kesetimbangan batas metode Bishop yang disederhanakan dengan pencarian bidang gelincir kritis berbentuk lingkaran pada setiap kandidat, sehingga setiap angka F berasal dari bidang kritisnya sendiri, bukan dari satu bidang yang dipakai ulang.');
+  var weak = b.F < ALT.target;
+  var s0 = altStatus(b.F);
 
-  out.push('Fungsi tujuan yang dipakai adalah meminimumkan luas penampang galian prisma lereng, yang ekivalen dengan volume galian bila dikalikan panjang lereng L = ' + optFmt(L, 0) + ' m. '
-    + 'Kendala yang harus dipenuhi adalah F ≥ ' + optFmt(OPT.target, 2) + ' sesuai SNI 8460:2017 untuk kondisi statik'
-    + (S.kh > 0 ? ' dan F ≥ ' + optFmt(OPT.seisTarget, 2) + ' untuk kondisi gempa pseudo-statik dengan kh = ' + optFmt(S.kh, 2) : '')
-    + '. Peubah yang disapu adalah sudut lereng β dari 12° sampai 44°, jumlah lift, dan lebar berm; tinggi lereng H dipertahankan karena ditentukan oleh elevasi rencana.');
+  out.push('Penilaian awal menunjukkan lereng dengan H = ' + altF2(S.H, 1) + ' m, sudut β = ' + altF2(S.beta, 1) + '°, '
+    + Math.round(S.nLift) + ' lift, lebar berm ' + altF2(S.bermW, 1) + ' m, muka air tanah ' + Math.round(S.wt * 100) + '% H, dan beban puncak ' + altF2(S.q, 0) + ' kPa '
+    + 'memperoleh F Bishop ' + altF2(b.F, 2) + ' (' + s0.t + ') dengan bidang gelincir kritis R = ' + altF2(b.R, 1) + ' m pada kedalaman ' + altF2(b.depth, 1) + ' m. '
+    + (weak
+      ? 'Angka ini di bawah batas ' + altF2(ALT.target, 2) + ' yang disyaratkan SNI 8460:2017 untuk kondisi statik, sehingga lereng tergolong lemah dan memerlukan intervensi.'
+      : 'Angka ini sudah memenuhi batas ' + altF2(ALT.target, 2) + ' SNI 8460:2017, sehingga lereng tidak tergolong lemah.')
+    + ' Material utama yang dipakai: c′ = ' + altF2(m.c, 1) + ' kPa, φ′ = ' + altF2(m.phi, 1) + '°, γ = ' + altF2(m.g, 1) + ' kN/m³.');
 
-  if (best) {
-    out.push('Hasil sapuan menunjukkan desain awal F = ' + optFmt(b.F, 2) + ' (' + optStatus(b.F).t + ') dengan luas penampang ' + optFmt(b.A, 1) + ' m². '
-      + 'Kandidat terbaik adalah β = ' + optFmt(best.beta, 1) + '°, ' + best.nLift + ' lift, lebar berm ' + optFmt(best.bermW, 1) + ' m, yang memberi F = ' + optFmt(best.F, 2) + ' (' + optStatus(best.F).t + ') dengan luas ' + optFmt(best.A, 1) + ' m². '
-      + 'Perubahan luas ' + ((best.A - b.A) <= 0 ? 'turun' : 'naik') + ' ' + optFmt(Math.abs((best.A - b.A) / Math.max(1e-6, b.A) * 100), 1) + '% atau setara ' + optFmt(Math.abs((best.A - b.A) * L), 0) + ' m³ galian pada panjang ' + optFmt(L, 0) + ' m. '
-      + 'Optimum alami berada di sekitar batas kendali, yaitu sudut terjal terakhir yang masih memenuhi F = ' + optFmt(OPT.target, 2) + ', karena setiap penurunan sudut menambah galian tanpa memberi manfaat keamanan yang dibayar kembali oleh volume.');
+  out.push('Lima alternatif disusun dari mekanisme yang berbeda, bukan dari variasi angka yang sama. '
+    + 'A1 perlandaian bekerja pada geometri: memperkecil β mengurangi massa penggerak W sin α dan memaksa bidang gelincir lebih dalam, sehingga panjang busur dan tahanan bertambah. '
+    + 'A2 drainase bekerja pada tegangan efektif: menurunkan muka air mengurangi tekanan pori u, dan karena tahanan geser bergantung pada (σ − u) tan φ′, F naik tanpa mengubah geometri sama sekali. '
+    + 'A3 perkuatan bekerja pada komponen kohesi: geogrid atau soil nail menambah tahanan tarik pada bidang gelincir, setara kenaikan c′ efektif. '
+    + 'A4 pengurangan beban bekerja pada sisi penggerak: memindahkan q dari tepi puncak menghapus momen tambahan yang paling berpengaruh pada bidang gelincir dangkal. '
+    + 'A5 kombinasi membagi kebutuhan ke tiga tindakan agar tidak ada satu pekerjaan yang ekstrem dan tidak layak dilaksanakan.');
+
+  out.push('Setiap alternatif dihitung dengan pencarian bidang gelincir kritis sendiri, lalu dosis intervensi minimum dicari dengan pembagian dua sampai F melewati batas ' + altF2(ALT.target, 2) + ' ditambah cadangan 0,02 agar desain tidak berada tepat di ambang. '
+    + 'Hasilnya: ' + ALT.list.map(function (r) {
+      return r.id + ' ' + (r.res ? 'F ' + altF2(r.res.F, 2) + ' dengan ' + r.val : 'tidak dapat dihitung');
+    }).join('; ') + '. '
+    + 'Kolom ΔF menunjukkan tambahan keamanan yang dibeli, sedangkan Δ luas menunjukkan harga geometrinya: alternatif yang hanya mengubah air atau beban tidak menambah galian, sedangkan perlandaian selalu menambah volume.');
+
+  var feas = ALT.list.filter(function (r) { return r.ok; });
+  if (feas.length) {
+    var cheap = feas.reduce(function (a, c) { return (c.score < a.score) ? c : a; });
+    out.push('Dari sisi biaya terbobot, ' + cheap.id + ' (' + cheap.name + ') paling efisien: indikasi ' + altF2(cheap.cost, 2) + ' juta rupiah per meter panjang, setara ' + altF2(cheap.cost * L, 1) + ' juta untuk panjang lereng ' + altF2(L, 0) + ' m, dengan waktu pelaksanaan sekitar ' + cheap.weeks + ' minggu. '
+      + 'Pembobotan memperhitungkan kebutuhan perawatan: drainase dinilai 1,25 kali karena kinerjanya bergantung pada perawatan parit dan subdrain, sedangkan pengurangan beban dinilai 1,4 kali karena bergantung pada disiplin operasional di lapangan. '
+      + 'Perlandaian dan perkuatan dinilai 1,0 kali karena bersifat permanen dan tidak bergantung pada perilaku harian.');
   } else {
-    out.push('Hasil sapuan tidak menemukan kandidat yang memenuhi F ≥ ' + optFmt(OPT.target, 2) + ' pada rentang sudut 12° sampai 44° dengan jumlah lift dan lebar berm yang ada. '
-      + 'F tertinggi yang dicapai adalah ' + optFmt(Math.max.apply(null, OPT.rows.map(function (r) { return r.F; })), 2) + '. '
-      + 'Artinya, dengan material dan tinggi lereng sekarang, memperdangkal geometri saja tidak cukup; diperlukan intervensi lain seperti drainase, perkuatan, atau pengurangan beban.');
+    out.push('Tidak ada alternatif tunggal yang mampu mencapai F ' + altF2(ALT.target, 2) + ' pada rentang dosis yang wajar. Ini berarti lereng termasuk sangat lemah dan perbaikan harus gabungan atau disertai perubahan tata letak yang lebih besar.');
   }
 
-  if (OPT.needDrain && OPT.needDrain.found) {
-    out.push('Karena geometri saja belum memenuhi kendala, dilakukan sapuan muka air tanah. Penurunan MAT sampai ' + Math.round(OPT.needDrain.wt * 100) + '% H pada β ' + optFmt(OPT.needDrain.beta, 1) + '° menghasilkan F = ' + optFmt(OPT.needDrain.F, 2) + ', memenuhi kendala. '
-      + 'Ini menunjukkan tekanan pori memegang peranan besar pada kasus ini, sehingga drainase menjadi bagian dari desain ideal, bukan tambahan opsional.');
-  }
-
-  out.push('Batasan yang perlu disadari: analisis ini 2D kesetimbangan batas dengan bidang gelincir lingkaran, kondisi rembesan tunak, dan gempa pseudo-statik. '
-    + 'Mekanisme non-lingkaran, longsoran progresif, dan pengaruh struktur geologi diskret belum tercakup, sehingga hasil optimasi tetap harus diverifikasi dengan analisis numerik dan penyelidikan lapangan sebelum diterapkan sebagai desain akhir.');
+  out.push('Batasan yang perlu disadari: seluruh angka berasal dari analisis 2D kesetimbangan batas dengan bidang gelincir lingkaran, kondisi rembesan tunak, dan gempa pseudo-statik dengan kh = ' + altF2(S.kh, 2) + '. '
+    + 'Kenaikan kohesi setara pada A3 dan A5 adalah pendekatan untuk menghitung pengaruh perkuatan; panjang dan ikatan geogrid, serta kapasitas nail, tetap harus dihitung terpisah sesuai FHWA atau BS 8006. '
+    + 'Indikasi biaya memakai harga satuan asumsi dan hanya untuk membandingkan alternatif, bukan untuk anggaran. Semua alternatif wajib diverifikasi dengan penyelidikan tanah, analisis numerik, dan pemantauan instrumentasi sebelum diterapkan.');
   return out;
 }
 
-function optSaran() {
-  var b = OPT.base, best = OPT.best, out = [];
-  if (best) {
-    out.push({ p: 'P1', t: '<b>Terapkan geometri hasil optimasi:</b> β ' + optFmt(best.beta, 1) + '°, ' + best.nLift + ' lift, lebar berm ' + optFmt(best.bermW, 1) + ' m. Nilai ini memberi F ' + optFmt(best.F, 2) + ' dan menghemat ' + optFmt(Math.max(0, (b.A - best.A) * (S.L || 1)), 0) + ' m³ galian dibanding desain awal.' });
-    out.push({ p: 'P2', t: '<b>Jaga margin, jangan memakai batas:</b> rancang pada F ≥ ' + optFmt(OPT.target + 0.05, 2) + ' agar ketidakpastian parameter (c′ dan φ′ hasil uji) tidak langsung menurunkan status. Satu titik lemah pada lapisan di bawah kaki lereng bisa menurunkan F 0,1 sampai 0,2.' });
-  } else {
-    out.push({ p: 'P1', t: '<b>Geometri saja tidak cukup.</b> Turunkan sudut lereng sampai batas lahan yang tersedia, lalu kombinasikan dengan drainase dan perkuatan. Jangan mengandalkan satu tindakan tunggal.' });
+function altSaran() {
+  var b = ALT.base, out = [], L = S.L || 1;
+  if (!b) return [{ p: 'P1', t: 'Model belum siap dihitung.' }];
+  var feas = ALT.list.filter(function (r) { return r.ok; });
+  var weak = b.F < ALT.target;
+
+  if (ALT.sel && ALT.sel.res) {
+    var s = ALT.sel;
+    out.push({ p: 'P1', t: '<b>Pilihan utama: ' + s.id + ' ' + altEsc(s.name) + '.</b> ' + altEsc(s.val) + ' memberi F ' + altF2(s.res.F, 2) + ' (' + altStatus(s.res.F).t + ') dengan indikasi biaya ' + altF2(s.cost, 2) + ' juta/m. ' + altEsc(s.need) + '.' });
   }
-  if (OPT.needDrain && OPT.needDrain.found) {
-    out.push({ p: 'P3', t: '<b>Drainase:</b> turunkan muka air tanah ke ' + Math.round(OPT.needDrain.wt * 100) + '% H dengan saluran permukaan, parit di berm, dan subdrain horizontal bila perlu. Verifikasi dengan piezometer setelah pemasangan.' });
-  } else {
-    out.push({ p: 'P3', t: '<b>Kendali air:</b> pertahankan sistem drainase permukaan pada setiap berm, tutup retakan tarik di puncak, dan cegah genangan di area beban puncak karena kenaikan MAT 10% H dapat menurunkan F sekitar 0,05 sampai 0,12.' });
+  if (feas.length > 1) {
+    var alt2 = feas.filter(function (r) { return !ALT.sel || r.id !== ALT.sel.id; })
+      .reduce(function (a, c) { return (c.score < a.score) ? c : a; });
+    out.push({ p: 'P2', t: '<b>Cadangan: ' + alt2.id + ' ' + altEsc(alt2.name) + '.</b> F ' + altF2(alt2.res.F, 2) + ' dengan biaya ' + altF2(alt2.cost, 2) + ' juta/m. Dipakai bila ' + (ALT.sel ? ALT.sel.id : 'alternatif utama') + ' terhalang kondisi lahan atau waktu pelaksanaan.' });
   }
-  out.push({ p: 'P4', t: '<b>Verifikasi:</b> lakukan analisis numerik (elemen hingga atau kesetimbangan batas dengan bidang non-lingkaran), uji kuat geser sisa untuk material lepas, dan pasang instrumentasi (inklinometer, piezometer, patok geser) pada penampang kritis sebelum konstruksi.' });
+  out.push({ p: 'P3', t: '<b>Kendali air tetap wajib, apa pun pilihannya.</b> Pertahankan parit di setiap berm, tutup retakan tarik di puncak, dan jangan biarkan genangan di area beban. Kenaikan MAT ' + altF2(0.1 * S.H, 1) + ' m saja dapat menurunkan F sekitar 0,05 sampai 0,12 pada lereng ini.' });
+  out.push({ p: 'P4', t: '<b>Jangan berhenti di angka batas.</b> Rancang pada F ≥ ' + altF2(ALT.target + 0.08, 2) + ' agar ketidakpastian c′ dan φ′ hasil uji tidak langsung menurunkan status. Tambahkan faktor keamanan pada dosis ' + (ALT.sel ? ALT.sel.id : 'alternatif terpilih') + ' sekitar 10% dari kebutuhan minimum.' });
+  out.push({ p: 'P5', t: '<b>Verifikasi dan pemantauan.</b> Pasang piezometer dan inklinometer pada penampang kritis, lakukan pembacaan awal sebelum konstruksi, lalu bandingkan dengan hasil model. Bila simpangan atau tekanan pori melebihi prediksi, tambah dosis intervensi sebelum melanjutkan pekerjaan.' });
+  if (!weak) out.push({ p: 'P6', t: '<b>Lereng sudah memenuhi batas.</b> Alternatif di atas tidak wajib; gunakan hanya bila ingin menambah cadangan keamanan atau menekan biaya galian pada tahap lanjut.' });
   return out;
 }
 
-function optKesimpulan() {
-  var b = OPT.base, best = OPT.best, L = S.L || 1;
+function altKesimpulan() {
+  var b = ALT.base, L = S.L || 1;
   if (!b) return 'Model belum siap dihitung.';
-  if (best) {
-    var eff = (b.A - best.A) / Math.max(1e-6, b.A) * 100;
-    return 'Desain awal dengan β ' + optFmt(b.beta, 1) + '° memberi F ' + optFmt(b.F, 2) + ' (' + optStatus(b.F).t + '). '
-      + 'Desain ideal hasil optimasi adalah <b>β ' + optFmt(best.beta, 1) + '° dengan ' + best.nLift + ' lift dan lebar berm ' + optFmt(best.bermW, 1) + ' m</b>, memberi <b>F ' + optFmt(best.F, 2) + '</b> (' + optStatus(best.F).t + ') '
-      + 'dengan luas penampang ' + optFmt(best.A, 1) + ' m² setara volume ' + optFmt(best.A * L, 0) + ' m³, '
-      + (eff >= 0 ? 'menghemat ' + optFmt(eff, 1) + '% galian' : 'menambah ' + optFmt(-eff, 1) + '% galian untuk mencapai keamanan') + ' terhadap desain awal. '
-      + 'Kesimpulannya, geometri tersebut layak dipakai sebagai dasar desain, dengan catatan drainase dan verifikasi lapangan tetap dijalankan sesuai saran teknis di atas.';
+  var s0 = altStatus(b.F), weak = b.F < ALT.target;
+  var feas = ALT.list.filter(function (r) { return r.ok; });
+  var h = 'Kondisi eksisting memberi F ' + altF2(b.F, 2) + ' (' + s0.t + '), ' + (weak ? 'di bawah' : 'memenuhi') + ' batas ' + altF2(ALT.target, 2) + ' SNI 8460:2017. ';
+  if (!feas.length) {
+    return h + 'Tidak ada alternatif tunggal yang mencapai batas pada dosis wajar, sehingga perbaikan harus berupa kombinasi atau perubahan tata letak yang lebih besar. '
+      + 'Kesimpulannya, lereng ini tidak boleh dipakai pada konfigurasi sekarang dan perlu redesain menyeluruh.';
   }
-  return 'Tidak ada geometri pada rentang yang disapu yang memenuhi F ≥ ' + optFmt(OPT.target, 2) + '. '
-    + 'Kesimpulannya, desain ideal untuk lereng ini tidak dapat dicapai hanya dengan mengatur sudut, jumlah lift, dan lebar berm; '
-    + 'diperlukan drainase, perkuatan, atau pengurangan beban puncak, lalu optimasi dijalankan ulang pada geometri yang sudah diperkuat.';
+  if (ALT.sel && ALT.sel.res) {
+    var s = ALT.sel, s1 = altStatus(s.res.F);
+    h += 'Dari lima alternatif yang dihitung, <b>' + s.id + ' ' + altEsc(s.name) + '</b> dipilih sebagai desain utama: ' + altEsc(s.val)
+      + ' menghasilkan <b>F ' + altF2(s.res.F, 2) + '</b> (' + s1.t + '), naik ' + altF2(s.res.F - b.F, 2) + ' dari kondisi eksisting, '
+      + 'dengan indikasi biaya ' + altF2(s.cost, 2) + ' juta rupiah per meter (' + altF2(s.cost * L, 1) + ' juta untuk ' + altF2(L, 0) + ' m) dan waktu sekitar ' + s.weeks + ' minggu. '
+      + 'Perubahan luas penampang ' + (s.dA >= 0 ? 'bertambah ' : 'berkurang ') + altF2(Math.abs(s.dA), 1) + ' m², setara ' + altF2(Math.abs(s.dA * L), 0) + ' m³. ';
+  }
+  var cheapest = feas.reduce(function (a, c) { return (c.cost < a.cost) ? c : a; });
+  var strongest = feas.reduce(function (a, c) { return (c.res.F > a.res.F) ? c : a; });
+  h += 'Bila yang dikejar biaya terendah, ' + cheapest.id + ' (' + altF2(cheapest.cost, 2) + ' juta/m) adalah pilihan termurah; bila yang dikejar cadangan keamanan terbesar, ' + strongest.id + ' memberi F ' + altF2(strongest.res.F, 2) + '. '
+    + 'Kesimpulannya, lereng ini dapat diperbaiki sampai memenuhi SNI 8460:2017 melalui lebih dari satu jalur, dan pemilihan akhir sebaiknya mengikuti ketersediaan lahan, anggaran, serta kemampuan perawatan jangka panjang.';
+  return h;
 }
 
 /* ---------- terapkan ---------- */
-function optApply() {
-  var best = OPT.best;
-  if (!best) { try { toast('Belum ada desain ideal untuk diterapkan'); } catch (e) {} return; }
+function altApplyAt(id) {
+  var r = ALT.list.filter(function (x) { return x.id === id; })[0];
+  if (!r || !r.res) { try { toast('Alternatif ini belum dapat diterapkan'); } catch (e) {} return; }
   try {
-    if (typeof simSet === 'function') {
-      simSet('nLift', best.nLift);
-      simSet('H', S.H);
-      simSet('beta', best.beta);
-      simSet('bermW', best.bermW);
-      if (best.wt !== S.wt && Math.abs(best.wt - S.wt) > 0.001 && S.pore === 'phreatic') simSet('wt', best.wt);
-    } else {
-      S.beta = best.beta; S.nLift = best.nLift; S.bermW = best.bermW;
-      S.hLift = S.H / Math.max(1, S.nLift);
-      recalcAll(); simSync();
-    }
-  } catch (e) { console.error('optApply', e); }
-  OPT.applied = true;
-  try { toast('Desain ideal diterapkan: β ' + optFmt(best.beta, 1) + '° · ' + best.nLift + ' lift · berm ' + optFmt(best.bermW, 1) + ' m · F ' + (RES ? optFmt(RES.Fb, 2) : optFmt(best.F, 2))); } catch (e) {}
+    r.apply(r.st);
+    if (typeof recalcAll === 'function') recalcAll();
+    if (typeof simSync === 'function') simSync();
+  } catch (e) { console.error('altApplyAt', e); }
+  ALT.sel = r; ALT.applied = true;
+  try {
+    toast(r.id + ' diterapkan · F sekarang ' + (RES ? altF2(RES.Fb, 2) : altF2(r.res.F, 2)) + ' (' + altStatus(RES ? RES.Fb : r.res.F).t + ')');
+  } catch (e) {}
   optClose();
 }
 
-/* ---------- buka / tutup ---------- */
-function optOpen() {
-  var m = optEl('optModal'); if (!m) return;
-  m.classList.add('on');
-  if (!OPT.rows.length) optRun();
-  else optRender();
-}
+function optApply() { if (ALT.sel) altApplyAt(ALT.sel.id); }
 
-function optClose() { var m = optEl('optModal'); if (m) m.classList.remove('on'); }
+/* ---------- buka / tutup / ulang ---------- */
+function optOpen() {
+  var m = altEl('optModal'); if (!m) return;
+  m.classList.add('on');
+  if (!ALT.list.length) optRun(); else optRender();
+}
+function optClose() { var m = altEl('optModal'); if (m) m.classList.remove('on'); }
 
 document.addEventListener('keydown', function (e) {
   if (e.key !== 'Escape') return;
-  var m = optEl('optModal');
+  var m = altEl('optModal');
   if (m && m.classList.contains('on')) optClose();
 });
 
 /* ---------- Word ---------- */
 function optWord() {
-  var b = OPT.base, best = OPT.best;
-  if (!b) { try { toast('Jalankan optimasi dulu'); } catch (e) {} return; }
+  var b = ALT.base;
+  if (!b) { try { toast('Hitung alternatif dulu'); } catch (e) {} return; }
   var L = S.L || 1;
-  var esc = function (s) { return String(s).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); };
-  var rows = OPT.rows.slice().filter(function (r) { return isFinite(r.F); }).sort(function (a, c) {
-    var fa = optFeasible(a) ? 0 : 1, fc = optFeasible(c) ? 0 : 1;
-    if (fa !== fc) return fa - fc;
-    return a.A - c.A;
-  }).slice(0, 12);
   var tbl = '<table border="1" cellspacing="0" cellpadding="4" style="border-collapse:collapse;font-family:Arial;font-size:8.5pt;width:100%">'
-    + '<tr style="background:#E2E8F0;font-weight:bold"><td>#</td><td>β (°)</td><td>Lift</td><td>Berm (m)</td><td>MAT (%H)</td><td>F Bishop</td><td>F gempa</td><td>Luas (m²)</td><td>Status</td></tr>';
-  rows.forEach(function (r, i) {
-    tbl += '<tr><td>' + (i + 1) + '</td><td>' + optFmt(r.beta, 1) + '</td><td>' + r.nLift + '</td><td>' + optFmt(r.bermW, 1) + '</td><td>'
-      + Math.round(r.wt * 100) + '</td><td><b>' + optFmt(r.F, 2) + '</b></td><td>' + optFmt(r.Fs, 2) + '</td><td>' + optFmt(r.A, 1) + '</td><td>'
-      + (optFeasible(r) ? 'memenuhi' : optStatus(r.F).t) + '</td></tr>';
+    + '<tr style="background:#E2E8F0;font-weight:bold"><td>Kode</td><td>Alternatif</td><td>Perubahan</td><td>F</td><td>F gempa</td><td>ΔF</td><td>Δ luas (m²)</td><td>Biaya (jt/m)</td><td>Waktu</td><td>Status</td></tr>';
+  ALT.list.forEach(function (r) {
+    tbl += '<tr><td>' + r.id + '</td><td>' + altEsc(r.name) + '</td><td>' + altEsc(r.val) + '</td><td><b>' + (r.res ? altF2(r.res.F, 2) : '--') + '</b></td><td>'
+      + (r.res ? altF2(r.res.Fs, 2) : '--') + '</td><td>' + (r.res ? ((r.res.F - b.F >= 0 ? '+' : '') + altF2(r.res.F - b.F, 2)) : '--') + '</td><td>'
+      + (r.res ? (r.dA >= 0 ? '+' : '') + altF2(r.dA, 1) : '--') + '</td><td>' + altF2(r.cost, 2) + '</td><td>' + r.weeks + ' mg</td><td>'
+      + (r.noChange ? 'sudah aman' : (r.feasible ? 'memenuhi' : (r.thin ? 'cadangan tipis' : 'belum cukup'))) + '</td></tr>';
   });
   tbl += '</table>';
 
   var met = '<table border="1" cellspacing="0" cellpadding="4" style="border-collapse:collapse;font-family:Arial;font-size:9pt;width:100%">'
-    + '<tr><td>F desain awal</td><td><b>' + optFmt(b.F, 2) + '</b></td><td>F desain ideal</td><td><b>' + (best ? optFmt(best.F, 2) : '--') + '</b></td></tr>'
-    + '<tr><td>β awal</td><td>' + optFmt(b.beta, 1) + '°</td><td>β ideal</td><td><b>' + (best ? optFmt(best.beta, 1) + '°' : '--') + '</b></td></tr>'
-    + '<tr><td>Luas awal</td><td>' + optFmt(b.A, 1) + ' m²</td><td>Luas ideal</td><td><b>' + (best ? optFmt(best.A, 1) + ' m²' : '--') + '</b></td></tr>'
-    + '<tr><td>Volume awal</td><td>' + optFmt(b.A * L, 0) + ' m³</td><td>Volume ideal</td><td><b>' + (best ? optFmt(best.A * L, 0) + ' m³' : '--') + '</b></td></tr>'
-    + '<tr><td>Sasaran F (SNI 8460)</td><td>' + optFmt(OPT.target, 2) + '</td><td>Evaluasi / waktu</td><td>' + OPT.eval + ' / ' + optFmt(OPT.elapsed, 1) + ' s</td></tr>'
+    + '<tr><td>F eksisting</td><td><b>' + altF2(b.F, 2) + '</b> (' + altStatus(b.F).t + ')</td><td>Batas SNI 8460</td><td>' + altF2(ALT.target, 2) + ' statik / ' + altF2(ALT.seis, 2) + ' gempa</td></tr>'
+    + '<tr><td>H / β / lift / berm</td><td>' + altF2(S.H, 1) + ' m · ' + altF2(S.beta, 1) + '° · ' + Math.round(S.nLift) + ' · ' + altF2(S.bermW, 1) + ' m</td><td>MAT / q / kh</td><td>' + Math.round(S.wt * 100) + '% H · ' + altF2(S.q, 0) + ' kPa · ' + altF2(S.kh, 2) + '</td></tr>'
+    + (ALT.sel && ALT.sel.res ? '<tr><td>Alternatif terpilih</td><td><b>' + ALT.sel.id + ' ' + altEsc(ALT.sel.name) + '</b></td><td>F setelah perbaikan</td><td><b>' + altF2(ALT.sel.res.F, 2) + '</b> (' + altStatus(ALT.sel.res.F).t + ')</td></tr>'
+      + '<tr><td>Perubahan parameter</td><td>' + altEsc(ALT.sel.val) + '</td><td>Indikasi biaya</td><td>' + altF2(ALT.sel.cost, 2) + ' jt/m (' + altF2(ALT.sel.cost * L, 1) + ' jt total)</td></tr>' : '')
     + '</table>';
 
-  var ris = optRisalah().map(function (p) { return '<p style="text-align:justify">' + p + '</p>'; }).join('');
-  var sar = optSaran().map(function (s) { return '<p><b>' + s.p + '.</b> ' + s.t + '</p>'; }).join('');
+  var ris = altRisalah().map(function (p) { return '<p style="text-align:justify">' + p + '</p>'; }).join('');
+  var sar = altSaran().map(function (s) { return '<p><b>' + s.p + '.</b> ' + s.t + '</p>'; }).join('');
 
-  var html = '<html><head><meta charset="utf-8"><title>Optimasi Geometri Lereng</title></head><body style="font-family:Arial;font-size:10pt;margin:32px">'
-    + '<h1 style="font-size:15pt;color:#0f766e;margin-bottom:2px">RISALAH OPTIMASI GEOMETRI LERENG</h1>'
-    + '<div style="font-size:8pt;color:#64748B;letter-spacing:2px;margin-bottom:14px">SLOPE STABILITY COMMAND CENTRE PRO v3.1 · SNI 8460:2017</div>'
-    + '<p>Model: H ' + optFmt(S.H, 1) + ' m · β ' + optFmt(S.beta, 1) + '° · ' + Math.round(S.nLift) + ' lift · berm ' + optFmt(S.bermW, 1) + ' m · MAT ' + Math.round(S.wt * 100) + '% H · q ' + optFmt(S.q, 0) + ' kPa · kh ' + optFmt(S.kh, 2) + ' · panjang 3D ' + optFmt(L, 0) + ' m.</p>'
-    + '<h2 style="font-size:11pt;color:#0f766e">1. Metrik Optimasi</h2>' + met
-    + '<h2 style="font-size:11pt;color:#0f766e">2. Kandidat Geometri</h2>' + tbl
+  var html = '<html><head><meta charset="utf-8"><title>Alternatif Desain Lereng</title></head><body style="font-family:Arial;font-size:10pt;margin:32px">'
+    + '<h1 style="font-size:15pt;color:#0f766e;margin-bottom:2px">RISALAH ALTERNATIF DESAIN LERENG</h1>'
+    + '<div style="font-size:8pt;color:#64748B;letter-spacing:2px;margin-bottom:14px">SLOPE STABILITY COMMAND CENTRE PRO v3.2 · SNI 8460:2017</div>'
+    + '<h2 style="font-size:11pt;color:#0f766e">1. Ringkasan Metrik</h2>' + met
+    + '<h2 style="font-size:11pt;color:#0f766e">2. Matriks Lima Alternatif</h2>' + tbl
     + '<h2 style="font-size:11pt;color:#0f766e">3. Risalah Teknis</h2>' + ris
     + '<h2 style="font-size:11pt;color:#0f766e">4. Saran Teknis</h2>' + sar
-    + '<h2 style="font-size:11pt;color:#0f766e">5. Kesimpulan</h2><p style="text-align:justify">' + optKesimpulan() + '</p>'
+    + '<h2 style="font-size:11pt;color:#0f766e">5. Kesimpulan</h2><p style="text-align:justify">' + altKesimpulan() + '</p>'
     + '<p style="font-size:8pt;color:#64748B;margin-top:18px">Dihasilkan ' + new Date().toLocaleString('id-ID') + ' · Ir. Mohamad Hartadi · Geoteknik &amp; Rekayasa Sipil</p>'
     + '</body></html>';
 
   try {
-    if (typeof downloadDoc === 'function') downloadDoc('Risalah_Optimasi_Geometri_Lereng.doc', html);
+    if (typeof downloadDoc === 'function') downloadDoc('Risalah_Alternatif_Desain_Lereng.doc', html);
     else {
       var blob = new Blob(['\ufeff', html], { type: 'application/msword' });
       var a = document.createElement('a'); a.href = URL.createObjectURL(blob);
-      a.download = 'Risalah_Optimasi_Geometri_Lereng.doc'; a.click();
+      a.download = 'Risalah_Alternatif_Desain_Lereng.doc'; a.click();
     }
-    toast('Risalah optimasi diunduh (Word)');
+    toast('Risalah alternatif desain diunduh (Word)');
   } catch (e) { console.error('optWord', e); }
 }
 
 /* ---------- pemasangan modal ---------- */
-(function optInit() {
+(function altInit() {
   var bind = function () {
-    var m = optEl('optModal');
+    var m = altEl('optModal');
     if (m && !m.__bound) {
       m.__bound = true;
       m.addEventListener('click', function (e) { if (e.target === m) optClose(); });
