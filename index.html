@@ -506,6 +506,132 @@ body.cvFsLock{overflow:hidden}
   #cvDashWrap.fsCanvas #cvFsExit{right:6px;top:6px;padding:4px 8px;font-size:calc(9px*var(--ts))}
 }
 
+/* ============================================================
+   v3.1 · IMPOR CAD/GAMBAR + OPTIMALKAN + RAPIKAN DASBOR
+   ============================================================ */
+
+/* ---- pila tombol di atas gambar penampang ---- */
+.runRow{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.runBtn.imp{background:linear-gradient(135deg,#fbbf24 0%,#f97316 55%,#fb7185 100%);color:#1a1205;font-size:calc(9px*var(--ts));padding:7px 12px 7px 9px}
+.runBtn.opt{background:linear-gradient(135deg,#a78bfa 0%,#e879f9 55%,#22d3ee 100%);color:#12081f;font-size:calc(9px*var(--ts));padding:7px 12px 7px 9px}
+.runBtn.imp .runIco{color:#fbbf24}
+.runBtn.opt .runIco{color:#a78bfa}
+.runBtn.imp.on{box-shadow:0 8px 22px -8px rgba(251,191,36,.95),0 0 0 1px rgba(255,255,255,.45) inset}
+.runBtn.imp::after,.runBtn.opt::after{animation:none;border-color:rgba(255,255,255,.35)}
+@media (max-width:560px){
+  .runBtn.imp,.runBtn.opt{padding:6px;width:34px;height:34px;justify-content:center}
+  .runBtn.imp .runTxt,.runBtn.opt .runTxt{display:none}
+  .runBtn.imp .runIco,.runBtn.opt .runIco{width:22px;height:22px;font-size:calc(10px*var(--ts))}
+}
+
+/* ---- modal impor ---- */
+.impDrop{
+  border:2px dashed rgba(251,191,36,.45);border-radius:14px;padding:14px 12px;text-align:center;cursor:pointer;
+  background:linear-gradient(160deg,rgba(251,191,36,.09),rgba(2,6,23,.35));transition:.2s;
+}
+.impDrop:hover,.impDrop.over{border-color:rgba(251,191,36,.95);background:linear-gradient(160deg,rgba(251,191,36,.2),rgba(2,6,23,.5))}
+.impDrop i{font-size:calc(22px*var(--ts));color:#fbbf24;display:block;margin-bottom:4px}
+.impDropT{font-family:'JetBrains Mono',monospace;font-size:calc(10px*var(--ts));font-weight:800;color:#fde68a}
+.impDropS{font-family:'JetBrains Mono',monospace;font-size:calc(8px*var(--ts));color:#94a3b8;margin-top:3px;line-height:1.5}
+.impInfo{margin:8px 0;padding:6px 9px;border-radius:9px;background:rgba(15,23,42,.75);border:1px solid rgba(148,163,184,.25);
+  font-family:'JetBrains Mono',monospace;font-size:calc(9px*var(--ts));color:#cbd5e1;line-height:1.55}
+.impInfo.bad{background:rgba(127,29,29,.35);border-color:rgba(248,113,113,.6);color:#fecaca}
+.impGrid{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:860px){.impGrid{grid-template-columns:1.55fr 1fr}}
+.impPrevWrap{background:#020a15;border:1px solid rgba(148,163,184,.25);border-radius:12px;padding:6px}
+#impPrev{width:100%;height:auto;border-radius:8px;cursor:crosshair;display:block}
+.impCtl label{margin-bottom:5px}
+.impCtl .inp{padding:5px 8px;font-size:calc(10px*var(--ts))}
+.impCtl .hint{font-size:calc(8px*var(--ts))}
+
+/* ---- modal optimalkan ---- */
+.optHero{border-radius:14px;padding:10px 12px;margin-bottom:9px;
+  background:linear-gradient(135deg,rgba(167,139,250,.18),rgba(34,211,238,.12) 60%,rgba(2,6,23,.4));
+  border:1px solid rgba(167,139,250,.45)}
+.optHeroT{font-family:Orbitron,ui-sans-serif,sans-serif;font-weight:900;letter-spacing:.06em;color:#ddd6fe;font-size:calc(11px*var(--ts));display:flex;align-items:center;gap:7px}
+.optHeroS{font-family:'JetBrains Mono',monospace;font-size:calc(8.5px*var(--ts));color:#a5b4fc;margin-top:3px;line-height:1.6}
+.optSwap{display:grid;grid-template-columns:1fr;gap:8px;align-items:center;margin-bottom:10px}
+@media (min-width:700px){.optSwap{grid-template-columns:1fr auto 1fr}}
+.optCard{border-radius:12px;padding:9px 11px;background:rgba(15,23,42,.8);border:1px solid rgba(148,163,184,.28)}
+.optCard.best{border-color:rgba(52,211,153,.7);background:linear-gradient(150deg,rgba(6,78,59,.5),rgba(2,6,23,.75));box-shadow:0 10px 26px -16px rgba(52,211,153,.8)}
+.optCardL{font-family:'JetBrains Mono',monospace;font-size:calc(8px*var(--ts));font-weight:800;letter-spacing:.1em;color:#94a3b8}
+.optCardV{font-family:Orbitron,ui-sans-serif,sans-serif;font-weight:900;font-size:calc(19px*var(--ts));line-height:1.15}
+.optCardS{font-family:'JetBrains Mono',monospace;font-size:calc(8.5px*var(--ts));color:#cbd5e1;line-height:1.5}
+.optArrow{text-align:center;color:#a78bfa;font-size:calc(16px*var(--ts))}
+.optWarn{border-radius:12px;padding:9px 11px;margin-bottom:10px;background:rgba(120,53,15,.4);border:1px solid rgba(251,146,60,.6);
+  font-family:'JetBrains Mono',monospace;font-size:calc(9px*var(--ts));color:#fed7aa;line-height:1.65}
+.optMet{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:10px}
+@media (min-width:640px){.optMet{grid-template-columns:repeat(4,1fr)}}
+.optM{border-radius:10px;padding:7px 9px;background:rgba(15,23,42,.72);border:1px solid rgba(148,163,184,.22)}
+.optML{font-family:'JetBrains Mono',monospace;font-size:calc(7.5px*var(--ts));font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#94a3b8}
+.optMV{font-family:Orbitron,ui-sans-serif,sans-serif;font-weight:900;font-size:calc(14px*var(--ts));line-height:1.2}
+.optMS{font-family:'JetBrains Mono',monospace;font-size:calc(7.5px*var(--ts));color:#64748b;line-height:1.4}
+.optSecT{font-family:'JetBrains Mono',monospace;font-size:calc(10px*var(--ts));font-weight:900;letter-spacing:.05em;text-transform:uppercase;
+  color:#c4b5fd;margin:12px 0 6px;padding-bottom:4px;border-bottom:1px solid rgba(148,163,184,.25);display:flex;align-items:center;gap:6px}
+.optTblWrap{overflow-x:auto;border-radius:10px;border:1px solid rgba(148,163,184,.22)}
+.optTbl{width:100%;border-collapse:collapse;font-family:'JetBrains Mono',monospace;font-size:calc(8.5px*var(--ts))}
+.optTbl th{background:rgba(30,41,59,.95);color:#a5f3fc;text-align:left;padding:5px 7px;font-weight:800;white-space:nowrap;position:sticky;top:0}
+.optTbl td{padding:4px 7px;border-top:1px solid rgba(148,163,184,.16);color:#e2e8f0;white-space:nowrap}
+.optTbl tbody tr:nth-child(even){background:rgba(15,23,42,.55)}
+.optTbl tr.best{background:rgba(6,78,59,.55)!important;box-shadow:inset 3px 0 0 #34d399}
+.optRisalah p{font-family:'JetBrains Mono',monospace;font-size:calc(9.5px*var(--ts));line-height:1.75;color:#cbd5e1;margin-bottom:7px;text-align:justify}
+.optSaranRow{display:flex;gap:8px;align-items:flex-start;margin-bottom:6px;font-family:'JetBrains Mono',monospace;font-size:calc(9.5px*var(--ts));line-height:1.7;color:#cbd5e1}
+.optSaranP{flex:none;width:26px;height:22px;border-radius:7px;display:grid;place-items:center;font-weight:900;font-size:calc(9px*var(--ts));
+  background:linear-gradient(135deg,#a78bfa,#22d3ee);color:#0b1120}
+.optKes{border-radius:12px;padding:9px 11px;background:linear-gradient(140deg,rgba(6,78,59,.45),rgba(2,6,23,.7));
+  border:1px solid rgba(52,211,153,.55);font-family:'JetBrains Mono',monospace;font-size:calc(9.5px*var(--ts));line-height:1.75;color:#d1fae5}
+.optProg{border-radius:12px;padding:10px 12px;background:rgba(15,23,42,.8);border:1px solid rgba(167,139,250,.45)}
+.optBar{height:7px;border-radius:999px;background:rgba(148,163,184,.25);overflow:hidden}
+.optBar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#a78bfa,#22d3ee,#fbbf24);transition:width .18s linear}
+.optNote{border-radius:10px;padding:7px 9px;background:rgba(8,47,73,.6);border:1px solid rgba(56,189,248,.45);
+  font-family:'JetBrains Mono',monospace;font-size:calc(9px*var(--ts));line-height:1.65;color:#bae6fd}
+
+/* ============================================================
+   RAPIKAN DASBOR: kartu, tipografi, kontrol, tabel
+   ============================================================ */
+.card{border-radius:18px!important;box-shadow:0 20px 46px -34px rgba(0,0,0,.95),0 1px 0 rgba(255,255,255,.04) inset}
+.kpi{transition:transform .18s ease,box-shadow .2s ease,border-color .2s;background:linear-gradient(160deg,rgba(11,19,36,.96),rgba(2,6,23,.9))}
+.kpi:hover{transform:translateY(-2px);box-shadow:0 16px 30px -20px rgba(16,185,129,.6)}
+html:not(.dark) .kpi{background:linear-gradient(160deg,#ffffff,#f1f5f9)}
+.hint{color:#94a3b8}
+html:not(.dark) .hint{color:#475569}
+
+/* label seksi ① ② ③ … jadi chip yang jelas */
+.card .hint.font-black.uppercase{
+  display:flex;align-items:center;gap:6px;
+  background:linear-gradient(90deg,rgba(16,185,129,.16),rgba(16,185,129,0) 85%);
+  border-left:3px solid rgba(16,185,129,.85);
+  padding:5px 9px;border-radius:0 9px 9px 0;margin-top:12px!important;margin-bottom:7px!important;
+  letter-spacing:.08em;
+}
+.card .hint.font-black.uppercase:nth-of-type(1){margin-top:4px!important}
+
+/* input & slider lebih nyaman di semua layar */
+.inp{border-radius:10px!important;transition:border-color .15s,box-shadow .15s}
+.inp:focus{outline:none;border-color:rgba(52,211,153,.85);box-shadow:0 0 0 3px rgba(16,185,129,.18)}
+input[type=range]{height:22px;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{width:16px;height:16px;border-radius:50%;
+  background:linear-gradient(135deg,#34d399,#22d3ee);border:2px solid #04120c;box-shadow:0 2px 8px rgba(34,211,238,.6);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;
+  background:linear-gradient(135deg,#34d399,#22d3ee);border:2px solid #04120c;cursor:pointer}
+
+/* tabel lebih terbaca */
+table tbody tr:nth-child(even){background:rgba(15,23,42,.45)}
+html:not(.dark) table tbody tr:nth-child(even){background:rgba(241,245,249,.9)}
+
+/* navigasi tab: pil aktif lebih tegas */
+.nav button{transition:transform .15s,background .2s,color .2s,box-shadow .2s}
+.nav button:hover{transform:translateY(-1px)}
+.nav button.on,.nav button.active{box-shadow:0 10px 22px -14px rgba(34,211,238,.9)}
+
+/* modal lebih lega di layar kecil */
+@media (max-width:640px){
+  .card{border-radius:15px!important}
+  .modal{padding:8px}
+  .optCardV{font-size:calc(17px*var(--ts))}
+  .impDrop{padding:11px 9px}
+}
+
 /* ===== v2.4 · CYBER GUARD HUD (dari My Profil V13) ===== */
 /* ============================================================
    V13 · CYBER GUARD HUD — proteksi konten + animasi penjaga
@@ -1384,6 +1510,14 @@ html:not(.dark) .dirTip b{color:#0369a1}
               <span id="runHudSt">–</span>
             </div>
           </div>
+          <div class="runRow">
+            <button type="button" id="impBtn" class="runBtn imp" onclick="impOpen()" title="Impor gambar / CAD (DXF, JPG, PNG, TIFF)">
+              <span class="runIco"><i class="fa-solid fa-file-import"></i></span><span class="runTxt">IMPOR</span>
+            </button>
+            <button type="button" id="optBtn" class="runBtn opt" onclick="optOpen()" title="Optimalkan geometri: cari desain ideal dengan F ≥ 1,50 dan galian minimum">
+              <span class="runIco"><i class="fa-solid fa-wand-magic-sparkles"></i></span><span class="runTxt">OPTIMALKAN</span>
+            </button>
+          </div>
           <button type="button" id="runBtn" class="runBtn" onclick="simRunFromCanvas()" title="Jalankan analisis berjalan: sapuan muka air tanah 0–100% dengan nilai F hidup">
             <span class="runIco"><i class="fa-solid fa-play"></i></span>
             <span class="runTxt">RUN ANALISIS</span>
@@ -1421,6 +1555,8 @@ html:not(.dark) .dirTip b{color:#0369a1}
     <div class="lg:col-span-4 card p-3.5">
       <h2 class="font-tech text-[calc(11px*var(--ts))] font-black text-amber-400 uppercase flex items-center gap-2 border-b border-slate-800 pb-2 mb-2"><i class="fa-solid fa-bolt"></i> Aksi Cepat</h2>
       <div class="grid grid-cols-2 gap-1.5">
+        <button type="button" onclick="impOpen()" class="btn btn-w"><i class="fa-solid fa-file-import"></i> Impor CAD/Gambar</button>
+        <button type="button" onclick="optOpen()" class="btn btn-i"><i class="fa-solid fa-wand-magic-sparkles"></i> Optimalkan Geometri</button>
         <button type="button" onclick="goTab('a2d')" class="btn btn-s"><i class="fa-solid fa-circle-notch"></i> Analisis 2D</button>
         <button type="button" onclick="goTab('lift')" class="btn btn-s"><i class="fa-solid fa-stairs"></i> Multi-Lift</button>
         <button type="button" onclick="goTab('a3d')" class="btn btn-s"><i class="fa-solid fa-cube"></i> Model 3D</button>
@@ -2222,6 +2358,73 @@ html:not(.dark) .dirTip b{color:#0369a1}
 </div>
 <audio id="mpAudio" style="display:none"></audio>
 
+<!-- ======================= v3.1 : MODAL IMPOR CAD / GAMBAR ======================= -->
+<div id="impModal" class="modal">
+  <div class="card w-full max-w-4xl p-3.5 flex flex-col" style="max-height:92vh;border-color:rgba(251,191,36,.65)">
+    <div class="flex items-center justify-between border-b border-slate-800 pb-2.5 mb-2.5 gap-2">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-500 via-orange-500 to-rose-500 flex items-center justify-center text-slate-950 text-base"><i class="fa-solid fa-file-import"></i></div>
+        <div>
+          <h3 class="font-tech text-[calc(11.5px*var(--ts))] font-black text-amber-300">IMPOR GAMBAR / CAD · PENAMPANG</h3>
+          <p class="text-[calc(9px*var(--ts))] text-slate-400 font-mono">DXF · DWG (lewat ekspor DXF) · JPG · PNG · TIFF · BMP · WEBP · SVG</p>
+        </div>
+      </div>
+      <button type="button" onclick="impClose()" class="btn btn-s" style="padding:3px 10px"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <div id="impDrop" class="impDrop">
+      <i class="fa-solid fa-cloud-arrow-up"></i>
+      <div class="impDropT">Tarik berkas ke sini, atau <b>klik untuk memilih</b></div>
+      <div class="impDropS">CAD: <b>.dxf</b> (ASCII R12–R2018) · DWG biner harus diekspor ke DXF dulu · Gambar: .jpg .png .webp .bmp .svg .tif</div>
+      <input type="file" id="impFile" accept=".dxf,.dwg,.jpg,.jpeg,.png,.tif,.tiff,.bmp,.webp,.svg" style="display:none">
+    </div>
+
+    <div id="impInfo" class="impInfo">Belum ada berkas diimpor.</div>
+
+    <div class="impGrid">
+      <div class="impPrevWrap">
+        <canvas id="impPrev" width="660" height="300"></canvas>
+        <div id="impCalHint" class="hint mt-1 leading-snug">Mode kalibrasi gambar: klik <b>PUNCAK</b> lereng lalu <b>KAKI</b> lereng pada pratinjau, geometri H dan β akan dibaca otomatis.</div>
+      </div>
+      <div class="impCtl">
+        <label class="block"><span class="hint block font-bold">SKALA (m per unit CAD / piksel)</span><input type="number" id="impW" step="0.001" min="0.0001" max="1000" class="inp" oninput="impSet('scale',this.value)"><span id="impWVal" class="hint">--</span></label>
+        <label class="block"><span class="hint block font-bold">GESER X (m)</span><input type="number" id="impX" step="0.5" min="-500" max="500" class="inp" oninput="impSet('ox',this.value)"><span id="impXVal" class="hint">--</span></label>
+        <label class="block"><span class="hint block font-bold">GESER Y (m)</span><input type="number" id="impY" step="0.5" min="-100" max="200" class="inp" oninput="impSet('oy',this.value)"><span id="impYVal" class="hint">--</span></label>
+        <label class="block"><span class="hint block font-bold">OPASITAS</span><input type="range" id="impOp" min="5" max="100" step="5" value="55" oninput="impSet('opacity',this.value)" class="w-full"><span id="impOpVal" class="hint">55%</span></label>
+        <div class="grid grid-cols-2 gap-1.5 mt-1">
+          <button type="button" onclick="impFitGeom()" class="btn btn-w col-span-2"><i class="fa-solid fa-ruler-combined"></i> Sesuaikan Geometri</button>
+          <button type="button" onclick="impApply()" class="btn btn-p"><i class="fa-solid fa-check"></i> Terapkan</button>
+          <button type="button" onclick="impClear()" class="btn btn-s"><i class="fa-solid fa-trash"></i> Hapus</button>
+        </div>
+        <p class="hint mt-1 leading-snug">“Sesuaikan Geometri” mengubah H dan β lereng agar mengikuti berkas yang diimpor. Nilai lama bisa dikembalikan lewat Reset Awal.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================= v3.1 : MODAL OPTIMALKAN GEOMETRI ======================= -->
+<div id="optModal" class="modal">
+  <div class="card w-full max-w-5xl p-3.5 flex flex-col" style="max-height:93vh;border-color:rgba(167,139,250,.7)">
+    <div class="flex items-center justify-between border-b border-slate-800 pb-2.5 mb-2.5 gap-2">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-violet-500 via-fuchsia-500 to-cyan-400 flex items-center justify-center text-slate-950 text-base"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+        <div>
+          <h3 class="font-tech text-[calc(11.5px*var(--ts))] font-black text-violet-300">OPTIMALKAN GEOMETRI · DESAIN IDEAL</h3>
+          <p class="text-[calc(9px*var(--ts))] text-slate-400 font-mono">Sapuan β, jumlah lift dan lebar berm · sasaran F ≥ 1,50 (SNI 8460:2017) · galian minimum</p>
+        </div>
+      </div>
+      <button type="button" onclick="optClose()" class="btn btn-s" style="padding:3px 10px"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div id="optBody" class="overflow-y-auto pr-1" style="min-height:220px"></div>
+    <div class="flex flex-wrap items-center gap-1.5 border-t border-slate-800 pt-2 mt-2">
+      <button type="button" id="optApplyBtn" onclick="optApply()" class="btn btn-p"><i class="fa-solid fa-check-double"></i> Terapkan Desain Ideal</button>
+      <button type="button" onclick="optWord()" class="btn btn-w"><i class="fa-solid fa-file-word"></i> Unduh Word</button>
+      <button type="button" onclick="optRun()" class="btn btn-s"><i class="fa-solid fa-rotate"></i> Jalankan Ulang</button>
+      <span class="ml-auto hint" id="optStamp">--</span>
+    </div>
+  </div>
+</div>
+
 
 <!-- ======================= v2.4 : CYBER GUARD HUD (anti hacker) ======================= -->
 <div id="guardOv" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Cyber Guard HUD - sistem proteksi konten">
@@ -2594,9 +2797,12 @@ function wtDelta(geo) {
   return (S.wt - ref) * (geo ? geo.crestY : 0);
 }
 function wtYAt(x, geo) {
-  if (S.wt <= 0.001 && !wtPtsSorted()) return -1e6;   // kering (tanpa kurva)
+  // state boleh datang dari geo.st (dipakai pengoptimal geometri) agar
+  // kandidat dengan MAT berbeda dapat dievaluasi tanpa mengubah state aktif
+  const _st = (geo && geo.st && typeof geo.st.wt === 'number') ? geo.st : S;
+  if (_st.wt <= 0.001 && !wtPtsSorted()) return -1e6;   // kering (tanpa kurva)
   const c = wtPtsSorted();
-  if (!c) return S.wt * geo.crestY;
+  if (!c) return _st.wt * geo.crestY;
   const d = wtDelta(geo);
   let base;
   if (x <= c[0].x) base = c[0].y;
@@ -3698,6 +3904,9 @@ function drawSection(cvId, geo, res, opt) {
     ctx.restore();
   }
   /* ---------- tombol ikon animasi hujan ---------- */
+  if (o.impRef && typeof drawImportRefSl === 'function') {
+    try { drawImportRefSl(ctx, X, Y, sc); } catch (e) {}
+  }
   if (o.rainUI && typeof drawRainBadge === 'function') {
     try { drawRainBadge(ctx, W, H, o.rainUI, cv); } catch (e) {}
   }
@@ -3712,7 +3921,8 @@ function renderAll() {
   const _sim = (typeof SIM !== 'undefined') ? SIM : { grid: true, center: true };
   drawSection('cvDash', geo, res, { grid: _sim.grid, center: _sim.center, params: true,
     zoom: _sim.zoom || 1, panX: _sim.panX || 0, panY: _sim.panY || 0,
-    rainUI: (typeof grdBadgeData === 'function') ? grdBadgeData() : null });
+    rainUI: (typeof grdBadgeData === 'function') ? grdBadgeData() : null,
+    impRef: (typeof IMP !== 'undefined' && IMP.visible) });
   drawSection('cvA2D', geo, res, {});
   drawSection('cvGeom', geo, null, { liftLabels: true });
   drawSection('cvLift', geo, res, { liftLabels: true });
@@ -9720,6 +9930,981 @@ setTimeout(() => { try { gsyncStatus(); } catch (e) {} }, 1200);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
   setTimeout(init, 1500);
+})();
+</script>
+
+<script>
+/* =========================================================================
+   v3.1 · IMPOR GAMBAR / CAD PADA VISUAL PENAMPANG
+   - DXF ASCII (LINE, LWPOLYLINE, POLYLINE, CIRCLE, ARC, SPLINE, POINT, TEXT)
+   - Gambar (JPG, PNG, WEBP, BMP, SVG) sebagai acuan di bawah gambar penampang
+   - "Sesuaikan Geometri": membaca H dan β dari berkas, lalu menyetel lereng
+   ========================================================================= */
+var IMP = { mode: null, name: '', ents: null, img: null, dataUrl: '', bbox: null,
+  scale: 1, ox: 0, oy: 0, opacity: 0.55, visible: false,
+  cal: [], calMode: false };
+
+function impEl(id) { return document.getElementById(id); }
+function impEsc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function impNum(v, d) { try { return fmt(v, d); } catch (e) { return String(v); } }
+
+function impMsg(t, bad) {
+  var el = impEl('impInfo'); if (!el) return;
+  el.innerHTML = t; el.classList.toggle('bad', !!bad);
+}
+
+function impOpen() {
+  var m = impEl('impModal'); if (!m) return;
+  m.classList.add('on');
+  if (!IMP.scale || !isFinite(IMP.scale)) IMP.scale = 1;
+  impSync(); impUpdateInfo(); impPreview();
+  setTimeout(function () { var d = impEl('impDrop'); if (d) d.classList.add('on'); }, 30);
+}
+function impClose() { var m = impEl('impModal'); if (m) m.classList.remove('on'); }
+
+function impSync() {
+  var set = function (id, v) { var e = impEl(id); if (e) e.value = v; };
+  set('impOp', Math.round(IMP.opacity * 100));
+  set('impW', IMP.scale);
+  set('impX', IMP.ox); set('impY', IMP.oy);
+  var lbl = function (id, t) { var e = impEl(id); if (e) e.textContent = t; };
+  lbl('impOpVal', Math.round(IMP.opacity * 100) + '%');
+  var wTot = IMP.bbox ? IMP.bbox.w * IMP.scale : 0;
+  lbl('impWVal', IMP.scale + ' m/unit · lebar ' + impNum(wTot, 1) + ' m');
+  lbl('impXVal', impNum(IMP.ox, 1) + ' m');
+  lbl('impYVal', impNum(IMP.oy, 1) + ' m');
+}
+
+function impSet(k, v) {
+  var n = parseFloat(v);
+  if (!isFinite(n)) return;
+  if (k === 'opacity') IMP.opacity = Math.max(0.05, Math.min(1, n / 100));
+  else if (k === 'scale') IMP.scale = Math.max(0.0001, Math.min(1000, n));
+  else if (k === 'widthM') { var bw = IMP.bbox ? IMP.bbox.w : 1; IMP.scale = Math.max(0.0001, Math.min(1000, n / Math.max(1e-6, bw))); }
+  else if (k === 'ox') IMP.ox = Math.max(-500, Math.min(500, n));
+  else if (k === 'oy') IMP.oy = Math.max(-100, Math.min(200, n));
+  impSync(); impPreview();
+  if (IMP.visible) impRepaint();
+  impSave();
+}
+
+function impRepaint() {
+  try { if (typeof renderAll === 'function') renderAll(); } catch (e) {}
+}
+
+/* ---------------------------- parser DXF ---------------------------- */
+function dxfParseSl(txt) {
+  var raw = txt.split(/\r\n|\r|\n/);
+  var pairs = [];
+  for (var i = 0; i + 1 < raw.length; i += 2) {
+    var c = parseInt(raw[i].trim(), 10);
+    if (!isFinite(c)) continue;
+    pairs.push([c, raw[i + 1]]);
+  }
+  var start = -1, end = pairs.length;
+  for (var j = 0; j < pairs.length; j++) {
+    var cc = pairs[j][0], vv = String(pairs[j][1]).trim();
+    if (cc === 0 && vv === 'SECTION' && pairs[j + 1] && pairs[j + 1][0] === 2 && String(pairs[j + 1][1]).trim() === 'ENTITIES') start = j + 2;
+    else if (start >= 0 && cc === 0 && vv === 'ENDSEC') { end = j; break; }
+  }
+  if (start < 0) start = 0;
+  var ents = [], cur = null;
+  var flush = function () { if (cur && cur.type) ents.push(cur); cur = null; };
+  for (var k = start; k < end; k++) {
+    var code = pairs[k][0], val = pairs[k][1];
+    if (code === 0) { flush(); cur = { type: String(val).trim(), d: {} }; }
+    else if (cur) { (cur.d[code] = cur.d[code] || []).push(String(val).trim()); }
+  }
+  flush();
+
+  var out = [], pts = [], poly = null;
+  var num = function (d, c, ix) { var a = d[c]; if (!a) return NaN; var v = parseFloat(a[ix || 0]); return isFinite(v) ? v : NaN; };
+  for (var q = 0; q < ents.length; q++) {
+    var e = ents[q], d = e.d, t = e.type;
+    if (t === 'LINE') {
+      var x1 = num(d, 10), y1 = num(d, 20), x2 = num(d, 11), y2 = num(d, 21);
+      if (isFinite(x1) && isFinite(y1) && isFinite(x2) && isFinite(y2)) { out.push({ t: 'p', pts: [[x1, y1], [x2, y2]] }); pts.push([x1, y1], [x2, y2]); }
+    } else if (t === 'LWPOLYLINE') {
+      var xs = (d[10] || []).map(Number), ys = (d[20] || []).map(Number), p = [];
+      for (var a1 = 0; a1 < Math.min(xs.length, ys.length); a1++) if (isFinite(xs[a1]) && isFinite(ys[a1])) p.push([xs[a1], ys[a1]]);
+      if (d[70] && (parseInt(d[70][0], 10) & 1) && p.length) p.push(p[0]);
+      if (p.length > 1) { out.push({ t: 'p', pts: p }); p.forEach(function (z) { pts.push(z); }); }
+    } else if (t === 'POLYLINE') { poly = []; }
+    else if (t === 'VERTEX' && poly) { var vx = num(d, 10), vy = num(d, 20); if (isFinite(vx) && isFinite(vy)) poly.push([vx, vy]); }
+    else if (t === 'SEQEND' && poly) { if (poly.length > 1) { out.push({ t: 'p', pts: poly }); poly.forEach(function (z) { pts.push(z); }); } poly = null; }
+    else if (t === 'CIRCLE') {
+      var cx = num(d, 10), cy = num(d, 20), r = num(d, 40);
+      if (isFinite(cx) && isFinite(cy) && isFinite(r) && r > 0) {
+        var pc = []; for (var b1 = 0; b1 <= 48; b1++) { var an = b1 / 48 * Math.PI * 2; pc.push([cx + r * Math.cos(an), cy + r * Math.sin(an)]); }
+        out.push({ t: 'p', pts: pc }); pts.push([cx, cy]);
+      }
+    } else if (t === 'ARC') {
+      var ax = num(d, 10), ay = num(d, 20), ar = num(d, 40), a0 = (num(d, 50) || 0) * Math.PI / 180, a2 = (num(d, 51) || 360) * Math.PI / 180;
+      if (isFinite(ax) && isFinite(ay) && isFinite(ar) && ar > 0) {
+        var span = a2 - a0; if (span <= 0) span += Math.PI * 2;
+        var pa = []; for (var b2 = 0; b2 <= 36; b2++) { var an2 = a0 + span * b2 / 36; pa.push([ax + ar * Math.cos(an2), ay + ar * Math.sin(an2)]); }
+        out.push({ t: 'p', pts: pa }); pts.push([ax, ay]);
+      }
+    } else if (t === 'SPLINE') {
+      var sx = (d[10] || []).map(Number), sy = (d[20] || []).map(Number), ps = [];
+      for (var b3 = 0; b3 < Math.min(sx.length, sy.length); b3++) if (isFinite(sx[b3]) && isFinite(sy[b3])) ps.push([sx[b3], sy[b3]]);
+      if (ps.length > 1) { out.push({ t: 'p', pts: ps }); ps.forEach(function (z) { pts.push(z); }); }
+    } else if (t === 'POINT') {
+      var px = num(d, 10), py = num(d, 20);
+      if (isFinite(px) && isFinite(py)) { out.push({ t: 'p', pts: [[px - 0.5, py], [px + 0.5, py]] }); pts.push([px, py]); }
+    } else if (t === 'TEXT' || t === 'MTEXT') {
+      var tx = num(d, 10), ty = num(d, 20), ts = String((d[1] || [''])[0] || '').replace(/\\P/g, ' ').slice(0, 48);
+      if (isFinite(tx) && isFinite(ty) && ts) { out.push({ t: 't', x: tx, y: ty, s: ts }); pts.push([tx, ty]); }
+    }
+  }
+  if (!out.length) return null;
+  var x0 = Infinity, y0 = Infinity, x1b = -Infinity, y1b = -Infinity;
+  pts.forEach(function (p) { if (p[0] < x0) x0 = p[0]; if (p[0] > x1b) x1b = p[0]; if (p[1] < y0) y0 = p[1]; if (p[1] > y1b) y1b = p[1]; });
+  if (!isFinite(x0)) return null;
+  var w = x1b - x0, h = y1b - y0;
+  if (w <= 1e-9 && h <= 1e-9) return null;
+  return { ents: out.slice(0, 6000), bbox: { x0: x0, y0: y0, x1: x1b, y1: y1b, w: Math.max(w, 1e-6), h: Math.max(h, 1e-6) } };
+}
+
+/* ---------------------------- muat berkas ---------------------------- */
+function impPick(files) {
+  if (!files || !files.length) return;
+  var f = files[0];
+  var low = (f.name || '').toLowerCase();
+  var isImg = /\.(png|jpe?g|tiff?|bmp|webp|svg)$/i.test(low);
+  if (isImg) { impLoadImage(f); return; }
+  var fr = new FileReader();
+  fr.onload = function () {
+    var buf = fr.result;
+    var head4 = '';
+    try { head4 = new TextDecoder().decode(buf.slice(0, 4)); } catch (e) {}
+    if (head4.indexOf('AC10') === 0) {
+      impMsg('<b>Berkas DWG biner belum bisa dibaca langsung.</b> Buka di AutoCAD / DraftSight / LibreCAD, pilih Save As atau Ekspor ke <b>DXF</b>, lalu impor berkas DXF-nya.', true);
+      return;
+    }
+    var txt = '';
+    try { txt = new TextDecoder('utf-8', { fatal: false }).decode(buf); } catch (e) { txt = ''; }
+    if (txt.indexOf('SECTION') < 0 && txt.indexOf('ENTITIES') < 0) {
+      impMsg('Berkas ini bukan DXF teks yang dikenali. Ekspor ulang sebagai <b>DXF ASCII (R12 / R2000)</b>.', true);
+      return;
+    }
+    var parsed = dxfParseSl(txt);
+    if (!parsed) { impMsg('Tidak ada entitas terbaca (LINE, POLYLINE, CIRCLE, ARC, SPLINE, TEXT).', true); return; }
+    IMP.mode = 'dxf'; IMP.name = f.name; IMP.ents = parsed.ents; IMP.bbox = parsed.bbox;
+    IMP.img = null; IMP.dataUrl = '';
+    IMP.scale = impGuessScale(parsed.bbox.h); IMP.ox = 0; IMP.oy = 0; IMP.visible = true;
+    IMP.cal = [];
+    impUpdateInfo(); impPreview(); impSync(); impBadge(); impSave();
+    impMsg('<b>' + impEsc(f.name) + '</b> · ' + parsed.ents.length + ' entitas · ' + impNum(parsed.bbox.w, 1) + ' × ' + impNum(parsed.bbox.h, 1) + ' unit. Periksa <b>skala</b> (m per unit CAD) bila perlu, lalu <b>Terapkan</b>.', false);
+    impRepaint();
+  };
+  fr.onerror = function () { impMsg('Berkas gagal dibaca.', true); };
+  fr.readAsArrayBuffer(f);
+}
+
+function impLoadImage(f) {
+  var fr = new FileReader();
+  fr.onload = function () {
+    var img = new Image();
+    img.onload = function () {
+      IMP.mode = 'img'; IMP.name = f.name; IMP.img = img; IMP.dataUrl = fr.result; IMP.ents = null;
+      IMP.scale = 1; IMP.ox = 0; IMP.oy = 0; IMP.visible = true;
+      IMP.bbox = { x0: 0, y0: 0, x1: img.width, y1: img.height, w: img.width, h: img.height };
+      IMP.cal = []; IMP.calMode = true;
+      impUpdateInfo(); impPreview(); impSync(); impBadge(); impSave();
+      impMsg('<b>' + impEsc(f.name) + '</b> · ' + img.width + ' × ' + img.height + ' piksel. Klik <b>PUNCAK</b> lalu <b>KAKI</b> lereng di pratinjau agar H dan β terbaca, atau atur manual lebar acuan.', false);
+      impRepaint();
+    };
+    img.onerror = function () {
+      impMsg('Format gambar ini tidak didukung browser (TIFF sering tidak terbaca). Konversi ke <b>PNG</b> atau <b>JPG</b> lalu impor ulang.', true);
+    };
+    img.src = fr.result;
+  };
+  fr.onerror = function () { impMsg('Gambar gagal dibaca.', true); };
+  fr.readAsDataURL(f);
+}
+
+function impUpdateInfo() {
+  var el = impEl('impInfo'); if (!el) return;
+  el.classList.remove('bad');
+  if (!IMP.mode) { el.textContent = 'Belum ada berkas diimpor.'; return; }
+  if (IMP.mode === 'dxf') {
+    el.innerHTML = '<b>' + impEsc(IMP.name) + '</b> · ' + IMP.ents.length + ' entitas · ' + impNum(IMP.bbox.w, 1) + ' × ' + impNum(IMP.bbox.h, 1) + ' unit · ' + (IMP.visible ? 'aktif di gambar penampang' : 'belum diterapkan');
+  } else {
+    el.innerHTML = '<b>' + impEsc(IMP.name) + '</b> · ' + IMP.img.width + ' × ' + IMP.img.height + ' px · ' + (IMP.visible ? 'aktif di gambar penampang' : 'belum diterapkan');
+  }
+}
+
+/* ---------------------------- pratinjau ---------------------------- */
+function impPreview() {
+  var cv = impEl('impPrev'); if (!cv) return;
+  var ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = '#020a15'; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = 'rgba(30,41,59,.9)'; ctx.lineWidth = 1;
+  for (var x = 0; x < W; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+  for (var y = 0; y < H; y += 40) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+  if (!IMP.mode) {
+    ctx.fillStyle = '#475569'; ctx.font = 'bold ' + tsPx(12) + 'px JetBrains Mono,monospace'; ctx.textAlign = 'center';
+    ctx.fillText('Belum ada berkas diimpor', W / 2, H / 2);
+    return;
+  }
+  var b = IMP.bbox, pad = 26;
+  var sc = Math.min((W - pad * 2) / Math.max(1e-6, b.w), (H - pad * 2) / Math.max(1e-6, b.h));
+  var ox = (W - b.w * sc) / 2 - b.x0 * sc;
+  var oy = (H + b.h * sc) / 2 + b.y0 * sc;
+  var X = function (v) { return ox + v * sc; }, Y = function (v) { return oy - v * sc; };
+  if (IMP.mode === 'img' && IMP.img) {
+    ctx.drawImage(IMP.img, X(b.x0), Y(b.y1), b.w * sc, b.h * sc);
+  } else if (IMP.ents) {
+    ctx.strokeStyle = '#67e8f9'; ctx.lineWidth = 1.1; ctx.lineJoin = 'round';
+    for (var i = 0; i < IMP.ents.length; i++) {
+      var e = IMP.ents[i];
+      if (e.t === 'p') {
+        ctx.beginPath();
+        for (var k = 0; k < e.pts.length; k++) { var p = e.pts[k]; if (k) ctx.lineTo(X(p[0]), Y(p[1])); else ctx.moveTo(X(p[0]), Y(p[1])); }
+        ctx.stroke();
+      } else if (e.t === 't') {
+        ctx.fillStyle = 'rgba(253,230,138,.85)'; ctx.font = '' + tsPx(8) + 'px JetBrains Mono,monospace';
+        ctx.fillText(e.s, X(e.x), Y(e.y));
+      }
+    }
+  }
+  ctx.strokeStyle = 'rgba(251,191,36,.55)'; ctx.setLineDash([5, 5]);
+  ctx.strokeRect(X(b.x0), Y(b.y1), b.w * sc, b.h * sc); ctx.setLineDash([]);
+  // titik kalibrasi
+  if (IMP.cal.length) {
+    for (var c = 0; c < IMP.cal.length; c++) {
+      var pt = IMP.cal[c];
+      ctx.beginPath(); ctx.arc(X(pt[0]), Y(pt[1]), 5, 0, Math.PI * 2);
+      ctx.fillStyle = c === 0 ? '#34d399' : '#fbbf24'; ctx.fill();
+      ctx.strokeStyle = '#020617'; ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.fillStyle = c === 0 ? '#34d399' : '#fbbf24'; ctx.font = 'bold ' + tsPx(9) + 'px JetBrains Mono,monospace';
+      ctx.fillText(c === 0 ? 'PUNCAK' : 'KAKI', X(pt[0]) + 8, Y(pt[1]) - 6);
+    }
+    if (IMP.cal.length === 2) {
+      ctx.beginPath(); ctx.moveTo(X(IMP.cal[0][0]), Y(IMP.cal[0][1])); ctx.lineTo(X(IMP.cal[1][0]), Y(IMP.cal[1][1]));
+      ctx.strokeStyle = 'rgba(52,211,153,.9)'; ctx.lineWidth = 2; ctx.stroke();
+    }
+  }
+  IMP.previewMap = { sc: sc, ox: ox, oy: oy };
+}
+
+/* klik pratinjau: dua titik kalibrasi untuk gambar */
+document.addEventListener('click', function (ev) {
+  var cv = impEl('impPrev');
+  if (!cv || ev.target !== cv) return;
+  if (IMP.mode !== 'img' || !IMP.calMode) return;
+  var r = cv.getBoundingClientRect();
+  var cx = (ev.clientX - r.left) * cv.width / r.width;
+  var cy = (ev.clientY - r.top) * cv.height / r.height;
+  var m = IMP.previewMap; if (!m) return;
+  var ux = (cx - m.ox) / m.sc, uy = (m.oy - cy) / m.sc;
+  if (IMP.cal.length >= 2) IMP.cal = [];
+  IMP.cal.push([ux, uy]);
+  impPreview();
+  var hint = impEl('impCalHint');
+  if (IMP.cal.length === 1) { if (hint) hint.innerHTML = 'Titik <b>PUNCAK</b> tersimpan. Sekarang klik <b>KAKI</b> lereng.'; }
+  else {
+    var d = impGeomFromCal();
+    if (hint) hint.innerHTML = 'Terbaca: <b>H ' + impNum(d.H, 1) + ' m</b> · <b>β ' + impNum(d.beta, 1) + '°</b>. Klik <b>Sesuaikan Geometri</b> untuk menerapkan.';
+  }
+});
+
+/* ---------------------------- geometri dari berkas ---------------------------- */
+function impScale() { return (IMP.scale && isFinite(IMP.scale)) ? IMP.scale : 1; }
+
+function impGuessScale(hUnits) {
+  // pilih skala "bulat" agar tinggi profil masuk rentang wajar 8-40 m
+  var cand = [0.001, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10];
+  var target = 20, best = 1, err = Infinity;
+  for (var i = 0; i < cand.length; i++) {
+    var h = Math.abs(hUnits) * cand[i];
+    if (h < 3 || h > 60) continue;
+    var e = Math.abs(h - target);
+    if (e < err) { err = e; best = cand[i]; }
+  }
+  return best;
+}
+
+function impGeomFromCal() {
+  if (IMP.cal.length < 2) return null;
+  var s = impScale();
+  var dx = Math.abs(IMP.cal[1][0] - IMP.cal[0][0]) * s;
+  var dy = Math.abs(IMP.cal[0][1] - IMP.cal[1][1]) * s;
+  if (dy < 0.5) return null;
+  return { H: dy, beta: Math.atan(dx / dy) * 180 / Math.PI };
+}
+
+function impGeomFromDxf() {
+  if (!IMP.ents || !IMP.ents.length) return null;
+  var s = impScale();
+  // ambil polyline dengan titik terbanyak sebagai profil lereng
+  var best = null;
+  for (var i = 0; i < IMP.ents.length; i++) {
+    var e = IMP.ents[i];
+    if (e.t === 'p' && (!best || e.pts.length > best.pts.length)) best = e;
+  }
+  var pts = best ? best.pts.slice() : [];
+  if (pts.length < 2) return null;
+  // buang titik duplikat
+  var clean = [pts[0]];
+  for (var k = 1; k < pts.length; k++) {
+    var a = clean[clean.length - 1], b = pts[k];
+    if (Math.abs(a[0] - b[0]) > 1e-6 || Math.abs(a[1] - b[1]) > 1e-6) clean.push(b);
+  }
+  if (clean.length < 2) return null;
+  clean.sort(function (p, q) { return p[0] - q[0]; });
+  var x0 = clean[0][0], x1 = clean[clean.length - 1][0];
+  var span = Math.max(1e-6, x1 - x0);
+  // puncak: titik tertinggi di 40% kiri; kaki: titik terendah di 40% kanan
+  var yTop = -Infinity, yBot = Infinity, xTop = x0, xBot = x1;
+  for (var j = 0; j < clean.length; j++) {
+    var p = clean[j], f = (p[0] - x0) / span;
+    if (f <= 0.45 && p[1] > yTop) { yTop = p[1]; xTop = p[0]; }
+    if (f >= 0.45 && p[1] < yBot) { yBot = p[1]; xBot = p[0]; }
+  }
+  var dy = (yTop - yBot) * s;
+  if (!isFinite(dy) || dy < 0.5) return null;
+  // sudut muka lereng: median dari segmen turun paling terjal (bukan puncak-ke-kaki,
+  // karena garis dasar mendatar akan membuat sudut tampak jauh lebih besar)
+  var ang = [];
+  for (var m2 = 0; m2 < clean.length - 1; m2++) {
+    var pa = clean[m2], pb = clean[m2 + 1];
+    var ddx = Math.abs(pb[0] - pa[0]), ddy = pa[1] - pb[1];
+    if (ddx > 0.35 && ddy > 0.05) ang.push(Math.atan(ddy / ddx) * 180 / Math.PI);
+  }
+  ang.sort(function (p1, p2) { return p2 - p1; });
+  var top = ang.slice(0, Math.max(1, Math.min(5, Math.ceil(ang.length * 0.4))));
+  var beta = top.length ? top[Math.floor(top.length / 2)] : (dxSafe(xBot - xTop, dy) );
+  function dxSafe(dxv, dyv) { return Math.atan(Math.abs(dxv) / Math.max(0.5, dyv)) * 180 / Math.PI; }
+  return { H: dy, beta: beta, xTop: xTop, xBot: xBot, yTop: yTop, yBot: yBot };
+}
+
+function impFitGeom() {
+  if (!IMP.mode) { impMsg('Impor berkas dulu sebelum menyesuaikan geometri.', true); return; }
+  var g = (IMP.mode === 'img') ? impGeomFromCal() : impGeomFromDxf();
+  if (!g) {
+    if (IMP.mode === 'img') impMsg('Klik dulu titik <b>PUNCAK</b> dan <b>KAKI</b> lereng pada pratinjau.', true);
+    else impMsg('Profil lereng tidak terdeteksi pada DXF ini. Atur H dan β manual, atau pakai polyline profil yang lebih jelas.', true);
+    return;
+  }
+  var H = Math.max(3, Math.min(60, g.H));
+  var beta = Math.max(8, Math.min(70, g.beta));
+  try {
+    if (typeof simSet === 'function') {
+      simSet('H', H); simSet('beta', beta);
+    } else { S.H = H; S.beta = beta; recalcAll(); }
+  } catch (e) { S.H = H; S.beta = beta; recalcAll(); }
+  impMsg('Geometri disesuaikan: <b>H ' + impNum(H, 1) + ' m</b> · <b>β ' + impNum(beta, 1) + '°</b> dari berkas ' + impEsc(IMP.name) + '. F sekarang <b>' + (RES ? impNum(RES.Fb, 2) : '--') + '</b>.', false);
+  try { toast('Geometri mengikuti berkas impor: H ' + impNum(H, 1) + ' m · β ' + impNum(beta, 1) + '°'); } catch (e) {}
+  impRepaint();
+}
+
+/* ---------------------------- terapkan / hapus ---------------------------- */
+function impApply() {
+  if (!IMP.mode) { impMsg('Belum ada berkas untuk diterapkan.', true); return; }
+  IMP.visible = true; IMP.calMode = false;
+  impUpdateInfo(); impBadge(); impSave(); impRepaint();
+  try { toast('Gambar acuan diterapkan pada penampang (' + impEsc(IMP.name) + ')'); } catch (e) {}
+  impClose();
+}
+
+function impClear() {
+  IMP.visible = false; IMP.mode = null; IMP.ents = null; IMP.img = null; IMP.dataUrl = ''; IMP.cal = [];
+  IMP.calMode = false;
+  try { localStorage.removeItem('ssc_imp'); } catch (e) {}
+  impUpdateInfo(); impBadge(); impPreview(); impRepaint();
+  try { toast('Gambar acuan dihapus'); } catch (e) {}
+}
+
+function impBadge() {
+  var b = impEl('impBtn'); if (!b) return;
+  b.classList.toggle('on', !!IMP.visible);
+  var t = b.querySelector('.runTxt'); if (t) t.textContent = IMP.visible ? 'IMPOR ✓' : 'IMPOR';
+  b.title = IMP.visible ? ('Gambar acuan aktif: ' + IMP.name + ' · klik untuk ubah') : 'Impor gambar / CAD (DXF, JPG, PNG, TIFF)';
+}
+
+/* ---------------------------- simpan / muat ---------------------------- */
+function impSave() {
+  if (!IMP.mode) return;
+  try {
+    var o = { mode: IMP.mode, name: IMP.name, bbox: IMP.bbox, scale: IMP.scale, ox: IMP.ox, oy: IMP.oy,
+      opacity: IMP.opacity, visible: IMP.visible,
+      dataUrl: (IMP.mode === 'img' && IMP.dataUrl.length < 900000) ? IMP.dataUrl : '',
+      ents: (IMP.mode === 'dxf' && IMP.ents && IMP.ents.length <= 1500) ? IMP.ents : null };
+    localStorage.setItem('ssc_imp', JSON.stringify(o));
+  } catch (e) {}
+}
+
+function impLoadSaved() {
+  var raw = null;
+  try { raw = localStorage.getItem('ssc_imp'); } catch (e) {}
+  if (!raw) return;
+  try {
+    var o = JSON.parse(raw);
+    if (!o || !o.mode) return;
+    IMP.mode = o.mode; IMP.name = o.name || 'berkas'; IMP.bbox = o.bbox;
+    IMP.scale = o.scale || 1; IMP.ox = o.ox || 0; IMP.oy = o.oy || 0;
+    IMP.opacity = o.opacity || 0.55; IMP.visible = !!o.visible;
+    if (o.mode === 'dxf' && o.ents) { IMP.ents = o.ents; impBadge(); }
+    else if (o.mode === 'img' && o.dataUrl) {
+      var img = new Image();
+      img.onload = function () { IMP.img = img; impBadge(); impRepaint(); };
+      img.src = o.dataUrl;
+      impBadge();
+    } else { IMP.mode = null; }
+  } catch (e) {}
+}
+
+/* ---------------------------- gambar acuan di kanvas penampang ---------------------------- */
+function drawImportRefSl(ctx, X, Y, sc) {
+  if (!IMP || !IMP.visible || !IMP.mode || !IMP.bbox) return;
+  var b = IMP.bbox, s = impScale();
+  var mx = function (v) { return IMP.ox + (v - b.x0) * s; };
+  var my = function (v) { return IMP.oy + (v - b.y0) * s; };
+  ctx.save();
+  ctx.globalAlpha = IMP.opacity;
+  if (IMP.mode === 'img' && IMP.img) {
+    var x0 = X(mx(b.x0)), y0 = Y(my(b.y1));
+    var w = (b.w * s) * sc, h = (b.h * s) * sc;
+    try { ctx.drawImage(IMP.img, x0, y0, w, h); } catch (e) {}
+  } else if (IMP.ents) {
+    ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 1.1; ctx.lineJoin = 'round';
+    for (var i = 0; i < IMP.ents.length; i++) {
+      var e = IMP.ents[i];
+      if (e.t === 'p') {
+        ctx.beginPath();
+        for (var k = 0; k < e.pts.length; k++) {
+          var p = e.pts[k], px = X(mx(p[0])), py = Y(my(p[1]));
+          if (k) ctx.lineTo(px, py); else ctx.moveTo(px, py);
+        }
+        ctx.stroke();
+      } else if (e.t === 't') {
+        ctx.fillStyle = '#fde68a'; ctx.font = 'bold ' + tsPx(8) + 'px JetBrains Mono,monospace';
+        ctx.fillText(e.s, X(mx(e.x)), Y(my(e.y)));
+      }
+    }
+  }
+  ctx.strokeStyle = 'rgba(251,191,36,.45)'; ctx.setLineDash([5, 5]); ctx.lineWidth = 1;
+  ctx.strokeRect(X(mx(b.x0)), Y(my(b.y1)), (b.w * s) * sc, (b.h * s) * sc);
+  ctx.setLineDash([]);
+  ctx.fillStyle = 'rgba(251,191,36,.95)'; ctx.font = 'bold ' + tsPx(8) + 'px JetBrains Mono,monospace';
+  ctx.fillText('ACUAN · ' + String(IMP.name).slice(0, 26), X(mx(b.x0)) + 3, Y(my(b.y1)) + 10);
+  ctx.restore();
+}
+
+/* ---------------------------- pemasangan UI ---------------------------- */
+function impBind() {
+  var drop = impEl('impDrop'), file = impEl('impFile');
+  if (drop && !drop.__bound) {
+    drop.__bound = true;
+    drop.addEventListener('click', function () { if (file) file.click(); });
+    ['dragenter', 'dragover'].forEach(function (ev) {
+      drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('over'); });
+    });
+    ['dragleave', 'drop'].forEach(function (ev) {
+      drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove('over'); });
+    });
+    drop.addEventListener('drop', function (e) {
+      if (e.dataTransfer && e.dataTransfer.files) impPick(e.dataTransfer.files);
+    });
+  }
+  if (file && !file.__bound) {
+    file.__bound = true;
+    file.addEventListener('change', function () { impPick(file.files); });
+  }
+  var m = impEl('impModal');
+  if (m && !m.__bound) {
+    m.__bound = true;
+    m.addEventListener('click', function (e) { if (e.target === m) impClose(); });
+  }
+  impBadge();
+}
+
+document.addEventListener('keydown', function (e) {
+  if (e.key !== 'Escape') return;
+  var m = impEl('impModal');
+  if (m && m.classList.contains('on')) impClose();
+});
+
+(function impInit() {
+  var run = function () { impBind(); impLoadSaved(); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
+  else run();
+  setTimeout(run, 1600);
+})();
+</script>
+
+<script>
+/* =========================================================================
+   v3.1 · OPTIMALKAN GEOMETRI (DESAIN IDEAL)
+   Sasaran: faktor keamanan memenuhi SNI 8460:2017 (F ≥ 1,50 statik,
+   F ≥ 1,10 gempa) dengan luas galian penampang sekecil mungkin.
+   Peubah: sudut lereng β, jumlah lift, lebar berm, dan (bila perlu) MAT.
+   ========================================================================= */
+var OPT = {
+  rows: [], base: null, best: null, running: false, eval: 0, t0: 0,
+  target: 1.5, seisTarget: 1.1, needDrain: null, elapsed: 0, phase: '',
+  applied: false, stamp: ''
+};
+
+function optEl(id) { return document.getElementById(id); }
+function optFmt(v, d) { try { return fmt(v, d); } catch (e) { return String(v); } }
+function optTxt(msg) { var e = optEl('optStamp'); if (e) e.textContent = msg; }
+
+/* ---------- luas penampang prisma (m²) ---------- */
+function optArea(geo) {
+  var p = geo.pts, A = 0;
+  for (var i = 0; i < p.length - 1; i++) A += (p[i + 1].x - p[i].x) * (p[i].y + p[i + 1].y) / 2;
+  return Math.abs(A);
+}
+
+/* ---------- satu evaluasi kandidat ---------- */
+function optEval(cand) {
+  var st = {};
+  for (var k in S) st[k] = S[k];
+  for (var j in cand) st[j] = cand[j];
+  st.nLift = Math.max(1, Math.round(st.nLift));
+  st.hLift = st.H / st.nLift;
+  // kandidat yang sama tidak dihitung dua kali
+  var key = (Math.round(st.beta * 10) / 10) + '|' + st.nLift + '|' + (Math.round(st.bermW * 10) / 10) + '|' + (Math.round(st.wt * 100) / 100);
+  if (OPT.seen && OPT.seen[key]) return OPT.seen[key];
+  var a = null;
+  try { a = analyzeGeometry(st); } catch (e) { return null; }
+  if (!a || !a.crit) return null;
+  OPT.eval++;
+  var row = {
+    beta: Math.round(st.beta * 10) / 10, nLift: st.nLift, bermW: Math.round(st.bermW * 10) / 10,
+    wt: Math.round(st.wt * 100) / 100, hL: a.geo.hL,
+    F: a.Fb, Ff: a.Ff, Fj: a.Fj, Fs: a.FbS, A: optArea(a.geo),
+    R: a.R, depth: a.m ? a.m.maxDepth : 0
+  };
+  if (!OPT.seen) OPT.seen = {};
+  OPT.seen[key] = row;
+  return row;
+}
+
+function optFeasible(r) {
+  if (!r) return false;
+  if (r.F < OPT.target) return false;
+  if (S.kh > 0 && r.Fs < OPT.seisTarget) return false;
+  return true;
+}
+
+/* ---------- jalankan pencarian (bertahap agar UI tetap hidup) ---------- */
+function optRun() {
+  if (OPT.running) return;
+  var body = optEl('optBody');
+  OPT.running = true; OPT.rows = []; OPT.seen = {}; OPT.eval = 0; OPT.t0 = Date.now(); OPT.needDrain = null;
+  OPT.best = null; OPT.applied = false; OPT.stamp = new Date().toLocaleString('id-ID');
+  if (body) body.innerHTML = optProgressHtml(0, 'Menyiapkan sapuan geometri…');
+
+  var baseCand = { beta: S.beta, nLift: Math.round(S.nLift), bermW: S.bermW, wt: S.wt };
+  var baseRow = optEval(baseCand);
+  OPT.base = baseRow;
+  if (baseRow) OPT.rows.push(baseRow);
+
+  var betas = [];
+  for (var b = 12; b <= 44; b += 2) betas.push(b);
+  var queue = betas.map(function (v) { return { beta: v, nLift: baseCand.nLift, bermW: baseCand.bermW, wt: baseCand.wt, phase: 'A' }; });
+
+  var total = 1 + queue.length + 8 + 13;
+  optStep(queue, total, function () { optRefine(total); });
+}
+
+function optProgressHtml(pct, label) {
+  return '<div class="optProg">'
+    + '<div class="flex items-center justify-between gap-2 mb-1"><span class="hint font-bold" style="color:#c4b5fd">' + label + '</span><b style="color:#fbbf24;font-size:calc(11px*var(--ts))">' + pct + '%</b></div>'
+    + '<div class="optBar"><i style="width:' + pct + '%"></i></div>'
+    + '<div class="hint mt-1.5">Menghitung faktor keamanan Bishop untuk setiap kandidat geometri, sekaligus mencari bidang gelincir kritis. Mohon tunggu, proses ini berjalan di perangkat Anda.</div>'
+    + '</div>';
+}
+
+function optStep(queue, total, done) {
+  if (!queue.length) { done(); return; }
+  var chunk = queue.splice(0, 4);
+  for (var i = 0; i < chunk.length; i++) {
+    var r = optEval(chunk[i]);
+    if (r && OPT.rows.indexOf(r) < 0) OPT.rows.push(r);
+  }
+  var pct = Math.min(88, Math.round(OPT.eval / total * 100));
+  var body = optEl('optBody');
+  if (body) body.innerHTML = optProgressHtml(pct, 'Menyapu sudut lereng β = ' + (chunk[chunk.length - 1].beta) + '° … (' + OPT.eval + ' evaluasi)');
+  setTimeout(function () { optStep(queue, total, done); }, 16);
+}
+
+/* ---------- tahap penyempurnaan ---------- */
+function optRefine(total) {
+  var feas = OPT.rows.filter(optFeasible);
+  var base = OPT.base || { beta: S.beta, nLift: Math.round(S.nLift), bermW: S.bermW, wt: S.wt };
+  var q = [];
+  if (feas.length) {
+    var steep = feas.reduce(function (a, b) { return (b.beta > a.beta) ? b : a; });
+    for (var d = -1.5; d <= 1.5001; d += 0.5) {
+      q.push({ beta: Math.max(8, Math.min(70, steep.beta + d)), nLift: base.nLift, bermW: base.bermW, wt: base.wt, phase: 'B' });
+    }
+    // buang duplikat
+    var seen = {};
+    q = q.filter(function (c) { var k = c.beta.toFixed(1); if (seen[k]) return false; seen[k] = true; return true; });
+  }
+  optStep(q, total, function () {
+    var f2 = OPT.rows.filter(optFeasible);
+    if (!f2.length) { optDrain(total); return; }
+    var bestB = f2.reduce(function (a, b) { return (b.beta > a.beta) ? b : a; });
+    // tahap C: tipiskan berm dan lift untuk memangkas galian
+    var combos = [];
+    var nList = [bestB.nLift, Math.max(1, bestB.nLift - 1), Math.max(1, bestB.nLift - 2)];
+    var wList = [bestB.bermW, Math.max(0, bestB.bermW - 2), Math.max(0, bestB.bermW - 4), 0];
+    var seenC = {};
+    nList.forEach(function (n) {
+      wList.forEach(function (w) {
+        var k = n + '|' + Math.round(w);
+        if (seenC[k]) return; seenC[k] = 1;
+        combos.push({ beta: bestB.beta, nLift: n, bermW: Math.round(w * 10) / 10, wt: bestB.wt, phase: 'C' });
+      });
+    });
+    optStep(combos, total, function () { optFinal(total); });
+  });
+}
+
+/* ---------- tahap drainase bila geometri tidak cukup ---------- */
+function optDrain(total) {
+  var base = OPT.base || { beta: S.beta, nLift: Math.round(S.nLift), bermW: S.bermW, wt: S.wt };
+  if (S.pore !== 'phreatic') {
+    OPT.needDrain = { notApplicable: true };
+    optFinal(total);
+    return;
+  }
+  var q = [];
+  for (var w = Math.round(base.wt * 10) / 10; w >= -0.001; w -= 0.1) {
+    q.push({ beta: Math.max(12, Math.min(base.beta, 20)), nLift: base.nLift, bermW: base.bermW, wt: Math.round(w * 100) / 100, phase: 'D' });
+  }
+  optStep(q, total, function () {
+    var f = OPT.rows.filter(function (r) { return r.phase !== 'D' || true; }).filter(optFeasible);
+    if (f.length) {
+      var shallow = f.reduce(function (a, b) { return (b.wt < a.wt) ? b : a; });   // MAT paling tinggi yang masih memenuhi
+      OPT.needDrain = { beta: shallow.beta, wt: shallow.wt, F: shallow.F, found: true };
+      OPT.best = shallow;
+    } else {
+      OPT.needDrain = { found: false };
+    }
+    optFinal(total);
+  });
+}
+
+/* ---------- finalisasi ---------- */
+function optFinal(total) {
+  OPT.running = false;
+  OPT.elapsed = (Date.now() - OPT.t0) / 1000;
+  var feas = OPT.rows.filter(optFeasible);
+  if (feas.length) {
+    // pilih luas terkecil; bila sama, F terbesar
+    OPT.best = feas.reduce(function (a, b) {
+      // bila luas hampir sama (≤0,5%), pilih F yang lebih tinggi
+      if (Math.abs(b.A - a.A) <= Math.max(0.5, a.A * 0.005)) return (b.F > a.F) ? b : a;
+      return (b.A < a.A) ? b : a;
+    });
+  }
+  optRender();
+}
+
+/* ---------- tampilan hasil ---------- */
+function optStatus(F) {
+  if (F >= 1.5) return { t: 'AMAN', c: '#34d399' };
+  if (F >= 1.3) return { t: 'MARGINAL', c: '#fbbf24' };
+  if (F >= 1.1) return { t: 'KRITIS', c: '#fb923c' };
+  return { t: 'TIDAK AMAN', c: '#fb7185' };
+}
+
+function optRender() {
+  var body = optEl('optBody'); if (!body) return;
+  var b = OPT.base, best = OPT.best, L = S.L || 1;
+  var target = OPT.target;
+  var ok = !!best;
+  var dA = (b && best) ? (best.A - b.A) : 0;
+  var dAp = (b && best && b.A > 0) ? (dA / b.A * 100) : 0;
+  var volB = b ? b.A * L : 0, volO = best ? best.A * L : 0;
+  var st0 = b ? optStatus(b.F) : null, st1 = best ? optStatus(best.F) : null;
+
+  var h = '';
+
+  /* ringkasan */
+  h += '<div class="optHero">';
+  h += '<div class="optHeroT"><i class="fa-solid fa-wand-magic-sparkles"></i> HASIL OPTIMASI GEOMETRI</div>';
+  h += '<div class="optHeroS">Sasaran F ≥ ' + optFmt(target, 2) + ' (SNI 8460:2017)'
+    + (S.kh > 0 ? ' dan F gempa ≥ ' + optFmt(OPT.seisTarget, 2) + ' (kh ' + optFmt(S.kh, 2) + ')' : '')
+    + ' · fungsi tujuan: luas galian penampang minimum · ' + OPT.eval + ' evaluasi dalam ' + optFmt(OPT.elapsed, 1) + ' s</div>';
+  h += '</div>';
+
+  if (ok) {
+    h += '<div class="optSwap">'
+      + '<div class="optCard"><div class="optCardL">DESAIN AWAL</div>'
+      + '<div class="optCardV" style="color:' + st0.c + '">F ' + optFmt(b.F, 2) + '</div>'
+      + '<div class="optCardS">β ' + optFmt(b.beta, 1) + '° · ' + b.nLift + ' lift · berm ' + optFmt(b.bermW, 1) + ' m</div>'
+      + '<div class="optCardS">luas ' + optFmt(b.A, 1) + ' m² · ' + st0.t + '</div></div>'
+      + '<div class="optArrow"><i class="fa-solid fa-arrow-right-long"></i></div>'
+      + '<div class="optCard best"><div class="optCardL">DESAIN IDEAL</div>'
+      + '<div class="optCardV" style="color:' + st1.c + '">F ' + optFmt(best.F, 2) + '</div>'
+      + '<div class="optCardS">β ' + optFmt(best.beta, 1) + '° · ' + best.nLift + ' lift · berm ' + optFmt(best.bermW, 1) + ' m</div>'
+      + '<div class="optCardS">luas ' + optFmt(best.A, 1) + ' m² · ' + st1.t + '</div></div>'
+      + '</div>';
+  } else {
+    h += '<div class="optWarn"><i class="fa-solid fa-triangle-exclamation"></i> <b>Tidak ada kombinasi geometri yang mencapai F ≥ ' + optFmt(target, 2) + '.</b> '
+      + 'Pada tinggi dan material sekarang, memperdangkal sudut lereng saja belum cukup. Perbaikan harus lewat drainase, perkuatan, atau pengurangan beban puncak. Lihat saran teknis di bawah.</div>';
+  }
+
+  /* metrik */
+  h += '<div class="optMet">';
+  h += optMetric('F awal', b ? optFmt(b.F, 2) : '--', st0 ? st0.t : '', st0 ? st0.c : '#94a3b8');
+  h += optMetric('F desain', best ? optFmt(best.F, 2) : '--', best ? st1.t : '', best ? st1.c : '#94a3b8');
+  h += optMetric('ΔF', best ? ((best.F - b.F >= 0 ? '+' : '') + optFmt(best.F - b.F, 2)) : '--', 'perubahan', best && best.F >= b.F ? '#34d399' : '#fb7185');
+  h += optMetric('Margin ke 1,50', best ? optFmt(best.F - target, 2) : '--', best && best.F >= target ? 'memenuhi' : 'belum', best && best.F >= target ? '#34d399' : '#fb7185');
+  h += optMetric('Luas penampang', best ? optFmt(best.A, 1) + ' m²' : '--', b ? 'awal ' + optFmt(b.A, 1) + ' m²' : '', '#67e8f9');
+  h += optMetric('Efisiensi galian', best ? ((dAp <= 0 ? '' : '+') + optFmt(dAp, 1) + '%') : '--', best ? optFmt(volO - volB, 0) + ' m³ (L ' + optFmt(L, 0) + ' m)' : '', dAp <= 0 ? '#34d399' : '#fbbf24');
+  h += optMetric('Sudut lereng β', best ? optFmt(best.beta, 1) + '°' : '--', b ? 'awal ' + optFmt(b.beta, 1) + '°' : '', '#a78bfa');
+  h += optMetric('Lift & berm', best ? best.nLift + ' · ' + optFmt(best.bermW, 1) + ' m' : '--', best ? 'tinggi lift ' + optFmt(best.hL, 1) + ' m' : '', '#fbbf24');
+  h += '</div>';
+
+  /* tabel kandidat terbaik */
+  var _seen = {};
+  var rows = OPT.rows.slice().filter(function (r) {
+    if (!isFinite(r.F)) return false;
+    var k = r.beta + '|' + r.nLift + '|' + r.bermW + '|' + r.wt;
+    if (_seen[k]) return false; _seen[k] = 1; return true;
+  });
+  rows.sort(function (a, c) {
+    var fa = optFeasible(a) ? 0 : 1, fc = optFeasible(c) ? 0 : 1;
+    if (fa !== fc) return fa - fc;
+    return a.A - c.A;
+  });
+  var top = rows.slice(0, 10);
+  h += '<div class="optSecT"><i class="fa-solid fa-table-list"></i> Kandidat Geometri Terbaik</div>';
+  h += '<div class="optTblWrap"><table class="optTbl"><thead><tr>'
+    + '<th>#</th><th>β (°)</th><th>Lift</th><th>Berm (m)</th><th>MAT</th><th>F Bishop</th><th>F gempa</th><th>Luas (m²)</th><th>Status</th>'
+    + '</tr></thead><tbody>';
+  top.forEach(function (r, i) {
+    var s = optStatus(r.F), feas = optFeasible(r);
+    h += '<tr' + (best && r === best ? ' class="best"' : '') + '>'
+      + '<td>' + (i + 1) + '</td><td>' + optFmt(r.beta, 1) + '</td><td>' + r.nLift + '</td><td>' + optFmt(r.bermW, 1) + '</td>'
+      + '<td>' + Math.round(r.wt * 100) + '%</td>'
+      + '<td style="color:' + s.c + ';font-weight:800">' + optFmt(r.F, 2) + '</td>'
+      + '<td>' + optFmt(r.Fs, 2) + '</td><td>' + optFmt(r.A, 1) + '</td>'
+      + '<td style="color:' + (feas ? '#34d399' : s.c) + '">' + (feas ? 'memenuhi' : s.t) + '</td></tr>';
+  });
+  h += '</tbody></table></div>';
+  h += '<div class="hint mt-1">Diurutkan dari luas galian terkecil di antara kandidat yang memenuhi kriteria. F gempa memakai kh ' + optFmt(S.kh, 2) + '.</div>';
+
+  /* drainase */
+  if (OPT.needDrain) {
+    h += '<div class="optSecT"><i class="fa-solid fa-droplet"></i> Kebutuhan Drainase</div>';
+    if (OPT.needDrain.notApplicable) {
+      h += '<div class="optNote">Mode tekanan pori saat ini <b>r<sub>u</sub></b>, sehingga muka air tanah tidak memengaruhi F. Ubah mode pori ke <b>MAT (phreatic)</b> di panel ③ bila ingin menghitung pengaruh drainase.</div>';
+    } else if (OPT.needDrain.found) {
+      h += '<div class="optNote">Dengan geometri yang lebih landai, F ≥ ' + optFmt(target, 2) + ' tercapai bila muka air tanah diturunkan sampai <b>' + Math.round(OPT.needDrain.wt * 100) + '% H</b> (sekarang ' + Math.round((OPT.base ? OPT.base.wt : S.wt) * 100) + '% H) pada β ' + optFmt(OPT.needDrain.beta, 1) + '°. Ini menjadi dasar saran drainase.</div>';
+    } else {
+      h += '<div class="optNote">Drainase sampai kering pun belum mencapai F ≥ ' + optFmt(target, 2) + '. Diperlukan perkuatan tambahan (geogrid, turap, atau counterweight di kaki lereng).</div>';
+    }
+  }
+
+  /* risalah teknis */
+  h += '<div class="optSecT"><i class="fa-solid fa-file-signature"></i> Risalah Teknis</div><div class="optRisalah">';
+  optRisalah().forEach(function (p) { h += '<p>' + p + '</p>'; });
+  h += '</div>';
+
+  /* saran teknis */
+  h += '<div class="optSecT"><i class="fa-solid fa-clipboard-check"></i> Saran Teknis</div><div class="optSaran">';
+  optSaran().forEach(function (s) { h += '<div class="optSaranRow"><span class="optSaranP">' + s.p + '</span><div>' + s.t + '</div></div>'; });
+  h += '</div>';
+
+  /* kesimpulan */
+  h += '<div class="optSecT"><i class="fa-solid fa-flag-checkered"></i> Kesimpulan</div>';
+  h += '<div class="optKes">' + optKesimpulan() + '</div>';
+
+  body.innerHTML = h;
+  optTxt('Dihitung ' + OPT.stamp + ' · ' + OPT.eval + ' evaluasi · ' + optFmt(OPT.elapsed, 1) + ' s');
+  var ab = optEl('optApplyBtn');
+  if (ab) { ab.disabled = !best; ab.style.opacity = best ? '1' : '.45'; }
+}
+
+function optMetric(l, v, s, c) {
+  return '<div class="optM"><div class="optML">' + l + '</div><div class="optMV" style="color:' + (c || '#e2e8f0') + '">' + v + '</div><div class="optMS">' + (s || '') + '</div></div>';
+}
+
+function optRisalah() {
+  var b = OPT.base, best = OPT.best, L = S.L || 1;
+  var out = [];
+  if (!b) return ['Model belum siap dihitung.'];
+  var m = S.layers[0] || { c: 0, phi: 0, g: 17 };
+  out.push('Optimasi dilakukan pada model penampang yang sedang aktif: tinggi lereng H = ' + optFmt(S.H, 1) + ' m, '
+    + (S.nLift > 1 ? S.nLift + ' lift dengan lebar berm ' + optFmt(S.bermW, 1) + ' m, ' : 'lereng tunggal tanpa berm, ')
+    + 'sudut lereng β = ' + optFmt(S.beta, 1) + '°, muka air tanah ' + Math.round(S.wt * 100) + '% H, beban puncak q = ' + optFmt(S.q, 0) + ' kPa, dan '
+    + 'parameter kuat geser material utama c′ = ' + optFmt(m.c, 0) + ' kPa, φ′ = ' + optFmt(m.phi, 1) + '°, γ = ' + optFmt(m.g, 1) + ' kN/m³. '
+    + 'Analisis memakai kesetimbangan batas metode Bishop yang disederhanakan dengan pencarian bidang gelincir kritis berbentuk lingkaran pada setiap kandidat, sehingga setiap angka F berasal dari bidang kritisnya sendiri, bukan dari satu bidang yang dipakai ulang.');
+
+  out.push('Fungsi tujuan yang dipakai adalah meminimumkan luas penampang galian prisma lereng, yang ekivalen dengan volume galian bila dikalikan panjang lereng L = ' + optFmt(L, 0) + ' m. '
+    + 'Kendala yang harus dipenuhi adalah F ≥ ' + optFmt(OPT.target, 2) + ' sesuai SNI 8460:2017 untuk kondisi statik'
+    + (S.kh > 0 ? ' dan F ≥ ' + optFmt(OPT.seisTarget, 2) + ' untuk kondisi gempa pseudo-statik dengan kh = ' + optFmt(S.kh, 2) : '')
+    + '. Peubah yang disapu adalah sudut lereng β dari 12° sampai 44°, jumlah lift, dan lebar berm; tinggi lereng H dipertahankan karena ditentukan oleh elevasi rencana.');
+
+  if (best) {
+    out.push('Hasil sapuan menunjukkan desain awal F = ' + optFmt(b.F, 2) + ' (' + optStatus(b.F).t + ') dengan luas penampang ' + optFmt(b.A, 1) + ' m². '
+      + 'Kandidat terbaik adalah β = ' + optFmt(best.beta, 1) + '°, ' + best.nLift + ' lift, lebar berm ' + optFmt(best.bermW, 1) + ' m, yang memberi F = ' + optFmt(best.F, 2) + ' (' + optStatus(best.F).t + ') dengan luas ' + optFmt(best.A, 1) + ' m². '
+      + 'Perubahan luas ' + ((best.A - b.A) <= 0 ? 'turun' : 'naik') + ' ' + optFmt(Math.abs((best.A - b.A) / Math.max(1e-6, b.A) * 100), 1) + '% atau setara ' + optFmt(Math.abs((best.A - b.A) * L), 0) + ' m³ galian pada panjang ' + optFmt(L, 0) + ' m. '
+      + 'Optimum alami berada di sekitar batas kendali, yaitu sudut terjal terakhir yang masih memenuhi F = ' + optFmt(OPT.target, 2) + ', karena setiap penurunan sudut menambah galian tanpa memberi manfaat keamanan yang dibayar kembali oleh volume.');
+  } else {
+    out.push('Hasil sapuan tidak menemukan kandidat yang memenuhi F ≥ ' + optFmt(OPT.target, 2) + ' pada rentang sudut 12° sampai 44° dengan jumlah lift dan lebar berm yang ada. '
+      + 'F tertinggi yang dicapai adalah ' + optFmt(Math.max.apply(null, OPT.rows.map(function (r) { return r.F; })), 2) + '. '
+      + 'Artinya, dengan material dan tinggi lereng sekarang, memperdangkal geometri saja tidak cukup; diperlukan intervensi lain seperti drainase, perkuatan, atau pengurangan beban.');
+  }
+
+  if (OPT.needDrain && OPT.needDrain.found) {
+    out.push('Karena geometri saja belum memenuhi kendala, dilakukan sapuan muka air tanah. Penurunan MAT sampai ' + Math.round(OPT.needDrain.wt * 100) + '% H pada β ' + optFmt(OPT.needDrain.beta, 1) + '° menghasilkan F = ' + optFmt(OPT.needDrain.F, 2) + ', memenuhi kendala. '
+      + 'Ini menunjukkan tekanan pori memegang peranan besar pada kasus ini, sehingga drainase menjadi bagian dari desain ideal, bukan tambahan opsional.');
+  }
+
+  out.push('Batasan yang perlu disadari: analisis ini 2D kesetimbangan batas dengan bidang gelincir lingkaran, kondisi rembesan tunak, dan gempa pseudo-statik. '
+    + 'Mekanisme non-lingkaran, longsoran progresif, dan pengaruh struktur geologi diskret belum tercakup, sehingga hasil optimasi tetap harus diverifikasi dengan analisis numerik dan penyelidikan lapangan sebelum diterapkan sebagai desain akhir.');
+  return out;
+}
+
+function optSaran() {
+  var b = OPT.base, best = OPT.best, out = [];
+  if (best) {
+    out.push({ p: 'P1', t: '<b>Terapkan geometri hasil optimasi:</b> β ' + optFmt(best.beta, 1) + '°, ' + best.nLift + ' lift, lebar berm ' + optFmt(best.bermW, 1) + ' m. Nilai ini memberi F ' + optFmt(best.F, 2) + ' dan menghemat ' + optFmt(Math.max(0, (b.A - best.A) * (S.L || 1)), 0) + ' m³ galian dibanding desain awal.' });
+    out.push({ p: 'P2', t: '<b>Jaga margin, jangan memakai batas:</b> rancang pada F ≥ ' + optFmt(OPT.target + 0.05, 2) + ' agar ketidakpastian parameter (c′ dan φ′ hasil uji) tidak langsung menurunkan status. Satu titik lemah pada lapisan di bawah kaki lereng bisa menurunkan F 0,1 sampai 0,2.' });
+  } else {
+    out.push({ p: 'P1', t: '<b>Geometri saja tidak cukup.</b> Turunkan sudut lereng sampai batas lahan yang tersedia, lalu kombinasikan dengan drainase dan perkuatan. Jangan mengandalkan satu tindakan tunggal.' });
+  }
+  if (OPT.needDrain && OPT.needDrain.found) {
+    out.push({ p: 'P3', t: '<b>Drainase:</b> turunkan muka air tanah ke ' + Math.round(OPT.needDrain.wt * 100) + '% H dengan saluran permukaan, parit di berm, dan subdrain horizontal bila perlu. Verifikasi dengan piezometer setelah pemasangan.' });
+  } else {
+    out.push({ p: 'P3', t: '<b>Kendali air:</b> pertahankan sistem drainase permukaan pada setiap berm, tutup retakan tarik di puncak, dan cegah genangan di area beban puncak karena kenaikan MAT 10% H dapat menurunkan F sekitar 0,05 sampai 0,12.' });
+  }
+  out.push({ p: 'P4', t: '<b>Verifikasi:</b> lakukan analisis numerik (elemen hingga atau kesetimbangan batas dengan bidang non-lingkaran), uji kuat geser sisa untuk material lepas, dan pasang instrumentasi (inklinometer, piezometer, patok geser) pada penampang kritis sebelum konstruksi.' });
+  return out;
+}
+
+function optKesimpulan() {
+  var b = OPT.base, best = OPT.best, L = S.L || 1;
+  if (!b) return 'Model belum siap dihitung.';
+  if (best) {
+    var eff = (b.A - best.A) / Math.max(1e-6, b.A) * 100;
+    return 'Desain awal dengan β ' + optFmt(b.beta, 1) + '° memberi F ' + optFmt(b.F, 2) + ' (' + optStatus(b.F).t + '). '
+      + 'Desain ideal hasil optimasi adalah <b>β ' + optFmt(best.beta, 1) + '° dengan ' + best.nLift + ' lift dan lebar berm ' + optFmt(best.bermW, 1) + ' m</b>, memberi <b>F ' + optFmt(best.F, 2) + '</b> (' + optStatus(best.F).t + ') '
+      + 'dengan luas penampang ' + optFmt(best.A, 1) + ' m² setara volume ' + optFmt(best.A * L, 0) + ' m³, '
+      + (eff >= 0 ? 'menghemat ' + optFmt(eff, 1) + '% galian' : 'menambah ' + optFmt(-eff, 1) + '% galian untuk mencapai keamanan') + ' terhadap desain awal. '
+      + 'Kesimpulannya, geometri tersebut layak dipakai sebagai dasar desain, dengan catatan drainase dan verifikasi lapangan tetap dijalankan sesuai saran teknis di atas.';
+  }
+  return 'Tidak ada geometri pada rentang yang disapu yang memenuhi F ≥ ' + optFmt(OPT.target, 2) + '. '
+    + 'Kesimpulannya, desain ideal untuk lereng ini tidak dapat dicapai hanya dengan mengatur sudut, jumlah lift, dan lebar berm; '
+    + 'diperlukan drainase, perkuatan, atau pengurangan beban puncak, lalu optimasi dijalankan ulang pada geometri yang sudah diperkuat.';
+}
+
+/* ---------- terapkan ---------- */
+function optApply() {
+  var best = OPT.best;
+  if (!best) { try { toast('Belum ada desain ideal untuk diterapkan'); } catch (e) {} return; }
+  try {
+    if (typeof simSet === 'function') {
+      simSet('nLift', best.nLift);
+      simSet('H', S.H);
+      simSet('beta', best.beta);
+      simSet('bermW', best.bermW);
+      if (best.wt !== S.wt && Math.abs(best.wt - S.wt) > 0.001 && S.pore === 'phreatic') simSet('wt', best.wt);
+    } else {
+      S.beta = best.beta; S.nLift = best.nLift; S.bermW = best.bermW;
+      S.hLift = S.H / Math.max(1, S.nLift);
+      recalcAll(); simSync();
+    }
+  } catch (e) { console.error('optApply', e); }
+  OPT.applied = true;
+  try { toast('Desain ideal diterapkan: β ' + optFmt(best.beta, 1) + '° · ' + best.nLift + ' lift · berm ' + optFmt(best.bermW, 1) + ' m · F ' + (RES ? optFmt(RES.Fb, 2) : optFmt(best.F, 2))); } catch (e) {}
+  optClose();
+}
+
+/* ---------- buka / tutup ---------- */
+function optOpen() {
+  var m = optEl('optModal'); if (!m) return;
+  m.classList.add('on');
+  if (!OPT.rows.length) optRun();
+  else optRender();
+}
+
+function optClose() { var m = optEl('optModal'); if (m) m.classList.remove('on'); }
+
+document.addEventListener('keydown', function (e) {
+  if (e.key !== 'Escape') return;
+  var m = optEl('optModal');
+  if (m && m.classList.contains('on')) optClose();
+});
+
+/* ---------- Word ---------- */
+function optWord() {
+  var b = OPT.base, best = OPT.best;
+  if (!b) { try { toast('Jalankan optimasi dulu'); } catch (e) {} return; }
+  var L = S.L || 1;
+  var esc = function (s) { return String(s).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); };
+  var rows = OPT.rows.slice().filter(function (r) { return isFinite(r.F); }).sort(function (a, c) {
+    var fa = optFeasible(a) ? 0 : 1, fc = optFeasible(c) ? 0 : 1;
+    if (fa !== fc) return fa - fc;
+    return a.A - c.A;
+  }).slice(0, 12);
+  var tbl = '<table border="1" cellspacing="0" cellpadding="4" style="border-collapse:collapse;font-family:Arial;font-size:8.5pt;width:100%">'
+    + '<tr style="background:#E2E8F0;font-weight:bold"><td>#</td><td>β (°)</td><td>Lift</td><td>Berm (m)</td><td>MAT (%H)</td><td>F Bishop</td><td>F gempa</td><td>Luas (m²)</td><td>Status</td></tr>';
+  rows.forEach(function (r, i) {
+    tbl += '<tr><td>' + (i + 1) + '</td><td>' + optFmt(r.beta, 1) + '</td><td>' + r.nLift + '</td><td>' + optFmt(r.bermW, 1) + '</td><td>'
+      + Math.round(r.wt * 100) + '</td><td><b>' + optFmt(r.F, 2) + '</b></td><td>' + optFmt(r.Fs, 2) + '</td><td>' + optFmt(r.A, 1) + '</td><td>'
+      + (optFeasible(r) ? 'memenuhi' : optStatus(r.F).t) + '</td></tr>';
+  });
+  tbl += '</table>';
+
+  var met = '<table border="1" cellspacing="0" cellpadding="4" style="border-collapse:collapse;font-family:Arial;font-size:9pt;width:100%">'
+    + '<tr><td>F desain awal</td><td><b>' + optFmt(b.F, 2) + '</b></td><td>F desain ideal</td><td><b>' + (best ? optFmt(best.F, 2) : '--') + '</b></td></tr>'
+    + '<tr><td>β awal</td><td>' + optFmt(b.beta, 1) + '°</td><td>β ideal</td><td><b>' + (best ? optFmt(best.beta, 1) + '°' : '--') + '</b></td></tr>'
+    + '<tr><td>Luas awal</td><td>' + optFmt(b.A, 1) + ' m²</td><td>Luas ideal</td><td><b>' + (best ? optFmt(best.A, 1) + ' m²' : '--') + '</b></td></tr>'
+    + '<tr><td>Volume awal</td><td>' + optFmt(b.A * L, 0) + ' m³</td><td>Volume ideal</td><td><b>' + (best ? optFmt(best.A * L, 0) + ' m³' : '--') + '</b></td></tr>'
+    + '<tr><td>Sasaran F (SNI 8460)</td><td>' + optFmt(OPT.target, 2) + '</td><td>Evaluasi / waktu</td><td>' + OPT.eval + ' / ' + optFmt(OPT.elapsed, 1) + ' s</td></tr>'
+    + '</table>';
+
+  var ris = optRisalah().map(function (p) { return '<p style="text-align:justify">' + p + '</p>'; }).join('');
+  var sar = optSaran().map(function (s) { return '<p><b>' + s.p + '.</b> ' + s.t + '</p>'; }).join('');
+
+  var html = '<html><head><meta charset="utf-8"><title>Optimasi Geometri Lereng</title></head><body style="font-family:Arial;font-size:10pt;margin:32px">'
+    + '<h1 style="font-size:15pt;color:#0f766e;margin-bottom:2px">RISALAH OPTIMASI GEOMETRI LERENG</h1>'
+    + '<div style="font-size:8pt;color:#64748B;letter-spacing:2px;margin-bottom:14px">SLOPE STABILITY COMMAND CENTRE PRO v3.1 · SNI 8460:2017</div>'
+    + '<p>Model: H ' + optFmt(S.H, 1) + ' m · β ' + optFmt(S.beta, 1) + '° · ' + Math.round(S.nLift) + ' lift · berm ' + optFmt(S.bermW, 1) + ' m · MAT ' + Math.round(S.wt * 100) + '% H · q ' + optFmt(S.q, 0) + ' kPa · kh ' + optFmt(S.kh, 2) + ' · panjang 3D ' + optFmt(L, 0) + ' m.</p>'
+    + '<h2 style="font-size:11pt;color:#0f766e">1. Metrik Optimasi</h2>' + met
+    + '<h2 style="font-size:11pt;color:#0f766e">2. Kandidat Geometri</h2>' + tbl
+    + '<h2 style="font-size:11pt;color:#0f766e">3. Risalah Teknis</h2>' + ris
+    + '<h2 style="font-size:11pt;color:#0f766e">4. Saran Teknis</h2>' + sar
+    + '<h2 style="font-size:11pt;color:#0f766e">5. Kesimpulan</h2><p style="text-align:justify">' + optKesimpulan() + '</p>'
+    + '<p style="font-size:8pt;color:#64748B;margin-top:18px">Dihasilkan ' + new Date().toLocaleString('id-ID') + ' · Ir. Mohamad Hartadi · Geoteknik &amp; Rekayasa Sipil</p>'
+    + '</body></html>';
+
+  try {
+    if (typeof downloadDoc === 'function') downloadDoc('Risalah_Optimasi_Geometri_Lereng.doc', html);
+    else {
+      var blob = new Blob(['\ufeff', html], { type: 'application/msword' });
+      var a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+      a.download = 'Risalah_Optimasi_Geometri_Lereng.doc'; a.click();
+    }
+    toast('Risalah optimasi diunduh (Word)');
+  } catch (e) { console.error('optWord', e); }
+}
+
+/* ---------- pemasangan modal ---------- */
+(function optInit() {
+  var bind = function () {
+    var m = optEl('optModal');
+    if (m && !m.__bound) {
+      m.__bound = true;
+      m.addEventListener('click', function (e) { if (e.target === m) optClose(); });
+    }
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind);
+  else bind();
+  setTimeout(bind, 1600);
 })();
 </script>
 
