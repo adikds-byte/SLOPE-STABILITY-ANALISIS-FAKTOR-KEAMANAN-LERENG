@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SLOPE STABILITY COMMAND CENTRE PRO v1.0 · Analisis Stabilitas Lereng, Multi-Lift &amp; Berm</title>
+<title>SLOPE STABILITY COMMAND CENTRE PRO v3.0 · Analisis Stabilitas Lereng, Multi-Lift &amp; Berm</title>
 <meta name="description" content="Pusat analisis stabilitas lereng: Faktor Keamanan (FOS), metode Bishop, Fellenius, Janbu, Swedish Circle (phi=0), infinite slope, multi-lift dengan berm, analisis 3D, chatbot pintar dan laporan Word.">
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
@@ -474,6 +474,36 @@ html:not(.dark) #hClock{filter:none;background-image:linear-gradient(92deg,#0e74
 .mpDock.mpDragging{cursor:grabbing}
 @media (max-width:520px){
   .mpPanel{max-height:min(72vh,560px)}
+}
+
+/* ===== v3.0 · LAYAR PENUH ===== */
+/* tombol fullscreen di header ikut melebar saat aktif */
+#btnFs.btn-p{background:linear-gradient(135deg,#0e7490,#0891b2)!important;color:#ecfeff!important;border-color:rgba(103,232,249,.7)!important}
+
+/* mode layar penuh semu (browser tanpa API Fullscreen) */
+html.fsFake,body.fsFake{height:100%}
+body.fsFake #pageFoot{display:none!important}
+body.fsFake{overflow:hidden}
+body.fsFake #pageHeader{position:sticky;top:0;z-index:55}
+
+/* penampang layar penuh */
+body.cvFsLock{overflow:hidden}
+#cvDashWrap.fsCanvas{
+  position:fixed!important;inset:0!important;z-index:1500;
+  background:radial-gradient(1200px 700px at 50% 20%,#06121f,#020617 70%);
+  display:flex;align-items:center;justify-content:center;
+  padding:0!important;border-radius:0!important;border:0!important;
+  animation:cvFsIn .22s ease both;
+}
+@keyframes cvFsIn{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
+#cvDashWrap.fsCanvas canvas{
+  width:100%!important;height:100%!important;max-width:100%;max-height:100%;
+  border-radius:0!important;display:block;
+}
+#cvDashWrap.fsCanvas #cvFsExit{display:flex!important}
+#cvDashWrap.fsCanvas #cvHint{bottom:8px;left:8px;opacity:.85}
+@media (max-width:560px){
+  #cvDashWrap.fsCanvas #cvFsExit{right:6px;top:6px;padding:4px 8px;font-size:calc(9px*var(--ts))}
 }
 
 /* ===== v2.4 · CYBER GUARD HUD (dari My Profil V13) ===== */
@@ -958,7 +988,7 @@ html:not(.dark) .dirTip b{color:#0369a1}
 <!-- ============ 3. HEADER ============ -->
 <div class="h-1.5 w-full bg-gradient-to-r from-emerald-500 via-cyan-400 to-amber-500 relative z-30" style="box-shadow:0 0 20px rgba(16,185,129,.6)"></div>
 <div class="w-full max-w-[1800px] mx-auto px-3 md:px-4 pt-3 relative z-20">
-  <header class="card p-3 md:p-3.5 flex flex-col gap-2.5" style="background:var(--bg-header)">
+  <header id="pageHeader" class="card p-3 md:p-3.5 flex flex-col gap-2.5" style="background:var(--bg-header)">
     <div class="flex flex-wrap sm:flex-nowrap items-start gap-2 sm:gap-3">
       <div class="p-2.5 bg-slate-950 rounded-xl border border-emerald-500/50 shrink-0"><i class="fa-solid fa-mountain-sun text-amber-400 text-xl sm:text-2xl"></i></div>
       <div class="min-w-0 flex-1 basis-[calc(100%-3.5rem)] sm:basis-auto">
@@ -970,7 +1000,7 @@ html:not(.dark) .dirTip b{color:#0369a1}
         </div>
         <h1 class="font-tech text-[calc(12px*var(--ts))] md:text-[calc(17px*var(--ts))] font-black tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-white via-cyan-300 to-amber-400 uppercase leading-tight mt-1">
           SLOPE STABILITY COMMAND CENTRE · ANALISIS FAKTOR KEAMANAN LERENG
-          <span class="text-emerald-400 text-[calc(10px*var(--ts))] align-top">v1.3 PRO</span>
+          <span class="text-emerald-400 text-[calc(10px*var(--ts))] align-top">v3.0 PRO</span>
         </h1>
         <p class="hidden md:block text-[calc(10px*var(--ts))] font-mono text-slate-400 leading-snug">
           Kemiringan lereng, jumlah lift, tinggi lift, lebar dan kemiringan berm dapat diatur · Bidang gelincir lingkaran &amp; planar · Analisis 2D &amp; 3D · Chatbot teknis
@@ -989,6 +1019,7 @@ html:not(.dark) .dirTip b{color:#0369a1}
         <button type="button" onclick="fontAdj(10)" class="btn btn-s" style="padding:4px 8px" title="Perbesar teks (naik 10%)"><i class="fa-solid fa-plus"></i><span class="ml-1">A</span></button>
       </div>
       <button type="button" onclick="themeToggle()" class="btn btn-s" style="padding:4px 9px" title="Mode terang / gelap"><i id="themeIcon" class="fa-solid fa-moon"></i></button>
+      <button type="button" id="btnFs" onclick="fsToggle()" class="btn btn-s" style="padding:4px 9px" title="Layar penuh (F)"><i id="fsIcon" class="fa-solid fa-expand"></i> <span class="btnlbl" id="fsLbl">Fullscreen</span></button>
       <button type="button" onclick="ssToggle(true)" class="btn btn-s" style="padding:4px 9px"><i class="fa-solid fa-earth-asia"></i> <span class="btnlbl">Screensaver</span></button>
       <button type="button" onclick="openApps()" class="btn btn-s" style="padding:4px 9px"><i class="fa-solid fa-cubes-stacked"></i> <span class="btnlbl">My Aplikasi</span></button>
       <button type="button" onclick="openCreator()" class="btn btn-s" style="padding:4px 9px"><i class="fa-solid fa-id-badge"></i> <span class="btnlbl">Programmer</span></button>
@@ -1281,6 +1312,7 @@ html:not(.dark) .dirTip b{color:#0369a1}
             <button type="button" onclick="simZoom(1.25)" class="btn btn-s" style="padding:3px 6px" title="Perbesar (zoom in)"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
             <button type="button" onclick="simZoomReset()" class="btn btn-s" style="padding:3px 6px" title="Kembalikan tampilan"><i class="fa-solid fa-compress"></i></button>
           </span>
+          <button type="button" id="cvFsBtn" onclick="cvFsToggle()" class="btn btn-s" title="Penampang layar penuh"><i id="cvFsIcon" class="fa-solid fa-up-right-and-down-left-from-center"></i></button>
           <button type="button" onclick="simPng()" class="btn btn-s" title="Unduh penampang sebagai PNG"><i class="fa-solid fa-download"></i></button>
         </div>
       </div>
@@ -1309,6 +1341,7 @@ html:not(.dark) .dirTip b{color:#0369a1}
       </div>
 
       <div class="p-2 bg-slate-950/60 relative" id="cvDashWrap">
+        <button type="button" id="cvFsExit" onclick="cvFsToggle(false)" class="btn btn-w" style="display:none;position:absolute;right:10px;top:10px;z-index:30;padding:5px 10px" title="Keluar dari layar penuh (Esc)"><i class="fa-solid fa-compress"></i> Keluar</button>
         <canvas id="cvDash" width="1200" height="600" style="width:100%;height:auto;border-radius:.6rem;cursor:zoom-in"></canvas>
         <div id="layEd" class="layEd" style="display:none">
           <div class="flex items-center justify-between gap-2 mb-1.5">
@@ -2051,9 +2084,9 @@ html:not(.dark) .dirTip b{color:#0369a1}
 </div>
 
 <!-- ======================= FOOTER ======================= -->
-<footer class="w-full border-t border-emerald-500/30 py-3 px-4 mt-auto relative z-20" style="background:rgba(2,6,23,.92)">
+<footer id="pageFoot" class="w-full border-t border-emerald-500/30 py-3 px-4 mt-auto relative z-20" style="background:rgba(2,6,23,.92)">
   <div class="max-w-[1800px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 font-mono text-[calc(10px*var(--ts))] text-slate-400">
-    <div><i class="fa-solid fa-mountain-sun text-amber-400 mr-1"></i> <b>SLOPE STABILITY COMMAND CENTRE PRO v1.0</b> · Analisis Faktor Keamanan Lereng, Multi-Lift &amp; Berm</div>
+    <div><i class="fa-solid fa-mountain-sun text-amber-400 mr-1"></i> <b>SLOPE STABILITY COMMAND CENTRE PRO v3.0</b> · Analisis Faktor Keamanan Lereng, Multi-Lift &amp; Berm</div>
     <div class="flex items-center gap-2 flex-wrap justify-center">
       <span>Developed by <b class="text-emerald-400">Ir. Mohamad Hartadi</b></span><span>•</span>
       <a href="https://newbieonline7.blogspot.com/" target="_blank" rel="noopener" class="text-amber-300 hover:underline">Blog</a><span>•</span>
@@ -7947,7 +7980,7 @@ function buildReportHtml(r) {
     + '<table width="100%" border="0" cellpadding="0" cellspacing="0"><tr>'
     + '<td width="60" bgcolor="' + a + '" style="color:#fff;font-family:Arial;font-weight:bold;font-size:22pt;text-align:center;padding:10px;">' + r.n + '</td>'
     + '<td style="border-bottom:3px solid ' + a + ';padding:6px 10px;">'
-    + '<div style="font-family:Arial;font-size:8pt;color:#64748B;letter-spacing:2px;">SLOPE STABILITY COMMAND CENTRE PRO v1.0 &bull; SNI 8460:2017</div>'
+    + '<div style="font-family:Arial;font-size:8pt;color:#64748B;letter-spacing:2px;">SLOPE STABILITY COMMAND CENTRE PRO v3.0 &bull; SNI 8460:2017</div>'
     + '<div style="font-family:Arial;font-size:15pt;font-weight:bold;color:#0F172A;letter-spacing:.5px;">' + wEsc(r.title) + '</div>'
     + '<div style="font-family:Arial;font-size:8.5pt;color:#475569;">Laporan Teknis Topik ' + r.n + ' &bull; Dicetak: ' + nowStr() + ' &bull; ' + hijriStr() + '</div>'
     + '</td></tr></table>'
@@ -7960,7 +7993,7 @@ function buildReportHtml(r) {
     + wSectionHead('G. KESIMPULAN', '#059669') + wBox(r.kesimpulan, '#059669', '#ECFDF5')
     + '<table width="100%" border="0" cellpadding="0" cellspacing="0" style="margin-top:22px;"><tr><td style="border-top:2px solid ' + a + ';padding:8px 0;font-family:Arial;font-size:8.5pt;color:#475569;">'
     + '<b>Ir. Mohamad Hartadi</b> &bull; Civil, Geotechnical &amp; Dam Safety Engineer &bull; Blog: <a href="https://newbieonline7.blogspot.com">newbieonline7.blogspot.com</a> &bull; WA: 0822-3103-6047<br/>'
-    + 'Dokumen dihasilkan otomatis oleh Slope Stability Command Centre PRO v1.0 &bull; Pusat Ekspor Laporan Word 12 Topik.'
+    + 'Dokumen dihasilkan otomatis oleh Slope Stability Command Centre PRO v3.0 &bull; Pusat Ekspor Laporan Word 12 Topik.'
     + '</td></tr></table></body></html>';
 }
 
@@ -9481,6 +9514,212 @@ setTimeout(() => { try { gsyncStatus(); } catch (e) {} }, 1200);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
   setTimeout(init, 900);
+})();
+</script>
+
+<script>
+/* =========================================================================
+   v3.0 · LAYAR PENUH (FULLSCREEN)
+   1) Tombol ikon di header: seluruh aplikasi masuk layar penuh (F untuk
+      menyalakan / mematikan, Esc keluar). Bila browser menolak atau tidak
+      mendukung API Fullscreen (mis. Safari iPhone), dipakai mode layar penuh
+      semu: footer disembunyikan dan halaman dikunci agar tidak menggulir.
+   2) Tombol ikon di toolbar penampang: gambar penampang 2D melebar penuh
+      satu layar, kanvas digambar ulang pada resolusi layar, keluar lewat
+      tombol X, Esc, atau tombol yang sama.
+   ========================================================================= */
+(function () {
+  'use strict';
+
+  function $(id) { return document.getElementById(id); }
+  function toastSafe(m) { try { if (typeof toast === 'function') toast(m); } catch (e) {} }
+
+  /* ---------------- 1. LAYAR PENUH APLIKASI ---------------- */
+  function fsEl() {
+    return document.fullscreenElement || document.webkitFullscreenElement ||
+           document.mozFullScreenElement || document.msFullscreenElement || null;
+  }
+  function fsApi() {
+    var d = document.documentElement;
+    if (d.requestFullscreen) return 'std';
+    if (d.webkitRequestFullscreen) return 'webkit';
+    if (d.mozRequestFullScreen) return 'moz';
+    if (d.msRequestFullscreen) return 'ms';
+    return null;
+  }
+  function fakeOn() {
+    document.body.classList.add('fsFake');
+    document.documentElement.classList.add('fsFake');
+    toastSafe('Layar penuh semu aktif · browser ini tidak memberi API Fullscreen');
+  }
+  function fakeOff() {
+    document.body.classList.remove('fsFake');
+    document.documentElement.classList.remove('fsFake');
+  }
+  function fsIsOn() {
+    return !!fsEl() || document.body.classList.contains('fsFake');
+  }
+  function fsUi() {
+    var on = fsIsOn();
+    var ic = $('fsIcon'), btn = $('btnFs');
+    if (ic) ic.className = on ? 'fa-solid fa-compress' : 'fa-solid fa-expand';
+    if (btn) {
+      btn.title = on ? 'Keluar dari layar penuh (F / Esc)' : 'Layar penuh (F)';
+      btn.classList.toggle('btn-p', on);
+      btn.classList.toggle('btn-s', !on);
+    }
+    var lbl = $('fsLbl');
+    if (lbl) lbl.textContent = on ? 'Keluar' : 'Fullscreen';
+  }
+
+  window.fsToggle = function () {
+    try {
+      if (!fsIsOn()) {
+        var api = fsApi();
+        if (!api) { fakeOn(); }
+        else {
+          var d = document.documentElement;
+          var p = api === 'webkit' ? d.webkitRequestFullscreen()
+                : api === 'moz' ? d.mozRequestFullScreen()
+                : api === 'ms' ? d.msRequestFullscreen()
+                : d.requestFullscreen();
+          if (p && p.then) {
+            p.then(function () { fsUi(); redrawSoon(); }).catch(function () { fakeOn(); fsUi(); redrawSoon(); });
+          }
+        }
+      } else {
+        if (fsEl()) {
+          var e = document.exitFullscreen || document.webkitExitFullscreen ||
+                  document.mozCancelFullScreen || document.msExitFullscreen;
+          if (e) { var q = e.call(document); if (q && q.catch) q.catch(function () {}); }
+        }
+        fakeOff();
+      }
+    } catch (err) {
+      if (fsIsOn()) fakeOff(); else fakeOn();
+    }
+    setTimeout(fsUi, 80);
+    redrawSoon();
+  };
+
+  function redrawSoon() {
+    setTimeout(function () {
+      try { if (typeof renderAll === 'function') renderAll(); } catch (e) {}
+      try { if (typeof simBindCanvas === 'function') simBindCanvas(); } catch (e) {}
+    }, 260);
+  }
+
+  ['fullscreenchange', 'webkitfullscreenchange', 'mozfullscreenchange', 'MSFullscreenChange'].forEach(function (ev) {
+    document.addEventListener(ev, function () { fsUi(); redrawSoon(); });
+  });
+
+  /* ---------------- 2. PENAMPANG LAYAR PENUH ---------------- */
+  var origW = 0, origH = 0;
+
+  function cvEls() {
+    return { wrap: $('cvDashWrap'), cv: $('cvDash') };
+  }
+
+  function cvSize() {
+    var el = cvEls();
+    if (!el.wrap || !el.cv) return;
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    var w = Math.max(640, Math.round((el.wrap.clientWidth || window.innerWidth) * dpr));
+    var h = Math.max(400, Math.round((el.wrap.clientHeight || window.innerHeight) * dpr));
+    el.cv.width = w;
+    el.cv.height = h;
+    try { if (typeof renderAll === 'function') renderAll(); }
+    catch (e) { try { drawSection('cvDash', GEO, RES, {}); } catch (x) {} }
+  }
+
+  window.cvFsToggle = function (force) {
+    var el = cvEls();
+    if (!el.wrap || !el.cv) return;
+    var on = (force === true) ? true : (force === false) ? false : !el.wrap.classList.contains('fsCanvas');
+    if (on === el.wrap.classList.contains('fsCanvas')) { cvFsUi(); return; }
+
+    if (on) {
+      origW = el.cv.width; origH = el.cv.height;
+      // pindahkan bingkai ke <body>: induk aslinya punya transform/filter dan
+      // overflow:hidden yang membuat position:fixed terkurung di dalam kartu
+      el.wrap.__origParent = el.wrap.parentElement;
+      el.wrap.__origNext = el.wrap.nextElementSibling;
+      document.body.appendChild(el.wrap);
+      el.wrap.classList.add('fsCanvas');
+      document.body.classList.add('cvFsLock');
+      setTimeout(cvSize, 70);
+      setTimeout(cvSize, 320);
+      toastSafe('Penampang layar penuh · Esc atau ✕ untuk keluar');
+    } else {
+      el.wrap.classList.remove('fsCanvas');
+      document.body.classList.remove('cvFsLock');
+      // kembalikan bingkai ke tempat aslinya
+      var par = el.wrap.__origParent, nxt = el.wrap.__origNext;
+      if (par && par.isConnected) {
+        if (nxt && nxt.parentElement === par) par.insertBefore(el.wrap, nxt);
+        else par.appendChild(el.wrap);
+      }
+      el.wrap.__origParent = null; el.wrap.__origNext = null;
+      if (origW) el.cv.width = origW;
+      if (origH) el.cv.height = origH;
+      setTimeout(function () {
+        try { if (typeof renderAll === 'function') renderAll(); } catch (e) {}
+      }, 60);
+    }
+    cvFsUi();
+  };
+
+  function cvFsUi() {
+    var el = cvEls();
+    var on = !!(el.wrap && el.wrap.classList.contains('fsCanvas'));
+    var ic = $('cvFsIcon');
+    if (ic) ic.className = on ? 'fa-solid fa-compress' : 'fa-solid fa-up-right-and-down-left-from-center';
+    var btn = $('cvFsBtn');
+    if (btn) btn.title = on ? 'Keluar dari layar penuh penampang' : 'Penampang layar penuh';
+    var x = $('cvFsExit');
+    if (x) x.style.display = on ? 'flex' : 'none';
+  }
+
+  /* ---------------- 3. PAPAN TIK ---------------- */
+  document.addEventListener('keydown', function (e) {
+    var t = e.target;
+    var typing = t && t.tagName && ['INPUT', 'TEXTAREA', 'SELECT'].indexOf(t.tagName) > -1;
+    if (e.key === 'Escape') {
+      var el = cvEls();
+      if (el.wrap && el.wrap.classList.contains('fsCanvas')) { window.cvFsToggle(false); }
+      else if (fsEl()) { window.fsToggle(); }
+      else if (document.body.classList.contains('fsFake')) { fakeOff(); fsUi(); redrawSoon(); }
+      return;
+    }
+    if (typing || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === 'f' || e.key === 'F') {
+      e.preventDefault();
+      window.fsToggle();
+    }
+  });
+
+  /* ---------------- 4. UKURAN ULANG ---------------- */
+  var tmr = null;
+  window.addEventListener('resize', function () {
+    var el = cvEls();
+    if (!el.wrap || !el.wrap.classList.contains('fsCanvas')) return;
+    clearTimeout(tmr);
+    tmr = setTimeout(cvSize, 220);
+  });
+  window.addEventListener('orientationchange', function () {
+    var el = cvEls();
+    if (el.wrap && el.wrap.classList.contains('fsCanvas')) setTimeout(cvSize, 320);
+  });
+
+  function init() {
+    fsUi();
+    cvFsUi();
+    // sinkronkan bila halaman dibuka dalam keadaan sudah layar penuh
+    setTimeout(fsUi, 900);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+  setTimeout(init, 1500);
 })();
 </script>
 
