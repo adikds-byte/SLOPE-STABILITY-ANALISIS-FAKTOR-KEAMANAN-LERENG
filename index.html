@@ -458,6 +458,24 @@ html:not(.dark) #hClock{filter:none;background-image:linear-gradient(92deg,#0e74
   .runHud{min-width:150px;max-width:170px}
 }
 
+
+/* ===== v2.8 · PERINGATAN GUARD TIDAK MENGHALANGI KLIK ===== */
+#secAlert, #secAlert *{pointer-events:none!important}
+
+/* ===== v2.8 · PEMUTAR MUSIK BISA DIGESER ===== */
+.mpDrag{cursor:grab;touch-action:none}
+.mpDrag:active{cursor:grabbing}
+.mpGrip{
+  display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;
+  color:#e9d5ff;opacity:.75;font-size:calc(10px*var(--ts));flex:0 0 auto;
+}
+.mpPanel.mpDragging,.mpDock.mpDragging{transition:none!important;box-shadow:0 30px 80px -18px rgba(0,0,0,.95),0 0 0 1px rgba(217,70,239,.6)}
+.mpPanel.mpDragging{opacity:.98}
+.mpDock.mpDragging{cursor:grabbing}
+@media (max-width:520px){
+  .mpPanel{max-height:min(72vh,560px)}
+}
+
 /* ===== v2.4 · CYBER GUARD HUD (dari My Profil V13) ===== */
 /* ============================================================
    V13 · CYBER GUARD HUD — proteksi konten + animasi penjaga
@@ -810,6 +828,19 @@ img, video, canvas{ -webkit-user-drag:none; user-drag:none }
 }
 .gLock button:hover{filter:brightness(1.08)}
 .gLockMsg{font-size:calc(8px*var(--ts));color:#fb7185;min-height:10px;font-weight:700}
+
+
+/* ===== v2.8 · TOOLTIP GESER LANGSUNG DI GAMBAR ===== */
+.dirTip{
+  position:absolute;z-index:26;display:none;pointer-events:none;
+  padding:3px 8px;border-radius:7px;font-size:calc(10px*var(--ts));font-weight:700;line-height:1.35;
+  font-family:'JetBrains Mono',monospace;color:#e0f2fe;
+  background:rgba(2,6,23,.92);border:1px solid rgba(56,189,248,.55);
+  box-shadow:0 6px 18px rgba(0,0,0,.45);white-space:nowrap;
+}
+.dirTip b{color:#7dd3fc}
+html:not(.dark) .dirTip{background:rgba(255,255,255,.97);color:#0f172a;border-color:#0284c7}
+html:not(.dark) .dirTip b{color:#0369a1}
 </style>
 </head>
 <body class="min-h-screen flex flex-col relative selection:bg-emerald-500 selection:text-slate-950">
@@ -1115,6 +1146,11 @@ img, video, canvas{ -webkit-user-drag:none; user-drag:none }
           <button type="button" onclick="simSet('wt',1)" class="btn btn-s" style="padding:2px 2px;font-size:calc(8.5px*var(--ts))">Jenuh</button>
         </div>
         <button type="button" onclick="simWaterRun()" class="btn btn-p w-full" style="padding:5px 8px"><i class="fa-solid fa-play"></i> Jalankan Simulasi Naik MAT</button>
+        <div class="grid grid-cols-2 gap-1">
+          <button type="button" onclick="dirWtCurveAdd()" class="btn btn-s" style="padding:3px 4px;font-size:calc(8.5px*var(--ts))" title="Tambah titik kendali di tengah gambar"><i class="fa-solid fa-plus"></i> Titik MAT</button>
+          <button type="button" onclick="dirWtStraight()" class="btn btn-s" style="padding:3px 4px;font-size:calc(8.5px*var(--ts))" title="Kembalikan MAT menjadi garis lurus"><i class="fa-solid fa-minus"></i> Luruskan</button>
+        </div>
+        <div id="dirWtInfo" class="hint leading-snug">MAT lurus · geser garis biru di gambar untuk menaik turunkan, dobel klik untuk titik baru</div>
         <div id="simWaterBox" class="hint leading-snug"></div>
       </div>
 
@@ -1222,6 +1258,7 @@ img, video, canvas{ -webkit-user-drag:none; user-drag:none }
           <button type="button" onclick="ldReset()" class="btn btn-s" style="padding:5px 6px"><i class="fa-solid fa-rotate-left"></i> Kembalikan</button>
         </div>
         <div id="ldBox" class="hint leading-snug"></div>
+        <div class="hint leading-snug" style="color:#7dd3fc">Geser blok beban di gambar untuk memindah, klik labelnya untuk mengubah nilai q dan lebar tapak.</div>
       </div>
 
       <div class="grid grid-cols-2 gap-1.5 mt-3">
@@ -1288,7 +1325,22 @@ img, video, canvas{ -webkit-user-drag:none; user-drag:none }
             <button type="button" onclick="simApplyLayerEd()" class="btn btn-p flex-1" style="padding:3px 6px"><i class="fa-solid fa-check"></i> Terapkan</button>
           </div>
         </div>
-        <div id="cvHint" class="hint absolute" style="left:14px;bottom:10px;background:rgba(2,6,23,.72);padding:2px 7px;border-radius:6px;pointer-events:none">Klik lapisan untuk edit c′, φ′, γ · scroll untuk zoom · geser untuk pan</div>
+        <div id="ldEd" class="layEd" style="display:none">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span id="ldEdTitle" class="font-tech text-[calc(10px*var(--ts))] font-black text-rose-300 uppercase">Beban Puncak</span>
+            <button type="button" onclick="dirCloseLdEd()" class="hint" style="background:none;border:0;color:#94a3b8;cursor:pointer;font-size:calc(12px*var(--ts))">✕</button>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5">
+            <label class="block"><span class="hint block">q (kPa)</span><input type="number" id="ldEdQ" step="5" min="0" max="600" class="inp" style="padding:3px 5px;font-size:calc(11px*var(--ts))"></label>
+            <label class="block"><span class="hint block">lebar B<sub>q</sub> (m)</span><input type="number" id="ldEdB" step="1" min="0" max="60" class="inp" style="padding:3px 5px;font-size:calc(11px*var(--ts))"></label>
+          </div>
+          <label class="block mt-1"><span class="hint block">posisi tepi dari puncak (m)</span><input type="number" id="ldEdX" step="0.5" min="-40" max="60" class="inp" style="padding:3px 5px;font-size:calc(11px*var(--ts))"></label>
+          <div class="flex gap-1.5 mt-1.5">
+            <button type="button" onclick="dirApplyLdEd()" class="btn btn-p flex-1" style="padding:3px 6px"><i class="fa-solid fa-check"></i> Terapkan</button>
+            <button type="button" onclick="dirZeroLd()" class="btn btn-s" style="padding:3px 6px" title="Setel beban menjadi nol">Hapus</button>
+          </div>
+        </div>
+        <div id="cvHint" class="hint absolute" style="left:14px;bottom:10px;background:rgba(2,6,23,.72);padding:2px 7px;border-radius:6px;pointer-events:none">Geser beban &amp; garis MAT di gambar · klik label beban untuk ubah nilai · dobel klik garis MAT untuk titik baru · klik lapisan untuk edit c′, φ′, γ</div>
         <div class="runFab" id="runFab">
           <div id="runHud" class="runHud" style="display:none">
             <div class="runHudTop"><span id="runHudLbl">Analisis berjalan…</span><b id="runHudPct">0%</b></div>
@@ -2061,6 +2113,7 @@ img, video, canvas{ -webkit-user-drag:none; user-drag:none }
 
 <!-- ======================= v2.0 : PLAY MUSIK ======================= -->
 <div id="mpDock" class="mpDock">
+  <span class="mpGrip mpDrag" title="Geser mini player" aria-label="Geser mini player"><i class="fa-solid fa-grip-vertical"></i></span>
   <div class="mpEq" id="mpEq" style="height:16px">
     <i></i><i></i><i></i><i></i><i></i><i></i>
   </div>
@@ -2073,7 +2126,8 @@ img, video, canvas{ -webkit-user-drag:none; user-drag:none }
 </div>
 
 <div id="mpPanel" class="mpPanel">
-  <div class="mpHead">
+  <div class="mpHead mpDrag" title="Geser panel musik">
+    <span class="mpGrip"><i class="fa-solid fa-grip-vertical"></i></span>
     <div class="flex items-center gap-2">
       <div class="mpEq" id="mpEq">
         <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
@@ -2386,6 +2440,7 @@ const S = {
   H:18, beta:30, nLift:3, hLift:6, bermW:6, bermA:2, crest:20, toe:20,
   q:50, ru:0.35, kh:0.10, wt:0.70, L:120, pore:'ru', slices:40,
   qB:0, qXo:0, qMode:'uniform',   // beban puncak: lebar tapak (m), offset tepi dari tepi puncak, mode
+  wtCurve:null, wtRef:null,       // muka air tanah berbentuk kurva: titik kendali [{x,y}] + acuan S.wt
   layers: JSON.parse(JSON.stringify(PRESETS.excav.layers)),
   preset:'excav',
   showSlices:true, showForces:false
@@ -2493,13 +2548,66 @@ function circleInterval(xc, yc, R, geo) {
   return { xEntry: xe, xExit: xx };
 }
 
+/* ---------- muka air tanah: garis lurus atau kurva titik kendali ---------- */
+function wtPtsSorted() {
+  const c = S.wtCurve;
+  if (!c || c.length < 2) return null;
+  return c.slice().sort((a, b) => a.x - b.x);
+}
+// beda level global: modul lain (hujan, simulasi MAT) tetap bisa menaikkan
+// atau menurunkan seluruh kurva lewat S.wt tanpa merusak bentuknya
+function wtDelta(geo) {
+  const ref = (S.wtRef === null || S.wtRef === undefined) ? S.wt : S.wtRef;
+  return (S.wt - ref) * (geo ? geo.crestY : 0);
+}
+function wtYAt(x, geo) {
+  if (S.wt <= 0.001 && !wtPtsSorted()) return -1e6;   // kering (tanpa kurva)
+  const c = wtPtsSorted();
+  if (!c) return S.wt * geo.crestY;
+  const d = wtDelta(geo);
+  let base;
+  if (x <= c[0].x) base = c[0].y;
+  else if (x >= c[c.length - 1].x) base = c[c.length - 1].y;
+  else {
+    base = c[c.length - 1].y;
+    for (let i = 1; i < c.length; i++) {
+      if (x <= c[i].x) {
+        const a = c[i - 1], b = c[i];
+        const t = (x - a.x) / Math.max(1e-6, b.x - a.x);
+        base = a.y + (b.y - a.y) * t;
+        break;
+      }
+    }
+  }
+  return base + d;
+}
+// samakan nilai tersimpan dengan nilai tampil (dipakai saat mulai menggeser)
+function wtMaterialize(geo) {
+  const g = geo || GEO || buildGeometry(S);
+  const c = wtPtsSorted();
+  const d = wtDelta(g);
+  if (c && Math.abs(d) > 1e-6) S.wtCurve = c.map(p => ({ x: p.x, y: p.y + d }));
+  S.wtRef = S.wt;
+  return g;
+}
+// ubah tinggi rata-rata kurva (slider MAT / modul hujan / simulasi)
+function wtScaleTo(v) {
+  const g = GEO || buildGeometry(S);
+  const c = wtPtsSorted();
+  if (!c) { S.wt = v; S.wtRef = v; return; }
+  const target = v * g.crestY;
+  const mean = c.reduce((a, p) => a + p.y, 0) / c.length;
+  const f = mean > 1e-6 ? target / mean : 1;
+  S.wtCurve = c.map(p => ({ x: p.x, y: Math.max(0.05 * g.crestY, p.y * f) }));
+  S.wt = v; S.wtRef = v;
+}
+
 function sliceModel(geo, xc, yc, R, N) {
   const iv = circleInterval(xc, yc, R, geo);
   if (!iv) return null;
   const { xEntry, xExit } = iv;
   const b = (xExit - xEntry) / N;
   const st = geo.st;
-  const wtY = st.wt * geo.crestY;
   const slices = [];
   let sumWsin = 0, sumW = 0, sumMoment = 0, maxDepth = 0;
 
@@ -2533,7 +2641,7 @@ function sliceModel(geo, xc, yc, R, N) {
     const lay = layerAt(yBot, geo);
     let u = 0;
     if (st.pore === 'ru') u = st.ru * gAvg * h;
-    else u = Math.max(0, wtY - yBot) * GW;
+    else u = Math.max(0, wtYAt(xm, geo) - yBot) * GW;
     if (h > maxDepth) maxDepth = h;
     slices.push({ i: i + 1, x: xm, b, h, W, alpha, c: lay.c, phi: lay.phi, u, L: Lb, yBot, yTop, g: gAvg });
     sumWsin += W * Math.sin(alpha);
@@ -3157,6 +3265,9 @@ function drawSection(cvId, geo, res, opt) {
 
   // skala
   const padL = 54, padR = 26, padT = 34, padB = 46;
+  // px kanvas per px layar: dipakai agar gagang dan blok beban tetap besar
+  // dan mudah disentuh di ponsel
+  const uiK = Math.max(0.6, Math.min(3.2, W / (cv.clientWidth || W)));
   const xMin = -0.12 * geo.H - 2, xMax = geo.rightEnd + 0.06 * geo.H;
   const yMin = -0.32 * geo.H - 2, yMax = geo.H * 1.32 + 3;
   const sx = (W - padL - padR) / (xMax - xMin);
@@ -3252,7 +3363,7 @@ function drawSection(cvId, geo, res, opt) {
     const x0 = strip ? Math.max(xMin + 0.5, Math.min(xMax - 0.5, geo.crestX + (S.qXo || 0))) : Math.max(xMin + 0.5, geo.crestX);
     const x1 = strip ? Math.min(xMax - 0.2, x0 + S.qB) : xMax - 0.2;
     if (x1 > x0 + 0.4) {
-      const hq = 24;                       // tinggi blok beban di layar (px)
+      const hq = 24 * uiK;                 // tinggi blok beban (px layar)
       // blok beban mengikuti permukaan tanah
       ctx.save();
       ctx.beginPath();
@@ -3277,32 +3388,87 @@ function drawSection(cvId, geo, res, opt) {
         const xx = x0 + (x1 - x0) * i / nA;
         const yb = Y(groundY(xx, geo)) - 2, yt = yb - hq + 4;
         ctx.beginPath(); ctx.moveTo(X(xx), yt); ctx.lineTo(X(xx), yb); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(X(xx) - 3.2, yb - 5.5); ctx.lineTo(X(xx) + 3.2, yb - 5.5); ctx.lineTo(X(xx), yb); ctx.closePath(); ctx.fill();
+        const aw = 3.2 * Math.min(2, uiK);
+        ctx.beginPath(); ctx.moveTo(X(xx) - aw, yb - 5.5 * Math.min(2, uiK)); ctx.lineTo(X(xx) + aw, yb - 5.5 * Math.min(2, uiK)); ctx.lineTo(X(xx), yb); ctx.closePath(); ctx.fill();
       }
+      // garis luar putus sebagai penanda bisa digeser
+      ctx.setLineDash([5, 4]);
+      ctx.strokeStyle = 'rgba(253,164,175,.75)'; ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(X(x0), Y(groundY(x0, geo)) - hq - 3);
+      for (let i = 1; i <= 24; i++) { const xx = x0 + (x1 - x0) * i / 24; ctx.lineTo(X(xx), Y(groundY(xx, geo)) - hq - 3); }
+      ctx.stroke(); ctx.setLineDash([]);
       // label
       const xm2 = (x0 + x1) / 2, yl = Y(groundY(xm2, geo)) - hq - 6;
-      const lbl = 'q ' + fmt(S.q, 0) + ' kPa' + (strip ? ' · B ' + fmt(S.qB, 1) + ' m' : ' · seluruh permukaan');
-      ctx.font = 'bold ' + tsPx(9) + 'px JetBrains Mono, monospace';
+      const lbl = (o.params ? '\u21C4 ' : '') + 'q ' + fmt(S.q, 0) + ' kPa' + (strip ? ' · B ' + fmt(S.qB, 1) + ' m' : ' · seluruh permukaan');
+      ctx.font = 'bold ' + (9 * Math.min(1.9, uiK)).toFixed(1) + 'px JetBrains Mono, monospace';
       const tw = ctx.measureText(lbl).width;
       ctx.fillStyle = 'rgba(2,6,23,.82)';
-      ctx.beginPath(); ctx.roundRect(X(xm2) - tw / 2 - 5, yl - 10, tw + 10, 13, 4); ctx.fill();
+      ctx.beginPath(); ctx.roundRect(X(xm2) - tw / 2 - 5, yl - 10 * Math.min(1.9, uiK), tw + 10, 13 * Math.min(1.9, uiK), 4); ctx.fill();
       ctx.fillStyle = '#fda4af'; ctx.textAlign = 'center';
       ctx.fillText(lbl, X(xm2), yl);
       ctx.restore();
     }
   }
 
-  // muka air tanah
-  if (S.wt > 0) {
-    const wtY = S.wt * geo.crestY;
-    ctx.save(); path(); ctx.clip();
-    ctx.fillStyle = 'rgba(56,189,248,.20)';
-    ctx.fillRect(0, Y(wtY), W, Math.max(0, Y(yMin) - Y(wtY)));
-    ctx.restore();
-    ctx.beginPath(); ctx.moveTo(X(xMin), Y(wtY)); ctx.lineTo(X(xMax), Y(wtY));
-    ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2; ctx.setLineDash([8, 5]); ctx.stroke(); ctx.setLineDash([]);
-    ctx.fillStyle = '#38bdf8'; ctx.font = 'bold ' + tsPx(9) + 'px JetBrains Mono, monospace';
-    ctx.fillText('MAT  y = ' + wtY.toFixed(1) + ' m', X(xMin) + 8, Y(wtY) - 5);
+  // muka air tanah: garis lurus atau kurva titik kendali
+  {
+    const wc = wtPtsSorted();
+    const showWT = (wc && wc.length >= 2) || S.wt > 0;
+    if (showWT) {
+      const pts = [];
+      if (wc && wc.length >= 2) {
+        const n = 72;
+        for (let i = 0; i <= n; i++) {
+          const xx = xMin + (xMax - xMin) * i / n;
+          pts.push({ x: xx, y: wtYAt(xx, geo) });
+        }
+      } else {
+        const wy = S.wt * geo.crestY;
+        pts.push({ x: xMin, y: wy }, { x: xMax, y: wy });
+      }
+      // zona jenuh
+      ctx.save(); path(); ctx.clip();
+      ctx.beginPath();
+      ctx.moveTo(X(pts[0].x), Y(pts[0].y));
+      for (let i = 1; i < pts.length; i++) ctx.lineTo(X(pts[i].x), Y(pts[i].y));
+      ctx.lineTo(X(xMax), Y(yMin)); ctx.lineTo(X(xMin), Y(yMin)); ctx.closePath();
+      ctx.fillStyle = 'rgba(56,189,248,.20)'; ctx.fill();
+      ctx.restore();
+      // garis MAT
+      ctx.beginPath();
+      ctx.moveTo(X(pts[0].x), Y(pts[0].y));
+      for (let i = 1; i < pts.length; i++) ctx.lineTo(X(pts[i].x), Y(pts[i].y));
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.4; ctx.setLineDash([8, 5]); ctx.stroke(); ctx.setLineDash([]);
+      // label
+      const midX = (xMin + xMax) / 2;
+      const midY = wc && wc.length >= 2 ? wtYAt(midX, geo) : S.wt * geo.crestY;
+      const lbl = (wc && wc.length >= 2 ? 'MAT KURVA · ' + wc.length + ' titik' : 'MAT y = ' + midY.toFixed(1) + ' m');
+      ctx.font = 'bold ' + tsPx(9) + 'px JetBrains Mono, monospace';
+      const tw = ctx.measureText(lbl).width;
+      ctx.fillStyle = 'rgba(2,6,23,.78)';
+      ctx.beginPath(); ctx.roundRect(X(midX) - tw / 2 - 5, Y(midY) - 18, tw + 10, 13, 4); ctx.fill();
+      ctx.fillStyle = '#7dd3fc'; ctx.textAlign = 'center';
+      ctx.fillText(lbl, X(midX), Y(midY) - 8);
+      // gagang titik kendali (hanya pada gambar dasbor)
+      if (o.params) {
+        const hs = wc && wc.length >= 2 ? wc.map(p => ({ x: p.x, y: wtYAt(p.x, geo) }))
+          : [{ x: xMin + (xMax - xMin) * 0.05, y: S.wt * geo.crestY }, { x: xMin + (xMax - xMin) * 0.95, y: S.wt * geo.crestY }];
+        const hr = 5.6 * Math.min(1.8, uiK);
+        hs.forEach(h => {
+          const cx = X(h.x), cy = Y(h.y);
+          ctx.beginPath(); ctx.arc(cx, cy, hr, 0, Math.PI * 2);
+          ctx.fillStyle = '#0ea5e9'; ctx.fill();
+          ctx.strokeStyle = '#e0f2fe'; ctx.lineWidth = 1.6; ctx.stroke();
+          ctx.beginPath(); ctx.arc(cx, cy, 1.9 * Math.min(1.8, uiK), 0, Math.PI * 2);
+          ctx.fillStyle = '#f8fafc'; ctx.fill();
+          // garis bantu naik-turun
+          ctx.beginPath(); ctx.moveTo(cx, cy - hr * 1.6); ctx.lineTo(cx, cy - hr * 2.5);
+          ctx.moveTo(cx, cy + hr * 1.6); ctx.lineTo(cx, cy + hr * 2.5);
+          ctx.strokeStyle = 'rgba(125,211,252,.85)'; ctx.lineWidth = 1.4; ctx.stroke();
+        });
+      }
+    }
   }
 
   // berm
@@ -4161,6 +4327,7 @@ function simBindCanvas() {
   let drag = null;
   cv.addEventListener('mousedown', ev => {
     if (ev.button !== 0) return;
+    if (typeof directDown === 'function' && directDown(ev, cv)) return;   // geser beban / MAT
     const p = posOf(ev.clientX, ev.clientY);
     drag = { x: ev.clientX, y: ev.clientY, panX: SIM.panX, panY: SIM.panY, moved: false, r: cv.getBoundingClientRect() };
   });
@@ -4184,6 +4351,7 @@ function simBindCanvas() {
 
   // klik: pilih lapisan untuk diedit
   cv.addEventListener('click', ev => {
+    if (typeof directSwallow === 'function' && directSwallow()) return;
     const p = posOf(ev.clientX, ev.clientY);
     if (typeof rainBadgeHit === 'function' && rainBadgeHit(p.sx, p.sy)) { rainBadgeClick(); return; }
     const i = simLayerAt(p.sx, p.sy);
@@ -4191,16 +4359,20 @@ function simBindCanvas() {
     simOpenLayerEd(i, p.px, p.py);
   });
 
-  // sorot kursor saat berada di atas tombol hujan
+  // sorot kursor: gagang MAT / blok beban / tombol hujan
   cv.addEventListener('mousemove', ev => {
-    if (typeof rainBadgeHit !== 'function') return;
     const p = posOf(ev.clientX, ev.clientY);
+    const dc = (typeof directCursor === 'function') ? directCursor(p) : null;
+    if (dc) { cv.style.cursor = dc; return; }
+    if (typeof rainBadgeHit !== 'function') return;
     cv.style.cursor = rainBadgeHit(p.sx, p.sy) ? 'pointer' : (SIM.zoom > 1.01 ? 'grab' : 'zoom-in');
   });
+
 
   // sentuh: satu jari geser (saat zoom), dua jari pinch
   let pinch = null;
   cv.addEventListener('touchstart', ev => {
+    if (ev.touches.length === 1 && typeof dirTouchStart === 'function' && dirTouchStart(ev, cv)) return;
     if (ev.touches.length === 2) {
       const d = Math.hypot(ev.touches[0].clientX - ev.touches[1].clientX, ev.touches[0].clientY - ev.touches[1].clientY);
       pinch = { d: d, z: SIM.zoom };
@@ -4476,7 +4648,7 @@ function simSet(key, val) {
   } else {
     S[key] = v;
     if (key === 'H') S.hLift = Math.max(0.5, S.H / Math.max(1, S.nLift));
-    if (key === 'wt') S.pore = 'phreatic';
+    if (key === 'wt') { S.pore = 'phreatic'; if (typeof wtScaleTo === 'function') wtScaleTo(v); }
     if (key === 'ru') S.pore = 'ru';
   }
   simMirrorTab02();
@@ -5590,6 +5762,483 @@ function ldModuleHTML() {
 /* sinkronkan saat pertama dimuat */
 document.addEventListener('DOMContentLoaded', () => { try { ldSync(); } catch (e) {} });
 setTimeout(() => { try { ldSync(); } catch (e) {} }, 1500);
+</script>
+
+<script>
+/* =========================================================================
+   v2.8 · GESER LANGSUNG DI GAMBAR
+   1. Beban puncak: geser blok beban ke kiri/kanan untuk memindah tapak,
+      klik labelnya untuk mengubah nilai q, lebar tapak, dan posisi.
+   2. Muka air tanah: geser garis/kurva biru naik-turun; tiap titik kendali
+      bisa digeser sendiri sehingga MAT dapat dibentuk sesuai keinginan.
+      Dobel klik pada garis menambah titik, dobel klik pada titik menghapusnya.
+   ========================================================================= */
+const DIR = { drag: null, lastCalc: 0, swallow: false, tip: null };
+
+/* ---------------- konversi koordinat ---------------- */
+function dirT() { return (window.CVTRANS || {}).cvDash; }
+// px kanvas per px layar (agar toleransi sentuh konsisten di ponsel)
+function dirK() {
+  const cv = document.getElementById('cvDash');
+  if (!cv) return 1;
+  const r = cv.getBoundingClientRect();
+  return r.width ? cv.width / r.width : 1;
+}
+function dirTol(cssPx) { return cssPx * dirK(); }
+function dirXMin() { const t = dirT(); return t && isFinite(t.xMin) ? t.xMin : (GEO ? GEO.crestX - 0.2 * GEO.H : 0); }
+function dirXMax() { const t = dirT(); return t && isFinite(t.xMax) ? t.xMax : (GEO ? GEO.toeX + 0.2 * GEO.H : 100); }
+function dirModel(sx, sy) {
+  const t = dirT();
+  if (!t) return null;
+  const bx = (sx - t.W / 2 - t.panX) / t.z + t.W / 2;
+  const by = (sy - t.H / 2 - t.panY) / t.z + t.H / 2;
+  return { mx: t.xMin + (bx - t.offX) / t.sc, my: t.yMax - (by - t.offY) / t.sc };
+}
+function dirPix(mx, my) {
+  const t = dirT();
+  if (!t) return null;
+  const bx = t.offX + (mx - t.xMin) * t.sc;
+  const by = t.offY + (t.yMax - my) * t.sc;
+  return { sx: (bx - t.W / 2) * t.z + t.W / 2 + t.panX, sy: (by - t.H / 2) * t.z + t.H / 2 + t.panY };
+}
+function dirPos(ev, cv) {
+  const r = cv.getBoundingClientRect();
+  return {
+    sx: (ev.clientX - r.left) * cv.width / r.width,
+    sy: (ev.clientY - r.top) * cv.height / r.height,
+    px: ev.clientX - r.left, py: ev.clientY - r.top
+  };
+}
+
+/* ---------------- titik kendali MAT ---------------- */
+function dirWtPts() {
+  if (!GEO) return [];
+  const c = (typeof wtPtsSorted === 'function') ? wtPtsSorted() : null;
+  if (c && c.length >= 2) return c.map(p => ({ x: p.x, y: wtYAt(p.x, GEO) }));
+  const wy = S.wt * GEO.crestY;
+  return [
+    { x: dirXMin() + (dirXMax() - dirXMin()) * 0.05, y: wy },
+    { x: dirXMin() + (dirXMax() - dirXMin()) * 0.95, y: wy }
+  ];
+}
+function dirEnsureCurve() {
+  if (typeof wtMaterialize === 'function') wtMaterialize(GEO);
+  if (!wtPtsSorted()) {
+    const pts = dirWtPts();
+    S.wtCurve = pts.map(p => ({ x: p.x, y: p.y }));
+    S.wtRef = S.wt;
+  }
+  return S.wtCurve;
+}
+function dirSyncWt() {
+  if (!GEO) return;
+  const c = wtPtsSorted();
+  if (!c) { S.wtRef = S.wt; return; }
+  const mean = c.reduce((a, p) => a + p.y, 0) / c.length;
+  S.wt = Math.max(0, Math.min(1, mean / GEO.crestY));
+  S.wtRef = S.wt;
+  const el = document.getElementById('simWT'); if (el) el.value = S.wt;
+  const lb = document.getElementById('simLblWt'); if (lb) lb.textContent = Math.round(S.wt * 100) + '% H';
+}
+
+/* ---------------- batas tapak beban (koordinat model) ---------------- */
+function dirLoadSpan() {
+  if (!GEO || !(S.q > 0)) return null;
+  const strip = (S.qMode === 'strip' && S.qB > 0);
+  const x0 = strip ? Math.max(dirXMin() + 0.5, Math.min(dirXMax() - 0.5, GEO.crestX + (S.qXo || 0))) : Math.max(dirXMin() + 0.5, GEO.crestX);
+  const x1 = strip ? Math.min(dirXMax() - 0.2, x0 + S.qB) : dirXMax() - 0.2;
+  if (x1 <= x0 + 0.4) return null;
+  return { x0: x0, x1: x1, strip: strip };
+}
+// tinggi blok beban dalam satuan model (mengikuti skala layar)
+function dirLoadTop() {
+  const t = dirT();
+  return dirTol(26) / (t && t.sc ? t.sc : 12);
+}
+/* kotak beban dalam piksel kanvas (untuk gambar penanda) */
+function dirLoadBox() {
+  const sp = dirLoadSpan();
+  if (!sp) return null;
+  const p0 = dirPix(sp.x0, groundY(sp.x0, GEO)), p1 = dirPix(sp.x1, groundY(sp.x1, GEO));
+  return { x0: Math.min(p0.sx, p1.sx) - dirTol(6), x1: Math.max(p0.sx, p1.sx) + dirTol(6), px0: p0.sx, px1: p1.sx };
+}
+// apakah titik model berada di dalam blok beban
+function dirOnLoad(m) {
+  const sp = dirLoadSpan();
+  if (!sp || !m) return null;
+  if (m.mx < sp.x0 - 0.3 || m.mx > sp.x1 + 0.3) return null;
+  const gy = groundY(m.mx, GEO);
+  const top = gy + dirLoadTop();
+  if (m.my < gy - 0.5 || m.my > top) return null;
+  return sp;
+}
+
+/* ---------------- gambar ringan saat menggeser ---------------- */
+function dirDraw() {
+  if (!GEO) return;
+  const _sim = (typeof SIM !== 'undefined') ? SIM : { grid: true, center: true };
+  try {
+    drawSection('cvDash', GEO, RES, {
+      grid: _sim.grid, center: _sim.center, params: true,
+      zoom: _sim.zoom || 1, panX: _sim.panX || 0, panY: _sim.panY || 0,
+      rainUI: (typeof grdBadgeData === 'function') ? grdBadgeData() : null
+    });
+  } catch (e) {}
+}
+function dirLive() {
+  const now = performance.now();
+  if (now - DIR.lastCalc < 260) { dirDraw(); return; }
+  DIR.lastCalc = now;
+  try { const a = analyzeGeometry(S); if (a && a.crit) { RES = a; GEO = a.geo; } } catch (e) {}
+  dirDraw();
+}
+
+/* geser MAT harus benar-benar memengaruhi F: pindah ke mode phreatic */
+function dirPorePhreatic() {
+  if (S.pore === 'phreatic') return;
+  S.pore = 'phreatic';
+  const el = document.getElementById('simPore');
+  if (el) el.value = 'phreatic';
+  if (typeof simSync === 'function') simSync();
+}
+
+/* ---------------- tooltip kecil mengikuti kursor ---------------- */
+function dirTipShow(px, py, txt) {
+  const wrap = document.getElementById('cvDashWrap');
+  if (!wrap) return;
+  if (!DIR.tip) {
+    DIR.tip = document.createElement('div');
+    DIR.tip.className = 'dirTip';
+    wrap.appendChild(DIR.tip);
+  }
+  DIR.tip.innerHTML = txt;
+  DIR.tip.style.display = 'block';
+  const w = DIR.tip.offsetWidth || 130;
+  DIR.tip.style.left = Math.max(6, Math.min(px + 14, wrap.clientWidth - w - 6)) + 'px';
+  DIR.tip.style.top = Math.max(4, py - 30) + 'px';
+}
+function dirTipHide() { if (DIR.tip) DIR.tip.style.display = 'none'; }
+
+/* ---------------- hit test ---------------- */
+function dirHit(ev, cv) {
+  if (!GEO) return null;
+  const p = dirPos(ev, cv);
+  const m = dirModel(p.sx, p.sy);
+  if (!m) return null;
+  // 1. blok beban
+  if (dirOnLoad(m)) return { type: 'load', p: p, m: m };
+  // 2. gagang titik kendali MAT
+  const pts = dirWtPts();
+  const tol = dirTol(13) * (typeof SIM !== 'undefined' && SIM.zoom > 1 ? Math.min(1.6, SIM.zoom) : 1);
+  for (let i = 0; i < pts.length; i++) {
+    const q = dirPix(pts[i].x, pts[i].y);
+    if (q && Math.hypot(q.sx - p.sx, q.sy - p.sy) <= tol) {
+      return { type: 'wtPt', idx: i, p: p, x: pts[i].x, y: pts[i].y };
+    }
+  }
+  // 3. garis MAT (hanya bagian yang tampak, yaitu di bawah permukaan tanah)
+  if (m.mx >= dirXMin() && m.mx <= dirXMax()) {
+    const wy = (S.wt > 0.001 || wtPtsSorted()) ? wtYAt(m.mx, GEO) : null;
+    const gy = groundY(m.mx, GEO);
+    if (wy !== null && wy > -1e5 && wy <= gy + 0.01) {
+      const q = dirPix(m.mx, wy);
+      if (q && Math.abs(q.sy - p.sy) <= dirTol(11)) {
+        return { type: 'wtLine', p: p, x: m.mx, y: wy };
+      }
+    }
+  }
+  return null;
+}
+
+/* ---------------- kursor ---------------- */
+function directCursor(p) {
+  if (!GEO) return null;
+  const m = dirModel(p.sx, p.sy);
+  if (!m) return null;
+  if (dirOnLoad(m)) return 'move';
+  const pts = dirWtPts();
+  for (let i = 0; i < pts.length; i++) {
+    const q = dirPix(pts[i].x, pts[i].y);
+    if (q && Math.hypot(q.sx - p.sx, q.sy - p.sy) <= dirTol(13)) return 'ns-resize';
+  }
+  if (m.mx >= dirXMin() && m.mx <= dirXMax()) {
+    const wy = (S.wt > 0.001 || wtPtsSorted()) ? wtYAt(m.mx, GEO) : null;
+    const gy = groundY(m.mx, GEO);
+    if (wy !== null && wy > -1e5 && wy <= gy + 0.01) {
+      const q = dirPix(m.mx, wy);
+      if (q && Math.abs(q.sy - p.sy) <= dirTol(11)) return 'ns-resize';
+    }
+  }
+  return null;
+}
+
+/* klik setelah menggeser / mengklik gagang tidak boleh memilih lapisan */
+function directSwallow() {
+  if (DIR.swallow) { DIR.swallow = false; return true; }
+  return false;
+}
+
+/* ---------------- mulai geser ---------------- */
+let _lastTap = { t: 0, x: 0, y: 0 };
+function directDown(ev, cv) {
+  if (ev.button !== 0) return false;
+  // deteksi ketuk ganda sendiri (lebih andal daripada event dblclick)
+  const now = Date.now();
+  const isDbl = (now - _lastTap.t < 340) && Math.hypot(ev.clientX - _lastTap.x, ev.clientY - _lastTap.y) < 12;
+  _lastTap = { t: now, x: ev.clientX, y: ev.clientY };
+  if (isDbl && directDbl(ev, cv)) { _lastTap.t = 0; DIR.swallow = true; return true; }
+  const hit = dirHit(ev, cv);
+  if (!hit) return false;
+  const m = dirModel(hit.p.sx, hit.p.sy);
+  if (!m) return false;
+  ev.stopPropagation();
+
+  if (hit.type === 'load') {
+    if (!(S.qB > 0)) { S.qB = 6; S.qMode = 'strip'; const b = document.getElementById('ldB'); if (b) b.value = 6; }
+    DIR.drag = { type: 'load', startMx: m.mx, qxo0: S.qXo || 0, moved: false };
+    if (window.toast) toast('Geser blok beban: posisi tapak ' + fmt(S.qXo || 0, 1) + ' m dari tepi puncak');
+  } else if (hit.type === 'wtPt') {
+    dirPorePhreatic();
+    dirEnsureCurve();
+    const idx = S.wtCurve.findIndex(p => Math.abs(p.x - hit.x) < 1e-6);
+    DIR.drag = { type: 'wtPt', idx: idx < 0 ? 0 : idx, startMy: m.my, y0: (S.wtCurve[idx < 0 ? 0 : idx] || {}).y, moved: false };
+  } else {
+    dirPorePhreatic();
+    DIR.drag = { type: 'wtLine', startMy: m.my, pts0: (wtPtsSorted() || []).map(p => ({ x: p.x, y: p.y })), moved: false, wt0: S.wt };
+  }
+  DIR.lastCalc = 0;
+  DIR.swallow = true;                 // klik lanjutan jangan memilih lapisan
+  if (typeof simCloseLayerEd === 'function') simCloseLayerEd();
+  cv.style.cursor = 'grabbing';
+
+  const move = (e2) => dirMove(e2, cv);
+  const up = (e2) => dirUp(e2, cv, move, up);
+  window.addEventListener('mousemove', move);
+  window.addEventListener('mouseup', up);
+  DIR.cleanup = () => { window.removeEventListener('mousemove', move); window.removeEventListener('mouseup', up); };
+
+  // dukungan sentuh (satu jari) untuk ponsel dan tablet
+  const tmove = (e2) => {
+    const t = e2.touches && e2.touches[0];
+    if (!t) return;
+    if (e2.cancelable) e2.preventDefault();
+    dirMove({ clientX: t.clientX, clientY: t.clientY, cancelable: false }, cv);
+  };
+  const tend = () => { cleanTouch(); dirUp({}, cv, move, up); };
+  const cleanTouch = () => {
+    window.removeEventListener('touchmove', tmove);
+    window.removeEventListener('touchend', tend);
+    DIR.cleanup2 = null;
+  };
+  window.addEventListener('touchmove', tmove, { passive: false });
+  window.addEventListener('touchend', tend);
+  DIR.cleanup2 = cleanTouch;
+  return true;
+}
+
+function dirMove(ev, cv) {
+  const d = DIR.drag;
+  if (!d) return;
+  const p = dirPos(ev, cv);
+  const m = dirModel(p.sx, p.sy);
+  if (!m) return;
+  if (!d.moved && ev.cancelable) ev.preventDefault();
+  d.moved = true;
+
+  if (d.type === 'load') {
+    const strip = S.qB > 0;
+    let nx = d.qxo0 + (m.mx - d.startMx);
+    nx = Math.round(nx * 2) / 2;                       // snap 0,5 m
+    const lo = dirXMin() - GEO.crestX + 0.5;
+    const hi = dirXMax() - GEO.crestX - (strip ? S.qB : 0) - 0.5;
+    S.qXo = Math.max(lo, Math.min(hi, nx));
+    if (!strip) { S.qMode = 'uniform'; }
+    else S.qMode = 'strip';
+    const lb = document.getElementById('ldX'); if (lb) lb.value = S.qXo;
+    const lx = document.getElementById('ldLblX'); if (lx) lx.textContent = fmt(S.qXo, 1) + ' m';
+    dirTipShow(p.px, p.py, 'q <b>' + fmt(S.q, 0) + ' kPa</b> · tepi <b>' + fmt(S.qXo, 1) + ' m</b>');
+    dirLive();
+    return;
+  }
+
+  if (d.type === 'wtPt') {
+    const pt = S.wtCurve[d.idx];
+    if (!pt) return;
+    const gTop = groundY(pt.x, GEO);
+    let ny = d.y0 + (m.my - d.startMy);
+    ny = Math.max(0.02 * GEO.H, Math.min(gTop - 0.2, ny));
+    pt.y = ny;
+    dirSyncWt();
+    dirTipShow(p.px, p.py, 'MAT <b>' + fmt(ny, 1) + ' m</b> · titik ' + (d.idx + 1) + ' dari ' + S.wtCurve.length);
+    dirLive();
+    return;
+  }
+
+  if (d.type === 'wtLine') {
+    const dy = m.my - d.startMy;
+    if (!d.pts0.length) {
+      // garis lurus: ubah level global
+      let v = d.wt0 + dy / GEO.crestY;
+      S.wt = Math.max(0, Math.min(1, v)); S.wtRef = S.wt;
+      const el = document.getElementById('simWT'); if (el) el.value = S.wt;
+      const lb = document.getElementById('simLblWt'); if (lb) lb.textContent = Math.round(S.wt * 100) + '% H';
+      dirTipShow(p.px, p.py, 'MAT <b>' + fmt(S.wt * 100, 0) + '% H</b> · ' + fmt(S.wt * GEO.crestY, 1) + ' m');
+      dirLive();
+      return;
+    }
+    S.wtCurve = d.pts0.map(q => ({ x: q.x, y: Math.max(0.02 * GEO.H, Math.min(groundY(q.x, GEO) - 0.2, q.y + dy)) }));
+    dirSyncWt();
+    dirTipShow(p.px, p.py, 'MAT <b>' + fmt(S.wt * 100, 0) + '% H</b> · seluruh kurva');
+    dirLive();
+  }
+}
+
+function dirUp(ev, cv, move, up) {
+  const d = DIR.drag;
+  DIR.drag = null;
+  DIR.swallow = true;
+  setTimeout(() => { DIR.swallow = false; }, 260);
+  dirTipHide();
+  if (DIR.cleanup) { DIR.cleanup(); DIR.cleanup = null; }
+  if (DIR.cleanup2) { DIR.cleanup2(); DIR.cleanup2 = null; }
+  cv.style.cursor = '';
+  if (!d || !d.moved) return;
+  recalcAll();
+  if (typeof simSync === 'function') simSync();
+  if (typeof ldSync === 'function') ldSync();
+  if (window.SIM && SIM.tab === 7 && typeof simModule === 'function') simModule(7, true);
+  if (window.SIM && SIM.tab === 6 && typeof simModule === 'function') simModule(6, true);
+  dirWtInfo();
+  const st = statusOf(RES ? RES.Fb : 0);
+  if (window.toast) {
+    toast('F sekarang ' + fmt(RES.Fb, 2) + ' · ' + st.t +
+      (d.type === 'load' ? ' · tapak ' + fmt(S.qXo, 1) + ' m dari puncak' : ' · MAT ' + Math.round(S.wt * 100) + '% H'));
+  }
+}
+
+/* ---------------- klik ganda ---------------- */
+let _lastDbl = 0;
+function directDbl(ev, cv) {
+  if (!GEO) return false;
+  const now = Date.now();
+  if (now - _lastDbl < 420) return true;      // cegah ketuk ganda terproses dua kali
+  _lastDbl = now;
+  const hit = dirHit(ev, cv);
+  if (!hit) return false;
+  if (hit.type === 'load') { dirOpenLdEd(hit.p.px, hit.p.py); return true; }
+  if (hit.type === 'wtPt') {
+    const c = wtPtsSorted();
+    if (!c || c.length <= 2) {
+      if (window.toast) toast('Kurva MAT minimal dua titik');
+      return true;
+    }
+    S.wtCurve = c.filter((p, i) => i !== hit.idx);
+    dirSyncWt(); recalcAll(); dirWtInfo();
+    if (window.toast) toast('Titik MAT dihapus · ' + S.wtCurve.length + ' titik tersisa');
+    return true;
+  }
+  if (hit.type === 'wtLine') {
+    dirPorePhreatic();
+    dirEnsureCurve();
+    const x = Math.max(dirXMin(), Math.min(dirXMax(), hit.x));
+    S.wtCurve = wtPtsSorted().concat([{ x: x, y: hit.y }]).sort((a, b) => a.x - b.x);
+    dirSyncWt(); recalcAll(); dirWtInfo();
+    if (window.toast) toast('Titik MAT ditambahkan di x ' + fmt(x, 1) + ' m');
+    return true;
+  }
+  return false;
+}
+
+/* ---------------- editor beban ---------------- */
+function dirOpenLdEd(px, py) {
+  const ed = document.getElementById('ldEd');
+  if (!ed) return;
+  const sq = document.getElementById('ldEdQ'); if (sq) sq.value = Math.round(S.q);
+  const sb = document.getElementById('ldEdB'); if (sb) sb.value = S.qB > 0 ? S.qB : 0;
+  const sx = document.getElementById('ldEdX'); if (sx) sx.value = S.qXo || 0;
+  const t = document.getElementById('ldEdTitle');
+  if (t) t.textContent = 'Beban ' + fmt(S.q, 0) + ' kPa · ' + (S.qB > 0 ? 'B ' + fmt(S.qB, 1) + ' m' : 'merata');
+  ed.style.display = 'block';
+  const wrap = document.getElementById('cvDashWrap');
+  const w = ed.offsetWidth || 206, h = ed.offsetHeight || 150;
+  ed.style.left = Math.max(6, Math.min(px - w / 2, (wrap ? wrap.clientWidth : 800) - w - 6)) + 'px';
+  ed.style.top = Math.max(6, Math.min(py + 14, (wrap ? wrap.clientHeight : 500) - h - 6)) + 'px';
+  setTimeout(() => { const q = document.getElementById('ldEdQ'); if (q) q.focus(); }, 60);
+}
+function dirCloseLdEd() {
+  const ed = document.getElementById('ldEd'); if (ed) ed.style.display = 'none';
+}
+function dirApplyLdEd() {
+  const num = id => { const el = document.getElementById(id); const v = el ? parseFloat(el.value) : NaN; return isFinite(v) ? v : null; };
+  const q = num('ldEdQ'), b = num('ldEdB'), x = num('ldEdX');
+  if (q !== null) S.q = Math.max(0, Math.min(600, q));
+  if (b !== null) { S.qB = Math.max(0, Math.min(60, b)); S.qMode = S.qB > 0 ? 'strip' : 'uniform'; }
+  if (x !== null) { S.qXo = Math.max(-40, Math.min(60, x)); if (S.qB <= 0 && S.q > 0) { S.qB = 6; S.qMode = 'strip'; } }
+  const sq = document.getElementById('simQ'); if (sq) sq.value = S.q;
+  const sb = document.getElementById('ldB'); if (sb) sb.value = S.qB;
+  const sx = document.getElementById('ldX'); if (sx) sx.value = S.qXo;
+  dirCloseLdEd();
+  recalcAll();
+  if (typeof simSync === 'function') simSync();
+  if (typeof ldSync === 'function') ldSync();
+  if (window.SIM && SIM.tab === 7 && typeof simModule === 'function') simModule(7, true);
+  const st = statusOf(RES ? RES.Fb : 0);
+  if (window.toast) toast('Beban ' + fmt(S.q, 0) + ' kPa · ' + (S.qB > 0 ? 'tapak ' + fmt(S.qB, 1) + ' m' : 'merata') + ' · F ' + fmt(RES.Fb, 2) + ' ' + st.t);
+}
+function dirZeroLd() {
+  S.q = 0;
+  const sq = document.getElementById('simQ'); if (sq) sq.value = 0;
+  const se = document.getElementById('ldEdQ'); if (se) se.value = 0;
+  dirCloseLdEd();
+  recalcAll();
+  if (typeof simSync === 'function') simSync();
+  if (typeof ldSync === 'function') ldSync();
+  if (window.SIM && SIM.tab === 7 && typeof simModule === 'function') simModule(7, true);
+  if (window.toast) toast('Beban puncak dihapus (q = 0)');
+}
+
+/* ---------------- tombol kurva MAT di panel ---------------- */
+function dirWtCurveAdd() {
+  if (!GEO) return;
+  dirPorePhreatic();
+  dirEnsureCurve();
+  const x = dirXMin() + (dirXMax() - dirXMin()) * (0.35 + Math.random() * 0.3);
+  const y = wtYAt(x, GEO);
+  S.wtCurve = wtPtsSorted().concat([{ x: x, y: y }]).sort((a, b) => a.x - b.x);
+  dirSyncWt(); recalcAll(); dirWtInfo();
+  if (window.toast) toast('Titik MAT ditambahkan · geser naik/turun di gambar');
+}
+function dirWtStraight() {
+  S.wtCurve = null;
+  S.wtRef = S.wt;
+  recalcAll(); dirWtInfo();
+  if (window.toast) toast('MAT dikembalikan menjadi garis lurus ' + Math.round(S.wt * 100) + '% H');
+}
+function dirWtInfo() {
+  const el = document.getElementById('dirWtInfo');
+  if (!el) return;
+  const c = wtPtsSorted();
+  if (c && c.length >= 2) {
+    const ys = c.map(p => p.y);
+    el.innerHTML = '<b style="color:#7dd3fc">MAT kurva · ' + c.length + ' titik</b> · tinggi ' + fmt(Math.min.apply(null, ys), 1) + '–' + fmt(Math.max.apply(null, ys), 1) + ' m · geser titik biru di gambar';
+  } else {
+    el.innerHTML = 'MAT lurus · geser garis biru di gambar untuk menaik turunkan, dobel klik untuk titik baru';
+  }
+}
+
+/* ---------------- sentuh: mulai geser dari ponsel ---------------- */
+function dirTouchStart(ev, cv) {
+  if (!ev.touches || ev.touches.length !== 1) return false;
+  const t = ev.touches[0];
+  const se = { clientX: t.clientX, clientY: t.clientY, button: 0, cancelable: false, preventDefault() {}, stopPropagation() {} };
+  if (!dirHit(se, cv)) return false;
+  if (ev.cancelable) ev.preventDefault();
+  return directDown(se, cv);
+}
+
+/* ---------------- init ---------------- */
+document.addEventListener('DOMContentLoaded', () => { try { dirWtInfo(); } catch (e) {} });
+setTimeout(() => { try { dirWtInfo(); } catch (e) {} }, 1600);
 </script>
 
 
@@ -7888,6 +8537,188 @@ function mpInit() {
 }
 </script>
 
+<script>
+/* =========================================================================
+   v2.9 · PEMUTAR MUSIK BISA DIGESER
+   Panel Play Musik dan mini player dapat dipindah ke mana saja di layar,
+   posisinya diingat (localStorage), dijepit agar tetap di dalam layar, dan
+   direset dengan dobel klik pada pegangannya.
+   ========================================================================= */
+(function () {
+  var KEY_P = 'ssc_mp_panel_pos', KEY_D = 'ssc_mp_dock_pos';
+
+  function $(id) { return document.getElementById(id); }
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function load(key) {
+    try { var o = JSON.parse(localStorage.getItem(key) || 'null'); return (o && isFinite(o.l) && isFinite(o.t)) ? o : null; }
+    catch (e) { return null; }
+  }
+  function save(key, o) { try { localStorage.setItem(key, JSON.stringify(o)); } catch (e) {} }
+  function clear(key) { try { localStorage.removeItem(key); } catch (e) {} }
+
+  // terapkan posisi tersimpan / jepit posisi saat ini ke dalam layar
+  function apply(el, key, opt) {
+    if (!el) return;
+    var o = opt || {};
+    var pos = load(key);
+    var vw = window.innerWidth, vh = window.innerHeight, m = 8;
+    if (pos) {
+      el.style.right = 'auto'; el.style.bottom = 'auto';
+      if (pos.w && o.keepWidth) el.style.width = pos.w + 'px';
+      var w = el.offsetWidth || 300, h = el.offsetHeight || 120;
+      el.style.left = clamp(pos.l, m, Math.max(m, vw - w - m)) + 'px';
+      el.style.top = clamp(pos.t, m, Math.max(m, vh - h - m)) + 'px';
+    } else if (el.style.left && el.style.left !== 'auto') {
+      var w2 = el.offsetWidth || 300, h2 = el.offsetHeight || 120;
+      el.style.left = clamp(parseFloat(el.style.left) || 0, m, Math.max(m, vw - w2 - m)) + 'px';
+      el.style.top = clamp(parseFloat(el.style.top) || 0, m, Math.max(m, vh - h2 - m)) + 'px';
+    }
+  }
+
+  function reset(el, key) {
+    if (!el) return;
+    clear(key);
+    el.style.left = ''; el.style.top = ''; el.style.right = ''; el.style.bottom = ''; el.style.width = '';
+    if (window.toast) toast('Posisi pemutar musik dikembalikan');
+  }
+
+  function makeDrag(el, key, opt) {
+    if (!el) return;
+    var o = opt || {};
+    var drag = null;
+
+    function pt(ev) {
+      if (ev.touches && ev.touches[0]) return { x: ev.touches[0].clientX, y: ev.touches[0].clientY };
+      return { x: ev.clientX, y: ev.clientY };
+    }
+
+    function onDown(ev) {
+      if (ev.button !== undefined && ev.button !== 0) return;
+      if (o.exclude && ev.target.closest && ev.target.closest(o.exclude)) return;
+      if (o.handle && !(ev.target.closest && ev.target.closest(o.handle))) return;
+      var p = pt(ev);
+      var r = el.getBoundingClientRect();
+      drag = { dx: p.x - r.left, dy: p.y - r.top, w: r.width, h: r.height, moved: false };
+      el.classList.add('mpDragging');
+      window.addEventListener('mousemove', onMove);
+      window.addEventListener('mouseup', onUp);
+      window.addEventListener('touchmove', onMove, { passive: false });
+      window.addEventListener('touchend', onUp);
+    }
+
+    function onMove(ev) {
+      if (!drag) return;
+      var p = pt(ev);
+      var m = 8, vw = window.innerWidth, vh = window.innerHeight;
+      var l = clamp(p.x - drag.dx, m, Math.max(m, vw - drag.w - m));
+      var t = clamp(p.y - drag.dy, m, Math.max(m, vh - drag.h - m));
+      if (!drag.moved) {
+        drag.moved = true;
+        el.style.right = 'auto'; el.style.bottom = 'auto';
+        if (o.keepWidth) el.style.width = drag.w + 'px';
+      }
+      el.style.left = l + 'px';
+      el.style.top = t + 'px';
+      if (ev.cancelable) ev.preventDefault();
+    }
+
+    function onUp() {
+      if (!drag) return;
+      var moved = drag.moved;
+      drag = null;
+      el.classList.remove('mpDragging');
+      window.removeEventListener('mousemove', onMove);
+      window.removeEventListener('mouseup', onUp);
+      window.removeEventListener('touchmove', onMove);
+      window.removeEventListener('touchend', onUp);
+      if (moved) {
+        var r = el.getBoundingClientRect();
+        save(key, { l: Math.round(r.left), t: Math.round(r.top), w: o.keepWidth ? Math.round(r.width) : null });
+      }
+    }
+
+    el.addEventListener('mousedown', onDown);
+    el.addEventListener('touchstart', onDown, { passive: true });
+    // dobel klik pada pegangan: kembalikan posisi ke tempat semula
+    function dbl(ev) {
+      if (o.exclude && ev.target.closest && ev.target.closest(o.exclude)) return;
+      if (o.handle && !(ev.target.closest && ev.target.closest(o.handle))) return;
+      reset(el, key);
+    }
+    el.addEventListener('dblclick', dbl);
+
+    // ketuk dua kali (sentuh) juga mengembalikan posisi
+    var lastTap = 0;
+    el.addEventListener('touchend', function (ev) {
+      if (o.exclude && ev.target.closest && ev.target.closest(o.exclude)) return;
+      if (o.handle && !(ev.target.closest && ev.target.closest(o.handle))) return;
+      var now = Date.now();
+      if (now - lastTap < 380) { reset(el, key); lastTap = 0; }
+      else lastTap = now;
+    });
+  }
+
+  function init() {
+    var panel = $('mpPanel'), dock = $('mpDock');
+    if (panel) {
+      makeDrag(panel, KEY_P, { handle: '.mpHead', exclude: 'button, input, select, a, label' });
+      apply(panel, KEY_P, { keepWidth: true });
+    }
+    if (dock) {
+      makeDrag(dock, KEY_D, { exclude: 'button, input, a' });
+      apply(dock, KEY_D, {});
+    }
+
+    // posisi diterapkan lagi setiap panel / mini player dibuka
+    if (typeof window.mpToggle === 'function' && !window.mpToggle.__mpDrag) {
+      var origT = window.mpToggle;
+      var wrapT = function () {
+        var r = origT.apply(this, arguments);
+        apply(panel, KEY_P, { keepWidth: true });
+        return r;
+      };
+      wrapT.__mpDrag = true;
+      window.mpToggle = wrapT;
+    }
+    if (typeof window.mpDockShow === 'function' && !window.mpDockShow.__mpDrag) {
+      var origD = window.mpDockShow;
+      var wrapD = function () { var r = origD.apply(this, arguments); apply(dock, KEY_D, {}); return r; };
+      wrapD.__mpDrag = true;
+      window.mpDockShow = wrapD;
+    }
+    // jepit ulang saat layar berubah ukuran
+    var tmr = null;
+    window.addEventListener('resize', function () {
+      clearTimeout(tmr);
+      tmr = setTimeout(function () {
+        apply(panel, KEY_P, { keepWidth: true });
+        apply(dock, KEY_D, {});
+      }, 160);
+    });
+    // terapkan juga saat panel dibuka lewat kelas .on (mis. dari tombol lain)
+    if (panel && window.MutationObserver) {
+      new MutationObserver(function () {
+        if (panel.classList.contains('on')) apply(panel, KEY_P, { keepWidth: true });
+      }).observe(panel, { attributes: true, attributeFilter: ['class'] });
+    }
+    if (dock && window.MutationObserver) {
+      new MutationObserver(function () {
+        if (dock.classList.contains('on')) apply(dock, KEY_D, {});
+      }).observe(dock, { attributes: true, attributeFilter: ['class'] });
+    }
+  }
+
+  window.mpDragReset = function (which) {
+    if (which === 'panel') reset($('mpPanel'), KEY_P);
+    else reset($('mpDock'), KEY_D);
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+  setTimeout(init, 1200);
+})();
+</script>
+
 
 <script>
 /* =========================================================================
@@ -8214,7 +9045,9 @@ function chatqInit() {
     var tag = t.tagName.toLowerCase();
     return tag === 'input' || tag === 'textarea' || tag === 'select' || t.isContentEditable === true;
   }
-  var SEL_OK = '#chatWrap, #chatBox, #floatChat, #floatChatBox, #simModBody, #risalahBody, #modalWord, .ai-vbox, .ai-card, [data-copy]';
+  var SEL_OK = '#chatWrap, #chatBox, #floatChat, #floatChatBox, #simModBody, #risalahBody, #modalWord, .ai-vbox, .ai-card, [data-copy]'
+    + ', #mpPanel, #mpDock, #mpMini, #musicOv, .mpItem, .mpBtn, .mpList, .mpHead, .mpBody, .mpBar'
+    + ', #cvDashWrap, #cvDash, #layEd, #ldEd, #guardOv, .modal, .modalBox, .gCard';
   function inChat(t){
     return !!(t && t.closest && t.closest(SEL_OK));
   }
@@ -8261,22 +9094,41 @@ function chatqInit() {
     if ((e.key || '') === 'PrintScreen') screenGuard();
   }, true);
 
+  // kontrol interaktif (tombol, tautan, baris daftar, apa pun yang punya onclick)
+  // tidak boleh dianggap percobaan menyalin teks
+  function isControl(t){
+    if (!t || !t.closest) return false;
+    return !!(t.closest('button, a, label, select, summary, [onclick], [role="button"], [role="switch"], [role="tab"], .mpItem, .gProt, .dock-btn, .chip, .btn'));
+  }
   document.addEventListener('selectstart', function(e){
     if (!SEC.cfg.select) return;
-    if (isTyping(e.target) || inChat(e.target)) return;
+    var t = e.target;
+    // target selectstart bisa berupa document / teks; ambil elemen sebenarnya
+    if (!t || !t.closest) {
+      try {
+        var sel = window.getSelection();
+        var n = sel && sel.anchorNode;
+        t = n ? (n.nodeType === 3 ? n.parentElement : n) : null;
+      } catch (err) { t = null; }
+    }
+    if (isTyping(t) || inChat(t) || isControl(t)) return;
     e.preventDefault();
+    // jangan bunyikan alarm bila sasaran tidak jelas (document/body):
+    // cukup cegah seleksi tanpa menuduh pengguna
+    if (!t || t === document || t === document.body || t === document.documentElement) return;
     hit('select', 'Upaya menyeleksi teks diblokir');
   }, true);
 
   document.addEventListener('copy', function(e){
     if (!SEC.cfg.select) return;
-    if (isTyping(e.target) || inChat(e.target)) return;
+    if (isTyping(e.target) || inChat(e.target) || isControl(e.target)) return;
     e.preventDefault();
     hit('select', 'Penyalinan konten (Ctrl+C) diblokir');
   }, true);
 
   document.addEventListener('dragstart', function(e){
     if (!SEC.cfg.drag) return;
+    if (isControl(e.target) || inChat(e.target)) return;
     e.preventDefault();
     hit('drag', 'Penyeretan aset konten diblokir');
   }, true);
