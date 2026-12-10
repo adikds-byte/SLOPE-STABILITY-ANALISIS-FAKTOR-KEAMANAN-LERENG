@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SLOPE STABILITY COMMAND CENTRE PRO v3.2 · Analisis Stabilitas Lereng, Multi-Lift &amp; Berm</title>
+<title>SLOPE STABILITY COMMAND CENTRE PRO v3.3 · Analisis Stabilitas Lereng, Multi-Lift &amp; Berm</title>
 <meta name="description" content="Pusat analisis stabilitas lereng: Faktor Keamanan (FOS), metode Bishop, Fellenius, Janbu, Swedish Circle (phi=0), infinite slope, multi-lift dengan berm, analisis 3D, chatbot pintar dan laporan Word.">
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
@@ -635,6 +635,40 @@ html:not(.dark) table tbody tr:nth-child(even){background:rgba(241,245,249,.9)}
   .impDrop{padding:11px 9px}
 }
 
+/* ---- v3.3 · tombol reset geometri & gambar impor ---- */
+.runBtn.rst{background:linear-gradient(135deg,#f87171 0%,#ef4444 55%,#b91c1c 100%);color:#fff5f5;
+  font-size:calc(9px*var(--ts));padding:6px 11px 6px 9px;box-shadow:0 10px 24px -10px rgba(239,68,68,.95),0 0 0 1px rgba(255,255,255,.35) inset}
+.runBtn.rst .runIco{color:#fee2e2}
+.runBtn.rst::after{animation:none;border-color:rgba(255,255,255,.35)}
+.runBtn.rst:hover{box-shadow:0 14px 28px -8px rgba(239,68,68,1),0 0 0 1px rgba(255,255,255,.5) inset}
+@media (max-width:560px){
+  .runBtn.rst{padding:6px;width:34px;height:34px;justify-content:center}
+  .runBtn.rst .runTxt{display:none}
+  .runBtn.rst .runIco{width:22px;height:22px;font-size:calc(10px*var(--ts))}
+}
+.rstWrap{position:fixed;inset:0;z-index:9600;display:none;align-items:center;justify-content:center;padding:14px;
+  background:rgba(2,6,23,.82);backdrop-filter:blur(6px)}
+.rstWrap.on{display:flex}
+.rstCard{width:100%;max-width:430px;border-radius:16px;padding:16px 16px 12px;
+  background:linear-gradient(160deg,rgba(69,10,10,.96),rgba(2,6,23,.98));
+  border:1px solid rgba(248,113,113,.55);box-shadow:0 30px 70px -20px rgba(0,0,0,.9),0 0 0 1px rgba(248,113,113,.2) inset;
+  animation:rstIn .18s ease-out}
+@keyframes rstIn{from{transform:translateY(10px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+.rstHead{display:flex;align-items:center;gap:9px;margin-bottom:8px}
+.rstIco{width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#ef4444,#b91c1c);color:#fff;font-size:calc(15px*var(--ts));flex:none;
+  box-shadow:0 8px 20px -8px rgba(239,68,68,.9)}
+.rstT{font-family:Orbitron,ui-sans-serif,sans-serif;font-weight:900;letter-spacing:.05em;font-size:calc(11px*var(--ts));color:#fecaca}
+.rstS{font-family:'JetBrains Mono',monospace;font-size:calc(8px*var(--ts));color:#fca5a5;margin-top:2px}
+.rstList{list-style:none;margin:8px 0;padding:8px 10px;border-radius:10px;background:rgba(15,23,42,.72);
+  border:1px solid rgba(148,163,184,.22);font-family:'JetBrains Mono',monospace;font-size:calc(9px*var(--ts));color:#cbd5e1;line-height:1.75}
+.rstList li{display:flex;gap:7px;align-items:flex-start}
+.rstList i{color:#f87171;font-size:calc(8px*var(--ts));margin-top:3px}
+.rstNote{font-family:'JetBrains Mono',monospace;font-size:calc(8px*var(--ts));color:#fca5a5;margin-bottom:10px}
+.rstFoot{display:flex;gap:8px;flex-wrap:wrap}
+.btn-d{background:linear-gradient(135deg,rgba(239,68,68,.9),rgba(185,28,28,.9));border:1px solid rgba(248,113,113,.75);color:#fff1f2}
+.btn-d:hover{filter:brightness(1.12);box-shadow:0 10px 24px -10px rgba(239,68,68,.95)}
+
 /* ===== v2.4 · CYBER GUARD HUD (dari My Profil V13) ===== */
 /* ============================================================
    V13 · CYBER GUARD HUD — proteksi konten + animasi penjaga
@@ -1129,7 +1163,7 @@ html:not(.dark) .dirTip b{color:#0369a1}
         </div>
         <h1 class="font-tech text-[calc(12px*var(--ts))] md:text-[calc(17px*var(--ts))] font-black tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-white via-cyan-300 to-amber-400 uppercase leading-tight mt-1">
           SLOPE STABILITY COMMAND CENTRE · ANALISIS FAKTOR KEAMANAN LERENG
-          <span class="text-emerald-400 text-[calc(10px*var(--ts))] align-top">v3.2 PRO</span>
+          <span class="text-emerald-400 text-[calc(10px*var(--ts))] align-top">v3.3 PRO</span>
         </h1>
         <p class="hidden md:block text-[calc(10px*var(--ts))] font-mono text-slate-400 leading-snug">
           Kemiringan lereng, jumlah lift, tinggi lift, lebar dan kemiringan berm dapat diatur · Bidang gelincir lingkaran &amp; planar · Analisis 2D &amp; 3D · Chatbot teknis
@@ -1520,6 +1554,9 @@ html:not(.dark) .dirTip b{color:#0369a1}
             <button type="button" id="optBtn" class="runBtn opt" onclick="optOpen()" title="Alternatif desain untuk lereng lemah: perlandaian, drainase, perkuatan, pengurangan beban, kombinasi">
               <span class="runIco"><i class="fa-solid fa-diagram-project"></i></span><span class="runTxt">ALTERNATIF</span>
             </button>
+            <button type="button" id="resetBtn" class="runBtn rst" onclick="rstAsk()" title="Reset geometri dan gambar impor ke kondisi awal">
+              <span class="runIco"><i class="fa-solid fa-rotate-left"></i></span><span class="runTxt">RESET</span>
+            </button>
           </div>
           <button type="button" id="runBtn" class="runBtn" onclick="simRunFromCanvas()" title="Jalankan analisis berjalan: sapuan muka air tanah 0–100% dengan nilai F hidup">
             <span class="runIco"><i class="fa-solid fa-play"></i></span>
@@ -1560,6 +1597,7 @@ html:not(.dark) .dirTip b{color:#0369a1}
       <div class="grid grid-cols-2 gap-1.5">
         <button type="button" onclick="impOpen()" class="btn btn-w"><i class="fa-solid fa-file-import"></i> Impor CAD/Gambar</button>
         <button type="button" onclick="optOpen()" class="btn btn-i"><i class="fa-solid fa-diagram-project"></i> Alternatif Desain</button>
+        <button type="button" onclick="rstAsk()" class="btn btn-d col-span-2"><i class="fa-solid fa-rotate-left"></i> Reset Geometri &amp; Gambar Impor</button>
         <button type="button" onclick="goTab('a2d')" class="btn btn-s"><i class="fa-solid fa-circle-notch"></i> Analisis 2D</button>
         <button type="button" onclick="goTab('lift')" class="btn btn-s"><i class="fa-solid fa-stairs"></i> Multi-Lift</button>
         <button type="button" onclick="goTab('a3d')" class="btn btn-s"><i class="fa-solid fa-cube"></i> Model 3D</button>
@@ -2225,7 +2263,7 @@ html:not(.dark) .dirTip b{color:#0369a1}
 <!-- ======================= FOOTER ======================= -->
 <footer id="pageFoot" class="w-full border-t border-emerald-500/30 py-3 px-4 mt-auto relative z-20" style="background:rgba(2,6,23,.92)">
   <div class="max-w-[1800px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 font-mono text-[calc(10px*var(--ts))] text-slate-400">
-    <div><i class="fa-solid fa-mountain-sun text-amber-400 mr-1"></i> <b>SLOPE STABILITY COMMAND CENTRE PRO v3.2</b> · Analisis Faktor Keamanan Lereng, Multi-Lift &amp; Berm</div>
+    <div><i class="fa-solid fa-mountain-sun text-amber-400 mr-1"></i> <b>SLOPE STABILITY COMMAND CENTRE PRO v3.3</b> · Analisis Faktor Keamanan Lereng, Multi-Lift &amp; Berm</div>
     <div class="flex items-center gap-2 flex-wrap justify-center">
       <span>Developed by <b class="text-emerald-400">Ir. Mohamad Hartadi</b></span><span>•</span>
       <a href="https://newbieonline7.blogspot.com/" target="_blank" rel="noopener" class="text-amber-300 hover:underline">Blog</a><span>•</span>
@@ -2424,6 +2462,32 @@ html:not(.dark) .dirTip b{color:#0369a1}
       <button type="button" onclick="optWord()" class="btn btn-w"><i class="fa-solid fa-file-word"></i> Unduh Word</button>
       <button type="button" onclick="optRun()" class="btn btn-s"><i class="fa-solid fa-rotate"></i> Hitung Ulang</button>
       <span class="ml-auto hint" id="optStamp">--</span>
+    </div>
+  </div>
+</div>
+
+<!-- ======================= v3.3 : KONFIRMASI RESET GEOMETRI & GAMBAR ======================= -->
+<div id="rstModal" class="rstWrap" role="dialog" aria-modal="true" aria-labelledby="rstTitle">
+  <div class="rstCard">
+    <div class="rstHead">
+      <div class="rstIco"><i class="fa-solid fa-rotate-left"></i></div>
+      <div>
+        <div class="rstT" id="rstTitle">RESET GEOMETRI &amp; GAMBAR IMPOR</div>
+        <div class="rstS">Kembali ke kondisi awal aplikasi</div>
+      </div>
+    </div>
+    <ul class="rstList">
+      <li><i class="fa-solid fa-check"></i><span>Geometri lereng: H 18 m, β 30°, 3 lift, berm 6 m, crest/toe 20 m</span></li>
+      <li><i class="fa-solid fa-check"></i><span>Parameter material 3 lapisan (c′, φ′, γ) dan tipe tanah</span></li>
+      <li><i class="fa-solid fa-check"></i><span>Muka air tanah 70% H, beban puncak 50 kPa, r<sub>u</sub> 0,35, k<sub>h</sub> 0,10</span></li>
+      <li><i class="fa-solid fa-check"></i><span>Zoom dan geser gambar kembali 100%</span></li>
+      <li><i class="fa-solid fa-check"></i><span>Gambar/CAD impor beserta simpanannya dihapus</span></li>
+    </ul>
+    <div class="rstNote"><i class="fa-solid fa-triangle-exclamation"></i> Tema, musik, daftar aplikasi dan pengaturan Cyber Guard tidak ikut direset.</div>
+    <div class="rstFoot">
+      <button type="button" class="btn btn-d" onclick="rstDo()"><i class="fa-solid fa-rotate-left"></i> Reset Sekarang</button>
+      <button type="button" class="btn btn-s" onclick="rstClose()"><i class="fa-solid fa-xmark"></i> Batal</button>
+      <span class="ml-auto hint" style="align-self:center">Esc untuk batal</span>
     </div>
   </div>
 </div>
@@ -8196,7 +8260,7 @@ function buildReportHtml(r) {
     + '<table width="100%" border="0" cellpadding="0" cellspacing="0"><tr>'
     + '<td width="60" bgcolor="' + a + '" style="color:#fff;font-family:Arial;font-weight:bold;font-size:22pt;text-align:center;padding:10px;">' + r.n + '</td>'
     + '<td style="border-bottom:3px solid ' + a + ';padding:6px 10px;">'
-    + '<div style="font-family:Arial;font-size:8pt;color:#64748B;letter-spacing:2px;">SLOPE STABILITY COMMAND CENTRE PRO v3.2 &bull; SNI 8460:2017</div>'
+    + '<div style="font-family:Arial;font-size:8pt;color:#64748B;letter-spacing:2px;">SLOPE STABILITY COMMAND CENTRE PRO v3.3 &bull; SNI 8460:2017</div>'
     + '<div style="font-family:Arial;font-size:15pt;font-weight:bold;color:#0F172A;letter-spacing:.5px;">' + wEsc(r.title) + '</div>'
     + '<div style="font-family:Arial;font-size:8.5pt;color:#475569;">Laporan Teknis Topik ' + r.n + ' &bull; Dicetak: ' + nowStr() + ' &bull; ' + hijriStr() + '</div>'
     + '</td></tr></table>'
@@ -8209,7 +8273,7 @@ function buildReportHtml(r) {
     + wSectionHead('G. KESIMPULAN', '#059669') + wBox(r.kesimpulan, '#059669', '#ECFDF5')
     + '<table width="100%" border="0" cellpadding="0" cellspacing="0" style="margin-top:22px;"><tr><td style="border-top:2px solid ' + a + ';padding:8px 0;font-family:Arial;font-size:8.5pt;color:#475569;">'
     + '<b>Ir. Mohamad Hartadi</b> &bull; Civil, Geotechnical &amp; Dam Safety Engineer &bull; Blog: <a href="https://newbieonline7.blogspot.com">newbieonline7.blogspot.com</a> &bull; WA: 0822-3103-6047<br/>'
-    + 'Dokumen dihasilkan otomatis oleh Slope Stability Command Centre PRO v3.2 &bull; Pusat Ekspor Laporan Word 12 Topik.'
+    + 'Dokumen dihasilkan otomatis oleh Slope Stability Command Centre PRO v3.3 &bull; Pusat Ekspor Laporan Word 12 Topik.'
     + '</td></tr></table></body></html>';
 }
 
@@ -11038,6 +11102,118 @@ function optWord() {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind);
   else bind();
   setTimeout(bind, 1600);
+})();
+</script>
+
+<script>
+/* =========================================================================
+   v3.3 · RESET GEOMETRI & GAMBAR IMPOR
+   Tombol ikon merah di pila atas gambar penampang (dan di Aksi Cepat).
+   Mengembalikan seluruh state simulasi ke kondisi awal aplikasi:
+   geometri, material, muka air, beban, zoom, animasi, serta menghapus
+   gambar/CAD impor beserta simpanannya di localStorage.
+   Tema, musik, daftar aplikasi, SIRI dan pengaturan Cyber Guard TIDAK direset.
+   ========================================================================= */
+var S_DEFAULT = JSON.parse(JSON.stringify(S));   // diambil saat halaman dimuat
+var RST = { busy: false, last: null };
+
+function rstEl(id) { return document.getElementById(id); }
+function rstDeep(o) { return JSON.parse(JSON.stringify(o)); }
+
+function rstAsk() {
+  var m = rstEl('rstModal');
+  if (!m) { rstDo(); return; }
+  m.classList.add('on');
+  var b = m.querySelector('.btn-d');
+  if (b) setTimeout(function () { try { b.focus(); } catch (e) {} }, 60);
+}
+
+function rstClose() {
+  var m = rstEl('rstModal');
+  if (m) m.classList.remove('on');
+}
+
+/* ---------------- inti reset ---------------- */
+function rstDo() {
+  if (RST.busy) return;
+  RST.busy = true;
+  rstClose();
+  var before = { F: RES ? RES.Fb : null, H: S.H, beta: S.beta, nLift: S.nLift, imp: !!IMP.visible };
+  var err = null;
+
+  try {
+    /* 1. hentikan animasi & simulasi berjalan */
+    try { if (typeof grdRainStop === 'function') grdRainStop(); } catch (e) {}
+    try { if (typeof grdFxStop === 'function') grdFxStop(); } catch (e) {}
+    try { if (SIM.waterT) { clearInterval(SIM.waterT); SIM.waterT = null; } } catch (e) {}
+    try { SIM.water = null; } catch (e) {}
+    try { if (typeof runHudClose === 'function') runHudClose(); } catch (e) {}
+
+    /* 2. state geometri & material kembali ke awal */
+    Object.keys(S).forEach(function (k) { if (!(k in S_DEFAULT)) { try { delete S[k]; } catch (e) {} } });
+    Object.keys(S_DEFAULT).forEach(function (k) { S[k] = rstDeep(S_DEFAULT[k]); });
+
+    /* 3. tampilan gambar & panel */
+    try { SIM.zoom = 1; SIM.panX = 0; SIM.panY = 0; SIM.layIdx = null; } catch (e) {}
+    try { if (typeof LD !== 'undefined' && LD) { LD.pend = null; } } catch (e) {}
+    try { var ed = rstEl('layEd'); if (ed) ed.classList.remove('on'); } catch (e) {}
+    try { if (typeof CVTRANS !== 'undefined') { } } catch (e) {}
+
+    /* 4. hapus gambar / CAD impor */
+    try {
+      IMP.mode = null; IMP.name = ''; IMP.ents = null; IMP.img = null; IMP.dataUrl = '';
+      IMP.bbox = null; IMP.scale = 1; IMP.ox = 0; IMP.oy = 0; IMP.opacity = 0.55;
+      IMP.visible = false; IMP.cal = []; IMP.calMode = false;
+      try { localStorage.removeItem('ssc_imp'); } catch (e) {}
+      var si = rstEl('impScale'); if (si) si.value = 1;
+      var sx = rstEl('impOx'); if (sx) sx.value = 0;
+      var sy = rstEl('impOy'); if (sy) sy.value = 0;
+      var so = rstEl('impOpacity'); if (so) so.value = 0.55;
+      if (typeof impUpdateInfo === 'function') impUpdateInfo();
+      if (typeof impBadge === 'function') impBadge();
+      if (typeof impPreview === 'function') impPreview();
+      if (typeof impRepaint === 'function') impRepaint();
+      if (typeof impMsg === 'function') impMsg('Belum ada berkas. Pilih atau seret berkas DXF / gambar di atas.', false);
+    } catch (e) { err = e; }
+
+    /* 5. hitung ulang & gambar ulang */
+    try { recalcAll(); } catch (e) { err = err || e; }
+    try { simSync(); } catch (e) { err = err || e; }
+    try { if (typeof ldSync === 'function') ldSync(); } catch (e) {}
+    try { renderAll(); } catch (e) { err = err || e; }
+    try { if (typeof simMirrorTab02 === 'function') simMirrorTab02(); } catch (e) {}
+    try { if (typeof draw3D === 'function') draw3D(); } catch (e) {}
+  } catch (e) { err = e; }
+
+  RST.busy = false;
+  RST.last = { at: Date.now(), before: before, err: err ? String(err.message || err) : null };
+
+  try {
+    if (err) toast('Reset selesai dengan catatan: ' + (err.message || err));
+    else toast('Geometri & gambar impor direset · F ' + (RES ? fmt(RES.Fb, 2) : '--'));
+  } catch (e) {}
+  if (err && typeof console !== 'undefined') console.warn('rstDo', err);
+}
+
+/* ---------------- Esc menutup dialog ---------------- */
+document.addEventListener('keydown', function (e) {
+  if (e.key !== 'Escape') return;
+  var m = rstEl('rstModal');
+  if (m && m.classList.contains('on')) { rstClose(); e.preventDefault(); }
+});
+
+/* ---------------- klik latar menutup ---------------- */
+(function rstBind() {
+  var bind = function () {
+    var m = rstEl('rstModal');
+    if (m && !m.__bound) {
+      m.__bound = true;
+      m.addEventListener('click', function (e) { if (e.target === m) rstClose(); });
+    }
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind);
+  else bind();
+  setTimeout(bind, 1500);
 })();
 </script>
 
