@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SLOPE STABILITY COMMAND CENTRE PRO v3.3 · Analisis Stabilitas Lereng, Multi-Lift &amp; Berm</title>
+<title>SLOPE STABILITY COMMAND CENTRE PRO v3.4 · Analisis Stabilitas Lereng, Multi-Lift &amp; Berm</title>
 <meta name="description" content="Pusat analisis stabilitas lereng: Faktor Keamanan (FOS), metode Bishop, Fellenius, Janbu, Swedish Circle (phi=0), infinite slope, multi-lift dengan berm, analisis 3D, chatbot pintar dan laporan Word.">
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
@@ -669,6 +669,10 @@ html:not(.dark) table tbody tr:nth-child(even){background:rgba(241,245,249,.9)}
 .btn-d{background:linear-gradient(135deg,rgba(239,68,68,.9),rgba(185,28,28,.9));border:1px solid rgba(248,113,113,.75);color:#fff1f2}
 .btn-d:hover{filter:brightness(1.12);box-shadow:0 10px 24px -10px rgba(239,68,68,.95)}
 
+/* ---- v3.4 : titik kendali MAT ---- */
+.btn.wtAddOn.on{background:linear-gradient(135deg,rgba(14,165,233,.95),rgba(56,189,248,.95))!important;color:#04121f!important;border-color:rgba(186,230,253,.95)!important;box-shadow:0 0 0 1px rgba(186,230,253,.5) inset,0 6px 16px -6px rgba(56,189,248,.9)}
+#cvDashWrap canvas{cursor:default}
+
 /* ===== v2.4 · CYBER GUARD HUD (dari My Profil V13) ===== */
 /* ============================================================
    V13 · CYBER GUARD HUD — proteksi konten + animasi penjaga
@@ -1163,7 +1167,7 @@ html:not(.dark) .dirTip b{color:#0369a1}
         </div>
         <h1 class="font-tech text-[calc(12px*var(--ts))] md:text-[calc(17px*var(--ts))] font-black tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-white via-cyan-300 to-amber-400 uppercase leading-tight mt-1">
           SLOPE STABILITY COMMAND CENTRE · ANALISIS FAKTOR KEAMANAN LERENG
-          <span class="text-emerald-400 text-[calc(10px*var(--ts))] align-top">v3.3 PRO</span>
+          <span class="text-emerald-400 text-[calc(10px*var(--ts))] align-top">v3.4 PRO</span>
         </h1>
         <p class="hidden md:block text-[calc(10px*var(--ts))] font-mono text-slate-400 leading-snug">
           Kemiringan lereng, jumlah lift, tinggi lift, lebar dan kemiringan berm dapat diatur · Bidang gelincir lingkaran &amp; planar · Analisis 2D &amp; 3D · Chatbot teknis
@@ -1340,10 +1344,12 @@ html:not(.dark) .dirTip b{color:#0369a1}
           <button type="button" onclick="simSet('wt',1)" class="btn btn-s" style="padding:2px 2px;font-size:calc(8.5px*var(--ts))">Jenuh</button>
         </div>
         <button type="button" onclick="simWaterRun()" class="btn btn-p w-full" style="padding:5px 8px"><i class="fa-solid fa-play"></i> Jalankan Simulasi Naik MAT</button>
-        <div class="grid grid-cols-2 gap-1">
-          <button type="button" onclick="dirWtCurveAdd()" class="btn btn-s" style="padding:3px 4px;font-size:calc(8.5px*var(--ts))" title="Tambah titik kendali di tengah gambar"><i class="fa-solid fa-plus"></i> Titik MAT</button>
-          <button type="button" onclick="dirWtStraight()" class="btn btn-s" style="padding:3px 4px;font-size:calc(8.5px*var(--ts))" title="Kembalikan MAT menjadi garis lurus"><i class="fa-solid fa-minus"></i> Luruskan</button>
+        <div class="grid grid-cols-3 gap-1">
+          <button type="button" id="wtAddBtn" onclick="dirWtAddMode()" aria-pressed="false" class="btn btn-s wtAddOn" style="padding:3px 3px;font-size:calc(8.5px*var(--ts))" title="Klik tombol ini lalu klik di gambar untuk menaruh titik MAT baru"><i class="fa-solid fa-circle-plus"></i> Titik</button>
+          <button type="button" onclick="dirWtDelPoint()" class="btn btn-s" style="padding:3px 3px;font-size:calc(8.5px*var(--ts))" title="Hapus titik MAT terpilih atau titik di tengah kurva"><i class="fa-solid fa-circle-minus"></i> Hapus</button>
+          <button type="button" onclick="dirWtStraight()" class="btn btn-s" style="padding:3px 3px;font-size:calc(8.5px*var(--ts))" title="Kembalikan MAT menjadi garis lurus"><i class="fa-solid fa-minus"></i> Luruskan</button>
         </div>
+        <button type="button" onclick="dirWtAddMid()" class="btn btn-s w-full" style="padding:3px 4px;font-size:calc(8.5px*var(--ts))" title="Tambah titik otomatis di celah terlebar"><i class="fa-solid fa-wand-magic-sparkles"></i> Titik otomatis di celah terlebar</button>
         <div id="dirWtInfo" class="hint leading-snug">MAT lurus · geser garis biru di gambar untuk menaik turunkan, dobel klik untuk titik baru</div>
         <div id="simWaterBox" class="hint leading-snug"></div>
       </div>
@@ -1469,6 +1475,7 @@ html:not(.dark) .dirTip b{color:#0369a1}
           <button type="button" id="simBtnSlices" onclick="simToggleSlices()" class="btn btn-s">Irisan (20)</button>
           <button type="button" id="simBtnCenter" onclick="simToggleCenter()" class="btn btn-s">Pusat &amp; Jari-jari</button>
           <button type="button" id="simBtnGrid" onclick="simToggleGrid()" class="btn btn-s">Grid Meter</button>
+          <button type="button" id="simBtnWtAdd" onclick="dirWtAddMode()" aria-pressed="false" class="btn btn-s wtAddOn" title="Tambah titik kendali muka air tanah: klik lalu klik di gambar"><i class="fa-solid fa-circle-plus"></i> Titik MAT</button>
           <span class="flex items-center gap-0.5 sub px-1 py-0.5" style="border-radius:.55rem">
             <button type="button" onclick="simZoom(1/1.25)" class="btn btn-s" style="padding:3px 6px" title="Perkecil (zoom out)"><i class="fa-solid fa-magnifying-glass-minus"></i></button>
             <span id="simZoomLbl" class="hint font-bold px-1" style="min-width:34px;text-align:center">100%</span>
@@ -1536,7 +1543,7 @@ html:not(.dark) .dirTip b{color:#0369a1}
             <button type="button" onclick="dirZeroLd()" class="btn btn-s" style="padding:3px 6px" title="Setel beban menjadi nol">Hapus</button>
           </div>
         </div>
-        <div id="cvHint" class="hint absolute" style="left:14px;bottom:10px;background:rgba(2,6,23,.72);padding:2px 7px;border-radius:6px;pointer-events:none">Geser beban &amp; garis MAT di gambar · klik label beban untuk ubah nilai · dobel klik garis MAT untuk titik baru · klik lapisan untuk edit c′, φ′, γ</div>
+        <div id="cvHint" class="hint absolute" style="left:14px;bottom:10px;background:rgba(2,6,23,.72);padding:2px 7px;border-radius:6px;pointer-events:none">Geser beban &amp; garis MAT di gambar · klik ＋ untuk menambah titik · geser titik biru untuk membentuk kurva · dobel klik titik untuk menghapus</div>
         <div class="runFab" id="runFab">
           <div id="runHud" class="runHud" style="display:none">
             <div class="runHudTop"><span id="runHudLbl">Analisis berjalan…</span><b id="runHudPct">0%</b></div>
@@ -2263,7 +2270,7 @@ html:not(.dark) .dirTip b{color:#0369a1}
 <!-- ======================= FOOTER ======================= -->
 <footer id="pageFoot" class="w-full border-t border-emerald-500/30 py-3 px-4 mt-auto relative z-20" style="background:rgba(2,6,23,.92)">
   <div class="max-w-[1800px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 font-mono text-[calc(10px*var(--ts))] text-slate-400">
-    <div><i class="fa-solid fa-mountain-sun text-amber-400 mr-1"></i> <b>SLOPE STABILITY COMMAND CENTRE PRO v3.3</b> · Analisis Faktor Keamanan Lereng, Multi-Lift &amp; Berm</div>
+    <div><i class="fa-solid fa-mountain-sun text-amber-400 mr-1"></i> <b>SLOPE STABILITY COMMAND CENTRE PRO v3.4</b> · Analisis Faktor Keamanan Lereng, Multi-Lift &amp; Berm</div>
     <div class="flex items-center gap-2 flex-wrap justify-center">
       <span>Developed by <b class="text-emerald-400">Ir. Mohamad Hartadi</b></span><span>•</span>
       <a href="https://newbieonline7.blogspot.com/" target="_blank" rel="noopener" class="text-amber-300 hover:underline">Blog</a><span>•</span>
@@ -3764,17 +3771,42 @@ function drawSection(cvId, geo, res, opt) {
         const hs = wc && wc.length >= 2 ? wc.map(p => ({ x: p.x, y: wtYAt(p.x, geo) }))
           : [{ x: xMin + (xMax - xMin) * 0.05, y: S.wt * geo.crestY }, { x: xMin + (xMax - xMin) * 0.95, y: S.wt * geo.crestY }];
         const hr = 5.6 * Math.min(1.8, uiK);
-        hs.forEach(h => {
+        // penanda "+" di tengah tiap segmen: klik untuk menambah titik kendali
+        if (hs.length >= 2 && hs.length < 12) {
+          const mr = 4.4 * Math.min(1.8, uiK);
+          for (let i = 0; i < hs.length - 1; i++) {
+            const mx = (hs[i].x + hs[i + 1].x) / 2;
+            const my = (hs[i].y + hs[i + 1].y) / 2;
+            const cx = X(mx), cy = Y(my);
+            ctx.beginPath(); ctx.arc(cx, cy, mr, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(14,165,233,.30)'; ctx.fill();
+            ctx.strokeStyle = 'rgba(125,211,252,.95)'; ctx.lineWidth = 1.3; ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(cx - mr * 0.55, cy); ctx.lineTo(cx + mr * 0.55, cy);
+            ctx.moveTo(cx, cy - mr * 0.55); ctx.lineTo(cx, cy + mr * 0.55);
+            ctx.strokeStyle = '#e0f2fe'; ctx.lineWidth = 1.3; ctx.stroke();
+          }
+        }
+        // gagang titik kendali, bernomor agar mudah dirujuk
+        hs.forEach((h, i) => {
           const cx = X(h.x), cy = Y(h.y);
+          const sel = (typeof DIR !== 'undefined' && DIR.selWt === i);
           ctx.beginPath(); ctx.arc(cx, cy, hr, 0, Math.PI * 2);
-          ctx.fillStyle = '#0ea5e9'; ctx.fill();
-          ctx.strokeStyle = '#e0f2fe'; ctx.lineWidth = 1.6; ctx.stroke();
+          ctx.fillStyle = sel ? '#fbbf24' : '#0ea5e9'; ctx.fill();
+          ctx.strokeStyle = sel ? '#fff7ed' : '#e0f2fe'; ctx.lineWidth = sel ? 2.2 : 1.6; ctx.stroke();
           ctx.beginPath(); ctx.arc(cx, cy, 1.9 * Math.min(1.8, uiK), 0, Math.PI * 2);
           ctx.fillStyle = '#f8fafc'; ctx.fill();
           // garis bantu naik-turun
           ctx.beginPath(); ctx.moveTo(cx, cy - hr * 1.6); ctx.lineTo(cx, cy - hr * 2.5);
           ctx.moveTo(cx, cy + hr * 1.6); ctx.lineTo(cx, cy + hr * 2.5);
           ctx.strokeStyle = 'rgba(125,211,252,.85)'; ctx.lineWidth = 1.4; ctx.stroke();
+          // nomor titik
+          if (hs.length >= 3) {
+            ctx.font = 'bold ' + (8.2 * Math.min(1.7, uiK)).toFixed(1) + 'px JetBrains Mono, monospace';
+            ctx.fillStyle = sel ? '#fde68a' : 'rgba(186,230,253,.95)';
+            ctx.textAlign = 'left';
+            ctx.fillText(String(i + 1), cx + hr + 2.5, cy - hr - 1.5);
+          }
         });
       }
     }
@@ -6086,7 +6118,8 @@ setTimeout(() => { try { ldSync(); } catch (e) {} }, 1500);
       bisa digeser sendiri sehingga MAT dapat dibentuk sesuai keinginan.
       Dobel klik pada garis menambah titik, dobel klik pada titik menghapusnya.
    ========================================================================= */
-const DIR = { drag: null, lastCalc: 0, swallow: false, tip: null };
+const DIR = { drag: null, lastCalc: 0, swallow: false, tip: null, addMode: false, selWt: -1 };
+var WT_MAX_PTS = 12;
 
 /* ---------------- konversi koordinat ---------------- */
 function dirT() { return (window.CVTRANS || {}).cvDash; }
@@ -6209,6 +6242,8 @@ function dirLive() {
 /* geser MAT harus benar-benar memengaruhi F: pindah ke mode phreatic */
 function dirPorePhreatic() {
   if (S.pore === 'phreatic') return;
+  // catat mode sebelumnya supaya "Luruskan" bisa mengembalikan model r_u
+  DIR.porePrev = S.pore;
   S.pore = 'phreatic';
   const el = document.getElementById('simPore');
   if (el) el.value = 'phreatic';
@@ -6249,6 +6284,14 @@ function dirHit(ev, cv) {
       return { type: 'wtPt', idx: i, p: p, x: pts[i].x, y: pts[i].y };
     }
   }
+  // 2b. penanda "+" di tengah segmen (tambah titik)
+  const mids = dirWtMidPts();
+  for (let i = 0; i < mids.length; i++) {
+    const q = dirPix(mids[i].x, mids[i].y);
+    if (q && Math.hypot(q.sx - p.sx, q.sy - p.sy) <= dirTol(11)) {
+      return { type: 'wtAdd', idx: mids[i].i, p: p, x: mids[i].x, y: mids[i].y };
+    }
+  }
   // 3. garis MAT (hanya bagian yang tampak, yaitu di bawah permukaan tanah)
   if (m.mx >= dirXMin() && m.mx <= dirXMax()) {
     const wy = (S.wt > 0.001 || wtPtsSorted()) ? wtYAt(m.mx, GEO) : null;
@@ -6268,6 +6311,14 @@ function directCursor(p) {
   if (!GEO) return null;
   const m = dirModel(p.sx, p.sy);
   if (!m) return null;
+  if (DIR.addMode) {
+    const pts0 = dirWtPts();
+    for (let i = 0; i < pts0.length; i++) {
+      const q0 = dirPix(pts0[i].x, pts0[i].y);
+      if (q0 && Math.hypot(q0.sx - p.sx, q0.sy - p.sy) <= dirTol(13)) return 'ns-resize';
+    }
+    return 'crosshair';
+  }
   if (dirOnLoad(m)) return 'move';
   const pts = dirWtPts();
   for (let i = 0; i < pts.length; i++) {
@@ -6301,6 +6352,22 @@ function directDown(ev, cv) {
   _lastTap = { t: now, x: ev.clientX, y: ev.clientY };
   if (isDbl && directDbl(ev, cv)) { _lastTap.t = 0; DIR.swallow = true; return true; }
   const hit = dirHit(ev, cv);
+  // mode tambah titik: klik bebas menaruh titik baru, kecuali tepat pada gagang
+  if (DIR.addMode && (!hit || hit.type === 'wtLine')) {
+    const p0 = dirPos(ev, cv), m0 = dirModel(p0.sx, p0.sy);
+    if (m0 && m0.mx >= dirXMin() && m0.mx <= dirXMax()) {
+      ev.stopPropagation();
+      dirWtAddAt(m0.mx, m0.my);
+      DIR.swallow = true;
+      return true;
+    }
+  }
+  if (hit && hit.type === 'wtAdd') {
+    ev.stopPropagation();
+    dirWtAddAt(hit.x, hit.y);
+    DIR.swallow = true;
+    return true;
+  }
   if (!hit) return false;
   const m = dirModel(hit.p.sx, hit.p.sy);
   if (!m) return false;
@@ -6315,6 +6382,7 @@ function directDown(ev, cv) {
     dirEnsureCurve();
     const idx = S.wtCurve.findIndex(p => Math.abs(p.x - hit.x) < 1e-6);
     DIR.drag = { type: 'wtPt', idx: idx < 0 ? 0 : idx, startMy: m.my, y0: (S.wtCurve[idx < 0 ? 0 : idx] || {}).y, moved: false };
+    DIR.selWt = DIR.drag.idx;
   } else {
     dirPorePhreatic();
     DIR.drag = { type: 'wtLine', startMy: m.my, pts0: (wtPtsSorted() || []).map(p => ({ x: p.x, y: p.y })), moved: false, wt0: S.wt };
@@ -6524,8 +6592,18 @@ function dirWtCurveAdd() {
 function dirWtStraight() {
   S.wtCurve = null;
   S.wtRef = S.wt;
-  recalcAll(); dirWtInfo();
-  if (window.toast) toast('MAT dikembalikan menjadi garis lurus ' + Math.round(S.wt * 100) + '% H');
+  DIR.selWt = -1;
+  let back = '';
+  if (DIR.porePrev === 'ru') {
+    S.pore = 'ru';
+    const el = document.getElementById('simPore'); if (el) el.value = 'ru';
+    DIR.porePrev = null;
+    back = ' · mode pori kembali r_u ' + fmt(S.ru, 2);
+  }
+  recalcAll();
+  if (typeof simSync === 'function') simSync();
+  dirWtInfo();
+  if (window.toast) toast('MAT dikembalikan menjadi garis lurus ' + Math.round(S.wt * 100) + '% H' + back);
 }
 function dirWtInfo() {
   const el = document.getElementById('dirWtInfo');
@@ -6533,10 +6611,117 @@ function dirWtInfo() {
   const c = wtPtsSorted();
   if (c && c.length >= 2) {
     const ys = c.map(p => p.y);
-    el.innerHTML = '<b style="color:#7dd3fc">MAT kurva · ' + c.length + ' titik</b> · tinggi ' + fmt(Math.min.apply(null, ys), 1) + '–' + fmt(Math.max.apply(null, ys), 1) + ' m · geser titik biru di gambar';
+    el.innerHTML = '<b style="color:#7dd3fc">MAT kurva · ' + c.length + ' titik</b> · tinggi ' + fmt(Math.min.apply(null, ys), 1) + '–' + fmt(Math.max.apply(null, ys), 1) + ' m · geser titik biru, klik ＋ untuk titik baru (maks ' + WT_MAX_PTS + ')';
   } else {
-    el.innerHTML = 'MAT lurus · geser garis biru di gambar untuk menaik turunkan, dobel klik untuk titik baru';
+    el.innerHTML = 'MAT lurus · geser garis biru untuk menaik turunkan, atau klik ＋ Titik MAT lalu klik di gambar untuk membentuk kurva';
   }
+}
+
+/* ---------------- tambah / hapus titik kendali MAT ---------------- */
+// posisi tengah tiap segmen kurva: dipakai untuk penanda "+" dan klik tambah
+function dirWtMidPts() {
+  const c = wtPtsSorted();
+  if (!c || c.length < 2) return [];
+  const out = [];
+  for (let i = 0; i < c.length - 1; i++) {
+    const x = (c[i].x + c[i + 1].x) / 2;
+    out.push({ i: i, x: x, y: wtYAt(x, GEO) });
+  }
+  return out;
+}
+// tambah satu titik kendali pada posisi x (dan y bila diberikan)
+function dirWtAddAt(x, y) {
+  if (!GEO) return false;
+  const wasRu = (S.pore === 'ru');
+  dirPorePhreatic();
+  dirEnsureCurve();
+  if (wasRu && window.toast) toast('Mode pori dialihkan ke muka air tanah (phreatic): kurva MAT hanya berpengaruh pada mode ini');
+  const c = wtPtsSorted();
+  if (c.length >= WT_MAX_PTS) {
+    if (window.toast) toast('Maksimum ' + WT_MAX_PTS + ' titik kendali MAT');
+    return false;
+  }
+  const xMin = dirXMin(), xMax = dirXMax();
+  x = Math.max(xMin, Math.min(xMax, x));
+  if (c.some(p => Math.abs(p.x - x) < 0.35)) {
+    if (window.toast) toast('Sudah ada titik MAT di x ' + fmt(x, 1) + ' m');
+    return false;
+  }
+  const gy = groundY(x, GEO);
+  let yy = (y === undefined || y === null || !isFinite(y)) ? wtYAt(x, GEO) : y;
+  yy = Math.max(0.02 * GEO.H, Math.min(gy - 0.15, yy));
+  S.wtCurve = c.concat([{ x: x, y: yy }]).sort((a, b) => a.x - b.x);
+  DIR.selWt = S.wtCurve.findIndex(p => Math.abs(p.x - x) < 1e-6);
+  dirSyncWt();
+  recalcAll();
+  if (typeof simSync === 'function') simSync();
+  dirWtInfo();
+  if (window.toast) toast('Titik MAT ditambahkan di x ' + fmt(x, 1) + ' m · y ' + fmt(yy, 1) + ' m · ' + S.wtCurve.length + ' titik');
+  return true;
+}
+// tambah di celah terlebar antar titik
+function dirWtAddMid() {
+  if (!GEO) return false;
+  dirPorePhreatic();
+  dirEnsureCurve();
+  const c = wtPtsSorted();
+  if (!c || c.length < 2) return dirWtAddAt(dirXMin() + (dirXMax() - dirXMin()) * 0.5);
+  let best = 0, bi = 0;
+  for (let i = 0; i < c.length - 1; i++) {
+    const w = c[i + 1].x - c[i].x;
+    if (w > best) { best = w; bi = i; }
+  }
+  const x = (c[bi].x + c[bi + 1].x) / 2;
+  return dirWtAddAt(x, wtYAt(x, GEO));
+}
+// hapus titik: yang terpilih, atau yang paling dekat ke tengah kurva
+function dirWtDelPoint() {
+  const c = wtPtsSorted();
+  if (!c) {
+    if (window.toast) toast('MAT masih garis lurus, tidak ada titik untuk dihapus');
+    return false;
+  }
+  if (c.length <= 2) {
+    if (window.toast) toast('Kurva MAT minimal dua titik. Pakai Luruskan untuk kembali ke garis lurus');
+    return false;
+  }
+  let idx = DIR.selWt;
+  if (idx < 0 || idx >= c.length) {
+    const midX = (c[0].x + c[c.length - 1].x) / 2;
+    idx = 0;
+    let best = 1e9;
+    c.forEach((p, i) => { const d = Math.abs(p.x - midX); if (d < best) { best = d; idx = i; } });
+  }
+  const gone = c[idx];
+  S.wtCurve = c.filter((p, i) => i !== idx);
+  DIR.selWt = -1;
+  dirSyncWt();
+  recalcAll();
+  if (typeof simSync === 'function') simSync();
+  dirWtInfo();
+  if (window.toast) toast('Titik MAT x ' + fmt(gone.x, 1) + ' m dihapus · ' + S.wtCurve.length + ' titik tersisa');
+  return true;
+}
+// mode tambah titik: klik di gambar langsung menambah titik
+function dirWtAddMode(on) {
+  DIR.addMode = (on === undefined) ? !DIR.addMode : !!on;
+  const b1 = document.getElementById('wtAddBtn');
+  const b2 = document.getElementById('simBtnWtAdd');
+  [b1, b2].forEach(b => {
+    if (!b) return;
+    b.classList.toggle('on', DIR.addMode);
+    b.setAttribute('aria-pressed', DIR.addMode ? 'true' : 'false');
+  });
+  const cv = document.getElementById('cvDash');
+  if (cv) cv.style.cursor = DIR.addMode ? 'crosshair' : '';
+  const hint = document.getElementById('cvHint');
+  if (hint) {
+    hint.innerHTML = DIR.addMode
+      ? 'Mode tambah titik MAT aktif · klik di gambar untuk menaruh titik baru · klik tombol ＋ lagi untuk selesai'
+      : 'Geser beban &amp; garis MAT di gambar · klik ＋ untuk menambah titik · geser titik biru untuk membentuk kurva · dobel klik titik untuk menghapus';
+  }
+  if (window.toast) toast(DIR.addMode ? 'Mode tambah titik MAT aktif: klik di gambar' : 'Mode tambah titik MAT selesai');
+  return DIR.addMode;
 }
 
 /* ---------------- sentuh: mulai geser dari ponsel ---------------- */
@@ -6544,6 +6729,11 @@ function dirTouchStart(ev, cv) {
   if (!ev.touches || ev.touches.length !== 1) return false;
   const t = ev.touches[0];
   const se = { clientX: t.clientX, clientY: t.clientY, button: 0, cancelable: false, preventDefault() {}, stopPropagation() {} };
+  // mode tambah titik: ketukan di mana pun di gambar langsung menaruh titik
+  if (DIR.addMode) {
+    if (ev.cancelable) ev.preventDefault();
+    return directDown(se, cv);
+  }
   if (!dirHit(se, cv)) return false;
   if (ev.cancelable) ev.preventDefault();
   return directDown(se, cv);
@@ -8260,7 +8450,7 @@ function buildReportHtml(r) {
     + '<table width="100%" border="0" cellpadding="0" cellspacing="0"><tr>'
     + '<td width="60" bgcolor="' + a + '" style="color:#fff;font-family:Arial;font-weight:bold;font-size:22pt;text-align:center;padding:10px;">' + r.n + '</td>'
     + '<td style="border-bottom:3px solid ' + a + ';padding:6px 10px;">'
-    + '<div style="font-family:Arial;font-size:8pt;color:#64748B;letter-spacing:2px;">SLOPE STABILITY COMMAND CENTRE PRO v3.3 &bull; SNI 8460:2017</div>'
+    + '<div style="font-family:Arial;font-size:8pt;color:#64748B;letter-spacing:2px;">SLOPE STABILITY COMMAND CENTRE PRO v3.4 &bull; SNI 8460:2017</div>'
     + '<div style="font-family:Arial;font-size:15pt;font-weight:bold;color:#0F172A;letter-spacing:.5px;">' + wEsc(r.title) + '</div>'
     + '<div style="font-family:Arial;font-size:8.5pt;color:#475569;">Laporan Teknis Topik ' + r.n + ' &bull; Dicetak: ' + nowStr() + ' &bull; ' + hijriStr() + '</div>'
     + '</td></tr></table>'
@@ -8273,7 +8463,7 @@ function buildReportHtml(r) {
     + wSectionHead('G. KESIMPULAN', '#059669') + wBox(r.kesimpulan, '#059669', '#ECFDF5')
     + '<table width="100%" border="0" cellpadding="0" cellspacing="0" style="margin-top:22px;"><tr><td style="border-top:2px solid ' + a + ';padding:8px 0;font-family:Arial;font-size:8.5pt;color:#475569;">'
     + '<b>Ir. Mohamad Hartadi</b> &bull; Civil, Geotechnical &amp; Dam Safety Engineer &bull; Blog: <a href="https://newbieonline7.blogspot.com">newbieonline7.blogspot.com</a> &bull; WA: 0822-3103-6047<br/>'
-    + 'Dokumen dihasilkan otomatis oleh Slope Stability Command Centre PRO v3.3 &bull; Pusat Ekspor Laporan Word 12 Topik.'
+    + 'Dokumen dihasilkan otomatis oleh Slope Stability Command Centre PRO v3.4 &bull; Pusat Ekspor Laporan Word 12 Topik.'
     + '</td></tr></table></body></html>';
 }
 
@@ -11155,6 +11345,8 @@ function rstDo() {
 
     /* 3. tampilan gambar & panel */
     try { SIM.zoom = 1; SIM.panX = 0; SIM.panY = 0; SIM.layIdx = null; } catch (e) {}
+    try { if (typeof dirWtAddMode === 'function') dirWtAddMode(false); } catch (e) {}
+    try { if (typeof DIR !== 'undefined') { DIR.selWt = -1; DIR.addMode = false; } } catch (e) {}
     try { if (typeof LD !== 'undefined' && LD) { LD.pend = null; } } catch (e) {}
     try { var ed = rstEl('layEd'); if (ed) ed.classList.remove('on'); } catch (e) {}
     try { if (typeof CVTRANS !== 'undefined') { } } catch (e) {}
