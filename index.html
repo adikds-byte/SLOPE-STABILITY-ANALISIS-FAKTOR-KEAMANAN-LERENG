@@ -3122,41 +3122,54 @@ function swedish(m, geo) {
 }
 
 /* ------------------------- PENCARIAN BIDANG KRITIS ------------------------- */
-function evalCircle(geo, xc, yc, R, N) {
+// Kedalaman minimum bidang gelincir relatif H: diturunkan ke 0,015 agar keruntuhan
+// muka luar/dangkal (outer / shallow face slip) juga terdeteksi.
+let _minDepthFrac = 0.015;
+
+function evalCircle(geo, xc, yc, R, N, methodOverride) {
   const m = sliceModel(geo, xc, yc, R, N);
   if (!m) return null;
   const H = geo.H;
-  const faceLen = geo.toeX - geo.crestX;
-  if (m.xExit - m.xEntry < 0.18 * H) return null;
+  const faceLen = Math.max(1e-6, geo.toeX - geo.crestX);
+  const minSpan = Math.max(0.06 * H, 0.08 * (H / Math.max(1, geo.n || 1)));
+  if (m.xExit - m.xEntry < minSpan) return null;
   // bidang gelincir harus memotong bidang lereng (bukan hanya puncak/kaki datar)
   let crossesFace = false;
-  for (let k = 0; k <= 24; k++) {
-    const xf = geo.crestX + faceLen * k / 24;
+  for (let k = 0; k <= 32; k++) {
+    const xf = geo.crestX + faceLen * k / 32;
     if (slipY(xf, m.xc, m.yc, m.R) < groundY(xf, geo) - 1e-6) { crossesFace = true; break; }
   }
   if (!crossesFace) return null;
-  if (m.xEntry > geo.toeX + 0.15 * faceLen) return null;
-  if (m.xExit < geo.crestX - 0.15 * faceLen) return null;
+  if (m.xEntry > geo.toeX + 0.08 * faceLen) return null;
+  if (m.xExit < geo.crestX - 0.12 * faceLen) return null;
 
   // kedalaman bidang gelincir minimum (bisa dinaikkan lewat opsi minDepthFrac)
   if (m.maxDepth < _minDepthFrac * H) return null;
   // tolak lingkaran dengan momen penggerak sangat kecil (degenerat)
-  if (m.sumWsin < 0.02 * Math.max(1e-6, m.sumW)) return null;
-  const F = bishop(m);
-  if (!isFinite(F) || F > 30) return null;
+  if (m.sumWsin < 0.01 * Math.max(1e-6, m.sumW)) return null;
+  const method = methodOverride || (typeof SLIP_SEARCH !== 'undefined' && SLIP_SEARCH.method) || 'bishop';
+  const F = (typeof evalCandidateByMethod === 'function')
+    ? evalCandidateByMethod(m, method)
+    : bishop(m);
+  if (!isFinite(F) || F <= 0 || F > 30) return null;
   return { m, F };
 }
 
-function searchCritical(geo, coarse) {
+function searchCritical(geo, coarse, methodOverride) {
   const H = geo.H;
   const N = coarse ? 22 : S.slices;
-  const xLo = -0.35 * H, xHi = geo.rightEnd + 0.25 * H;
-  const yLo = 0.25 * H, yHi = 2.6 * H;
+  const faceLen = Math.max(1, geo.toeX - geo.crestX);
+  const xLo = Math.min(-0.25 * H, geo.crestX - 0.5 * H);
+  const xHi = Math.max(geo.rightEnd + 0.45 * H, geo.toeX + 0.85 * faceLen);
+  const yLo = 0.15 * H;
+  const yHi = 2.8 * H;
+  const rMin = Math.max(0.14 * H, 0.18 * (H / Math.max(1, geo.n || 1)));
+  const rMax = Math.max(2.6 * H, 2.5 * faceLen);
   let best = null;
-  const nx = coarse ? 15 : 7, ny = coarse ? 13 : 7, nr = coarse ? 13 : 7;
+  const nx = coarse ? 18 : 8, ny = coarse ? 15 : 8, nr = coarse ? 16 : 8;
 
   const evaluate = (xc, yc, R) => {
-    const e = evalCircle(geo, xc, yc, R, N);
+    const e = evalCircle(geo, xc, yc, R, N, methodOverride);
     if (e && (!best || e.F < best.F)) best = { ...e, xc, yc, R };
   };
 
@@ -3166,42 +3179,39 @@ function searchCritical(geo, coarse) {
       for (let j = 0; j < ny; j++) {
         const yc = yLo + (yHi - yLo) * j / (ny - 1);
         for (let k = 0; k < nr; k++) {
-          const R = 0.35 * H + (2.6 * H - 0.35 * H) * k / (nr - 1);
+          const t = k / (nr - 1);
+          const R = rMin + (rMax - rMin) * (t * t * 0.75 + t * 0.25);
           evaluate(xc, yc, R);
         }
       }
     }
     if (!best) return null;
-    return refine(geo, best, 5, N);
+    return refine(geo, best, 6, N, methodOverride);
   }
   return null;
 }
 
-function refine(geo, best, passes, N) {
+function refine(geo, best, passes, N, methodOverride) {
   let cur = best;
-  let span = 0.30 * geo.H, spanY = 0.30 * geo.H, spanR = 0.30 * geo.H;
+  let span = 0.28 * geo.H, spanY = 0.28 * geo.H, spanR = 0.28 * geo.H;
   for (let p = 0; p < passes; p++) {
     const cx = cur.xc, cy = cur.yc, cr = cur.R;
     for (let a = -2; a <= 2; a++) {
       for (let b2 = -2; b2 <= 2; b2++) {
         for (let c2 = -2; c2 <= 2; c2++) {
           const xc = cx + a * span / 2, yc = cy + b2 * spanY / 2, R = cr + c2 * spanR / 2;
-          if (R < 0.15 * geo.H) continue;
-          const e = evalCircle(geo, xc, yc, R, N);
+          if (R < 0.10 * geo.H) continue;
+          const e = evalCircle(geo, xc, yc, R, N, methodOverride);
           if (e && e.F < cur.F) cur = { ...e, xc, yc, R };
         }
       }
     }
-    span /= 2.2; spanY /= 2.2; spanR /= 2.2;
+    span /= 2.1; spanY /= 2.1; spanR /= 2.1;
   }
   return cur;
 }
 
 /* ------------------------- ANALISIS LENGKAP ------------------------- */
-// kedalaman minimum bidang gelincir relatif H (0,10 = bawaan mesin).
-// Modul beban memakai 0,30 untuk memisahkan mekanisme rotasi dalam dari
-// keruntuhan dangkal lokal di bawah beban terpusat.
-let _minDepthFrac = 0.10;
 
 function analyzeGeometry(st, opts) {
   const o = opts || {};
@@ -11936,14 +11946,14 @@ function evalCandidateByMethod(m, method) {
 function generateSlipCandidates(geo) {
   const H = geo.H;
   const faceLen = Math.max(1, geo.toeX - geo.crestX);
-  const xLo = Math.min(-0.25 * H, geo.crestX - 0.65 * H);
-  const xHi = Math.max(geo.rightEnd + 0.2 * H, geo.toeX + 0.65 * H);
-  const yLo = Math.max(0.2 * H, geo.crestY * 0.3);
-  const yHi = Math.max(1.8 * H, geo.crestY * 2.5);
-  const rMin = Math.max(0.35 * H, faceLen * 0.35);
-  const rMax = Math.max(1.85 * H, faceLen * 2.4);
+  const xLo = Math.min(-0.25 * H, geo.crestX - 0.5 * H);
+  const xHi = Math.max(geo.rightEnd + 0.45 * H, geo.toeX + 0.85 * faceLen);
+  const yLo = 0.15 * H;
+  const yHi = 2.8 * H;
+  const rMin = Math.max(0.14 * H, 0.18 * (H / Math.max(1, geo.n || 1)));
+  const rMax = Math.max(2.6 * H, 2.5 * faceLen);
 
-  const nx = 12, ny = 9, nr = 9;
+  const nx = 16, ny = 12, nr = 14;
   const list = [];
 
   for (let i = 0; i < nx; i++) {
@@ -11951,30 +11961,14 @@ function generateSlipCandidates(geo) {
     for (let j = 0; j < ny; j++) {
       const yc = yLo + (yHi - yLo) * j / (ny - 1);
       for (let k = 0; k < nr; k++) {
-        const R = rMin + (rMax - rMin) * k / (nr - 1);
-        const m = sliceModel(geo, xc, yc, R, 18);
-        if (!m) continue;
-        if (m.xExit - m.xEntry < 0.18 * H) continue;
-
-        let crossesFace = false;
-        for (let s = 0; s <= 24; s++) {
-          const xf = geo.crestX + faceLen * s / 24;
-          if (slipY(xf, xc, yc, R) < groundY(xf, geo) - 1e-6) {
-            crossesFace = true;
-            break;
-          }
-        }
-        if (!crossesFace) continue;
-        if (m.xEntry > geo.toeX + 0.15 * faceLen) continue;
-        if (m.xExit < geo.crestX - 0.15 * faceLen) continue;
-        if (m.maxDepth < _minDepthFrac * H) continue;
-        if (m.sumWsin < 0.02 * Math.max(1e-6, m.sumW)) continue;
-
-        const F = evalCandidateByMethod(m, SLIP_SEARCH.method);
-        if (!isFinite(F) || F <= 0 || F > 30) continue;
+        const t = k / (nr - 1);
+        const R = rMin + (rMax - rMin) * (t * t * 0.75 + t * 0.25);
+        const e = evalCircle(geo, xc, yc, R, 18, SLIP_SEARCH.method);
+        if (!e) continue;
+        const m = e.m;
 
         list.push({
-          xc, yc, R, F,
+          xc, yc, R, F: e.F,
           xEntry: m.xEntry,
           xExit: m.xExit,
           maxDepth: m.maxDepth,
@@ -11985,7 +11979,22 @@ function generateSlipCandidates(geo) {
     }
   }
 
-  list.sort((a, b) => (a.xc - b.xc) || (a.R - b.R));
+  const exactBest = searchCritical(geo, true, SLIP_SEARCH.method);
+  if (exactBest && exactBest.m) {
+    list.push({
+      xc: exactBest.xc,
+      yc: exactBest.yc,
+      R: exactBest.R,
+      F: exactBest.F,
+      xEntry: exactBest.m.xEntry,
+      xExit: exactBest.m.xExit,
+      maxDepth: exactBest.m.maxDepth,
+      sumW: exactBest.m.sumW,
+      sumWsin: exactBest.m.sumWsin
+    });
+  }
+
+  list.sort((a, b) => (b.xEntry - a.xEntry) || (a.maxDepth - b.maxDepth) || (a.R - b.R));
   return list;
 }
 
@@ -12230,10 +12239,25 @@ function stepSlipSearch(ts) {
     if (SLIP_SEARCH.cursor >= SLIP_SEARCH.candidates.length) {
       SLIP_SEARCH.running = false;
       SLIP_SEARCH.paused = false;
+      if (SLIP_SEARCH.best && GEO) {
+        const b = SLIP_SEARCH.best;
+        const mFull = sliceModel(GEO, b.xc, b.yc, b.R, Math.max(24, S.slices || 40));
+        if (mFull && mFull.sumWsin > 0 && RES) {
+          RES.crit = { m: mFull, F: b.F, xc: b.xc, yc: b.yc, R: b.R };
+          RES.m = mFull;
+          RES.xc = b.xc;
+          RES.yc = b.yc;
+          RES.R = b.R;
+          RES.Fb = bishop(mFull);
+          RES.Ff = fellenius(mFull);
+          RES.Fj = janbu(mFull);
+          RES.sw = swedish(mFull, GEO);
+        }
+      }
       updateSlipSearchHud();
       if (typeof renderAll === 'function') renderAll();
       if (typeof toast === 'function' && SLIP_SEARCH.best) {
-        toast(`Pencarian selesai · Bidang terlemah F = ${fmt(SLIP_SEARCH.best.F, 2)}`);
+        toast(`Pencarian selesai · Bidang terlemah F = ${fmt(SLIP_SEARCH.best.F, 2)} (h_max = ${fmt(SLIP_SEARCH.best.maxDepth, 1)} m)`);
       }
       return;
     }
